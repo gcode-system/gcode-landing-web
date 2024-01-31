@@ -1,3 +1,9 @@
+import { Container } from './styles';
+
 export function Header(): React.ReactNode {
-  return <>This is Header Component !!!</>;
+  return (
+    <Container>
+      <h1>This is Header Component !!!</h1>
+    </Container>
+  );
 }

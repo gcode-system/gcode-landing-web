@@ -1,3 +1,9 @@
+import { Container } from './styles';
+
 export function Footer(): React.ReactNode {
-  return <>This is Footer Component !!!</>;
+  return (
+    <Container>
+      <h1>This is Footer Component !!!</h1>
+    </Container>
+  );
 }

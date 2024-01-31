@@ -9,12 +9,8 @@ export function BaseLayout(props: BaseLayoutProps) {
   return (
     <Container>
       {useHeader && <Header />}
-
       <Content>{children}</Content>
-
       {useFooter && <Footer />}
-
-      <p>{`with Base Layout :)`}</p>
     </Container>
   );
 }
