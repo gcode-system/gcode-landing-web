@@ -1,8 +1,12 @@
 import { InnerProps } from './types';
-import { Container } from './styles';
+import { Container, Content } from './styles';
 
 export function Inner(props: InnerProps): React.ReactNode {
   const { children } = props;
 
-  return <Container>{children}</Container>;
+  return (
+    <Container>
+      <Content>{children}</Content>
+    </Container>
+  );
 }
