@@ -4,6 +4,7 @@ import {
   commonBorderRadius,
   commonPaddingHorizontal,
 } from '@presentation/assets/styles/variables';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { palette } from '@presentation/assets/styles/palette';
 
 export const Container = styled.ul`
@@ -16,9 +17,13 @@ export const Container = styled.ul`
   justify-content: center;
   align-items: center;
   white-space: nowrap;
+
+  @media ${breakPoints.lgDown} {
+    display: none;
+  }
 `;
 
-export const Chevron = styled.svg`
+export const MainItemChevron = styled.svg`
   width: 1.3rem;
   aspect-ratio: 1 / 1;
   fill: none;
@@ -32,7 +37,7 @@ export const Chevron = styled.svg`
   }
 `;
 
-export const Subject = styled(Link)`
+export const MainItemLink = styled(Link)`
   padding: 0 ${commonPaddingHorizontal};
   height: 100%;
   display: flex;
@@ -40,14 +45,16 @@ export const Subject = styled(Link)`
   gap: 0.8rem;
 
   &:hover {
-    ${Chevron} {
+    ${MainItemChevron} {
       transform: scaleY(-1);
     }
   }
 `;
 
-export const ItemContainer = styled.div`
-  margin-top: -0.4rem;
+export const MainItemTitle = styled.h1``;
+
+export const Sub = styled.div`
+  margin-top: -0.6rem;
   position: absolute;
   top: 100%;
   left: 50%;
@@ -56,7 +63,7 @@ export const ItemContainer = styled.div`
   display: none;
 `;
 
-export const Items = styled.ul`
+export const SubItems = styled.ul`
   position: relative;
   padding: 2rem;
   display: flex;
@@ -81,7 +88,9 @@ export const Items = styled.ul`
   }
 `;
 
-export const Item = styled(Link)`
+export const SubItem = styled.li``;
+
+export const SubItemLink = styled(Link)`
   padding: 1.2rem;
   display: flex;
   flex-direction: column;
@@ -93,17 +102,17 @@ export const Item = styled(Link)`
   }
 `;
 
-export const Nav = styled.li`
+export const SubItemTitle = styled.h1``;
+
+export const SubItemDesc = styled.p``;
+
+export const Content = styled.li`
   position: relative;
   height: 100%;
 
   &:hover {
-    ${ItemContainer} {
+    ${Sub} {
       display: block;
     }
   }
 `;
-
-export const Title = styled.h1``;
-
-export const Desc = styled.p``;
