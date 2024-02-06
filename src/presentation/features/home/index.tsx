@@ -1,5 +1,6 @@
 import { CompanyInfoTypes } from '@application/firebase/types/company';
-import { Inner } from '@presentation/components/inner';
+import { Section } from '@presentation/components/section';
+import { Container } from './styles';
 
 export function Home({
   companyInfo,
@@ -7,12 +8,11 @@ export function Home({
   companyInfo: CompanyInfoTypes;
 }): React.ReactNode {
   return (
-    <Inner>
-      <h1>This is Home Page !!!</h1>
-      <div style={{ height: '500vh' }}>
-        <p>{companyInfo.name}</p>
-        <p>{companyInfo.owner}</p>
-      </div>
-    </Inner>
+    <Container>
+      <Section useMaxWidth useHorizontalCenterAlignment>
+        <h1>{companyInfo.name}</h1>
+        <h1>{companyInfo.owner}</h1>
+      </Section>
+    </Container>
   );
 }

@@ -9,9 +9,9 @@ import { palette } from '@presentation/assets/styles/palette';
 
 export const Container = styled.ul`
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   height: 100%;
   display: flex;
   justify-content: center;
@@ -98,7 +98,7 @@ export const SubItemLink = styled(Link)`
   border-radius: ${commonBorderRadius};
 
   &:hover {
-    background: ${palette.lightBlue};
+    background: ${palette.gray};
   }
 `;
 

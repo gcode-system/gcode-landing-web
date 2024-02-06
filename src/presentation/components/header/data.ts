@@ -43,8 +43,7 @@ export const headerNavItems: headerNavItemsTypes[] = [
       {
         title: 'Menu-3-2',
         link: '/test',
-        description:
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+        description: 'Lorem Ipsum is simply dummy text of the printing',
       },
       {
         title: 'Menu-3-3',

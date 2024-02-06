@@ -6,14 +6,15 @@ import {
   mobileNavsAnimationFillMode,
   mobileNavsAnimationTimingFunction,
 } from '@presentation/assets/styles/variables';
-import { paddingLeftExpand } from '@presentation/assets/styles/keyframes';
+import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyframes';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const Container = styled.div`
-  position: relative;
-  padding-top: ${desktopHeaderHeight};
   width: 100vw;
+  padding-top: ${desktopHeaderHeight};
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
   overflow: hidden;
 
   @media ${breakPoints.lgDown} {
@@ -21,13 +22,11 @@ export const Container = styled.div`
   }
 `;
 
-export const Content = styled.div<{ $isDisabledScroll: boolean }>`
-  display: flex;
-  flex-direction: column;
-`;
-
-export const Main = styled.main<{ $isHamburgerOpen: boolean }>`
-  animation-name: ${(props) => props.$isHamburgerOpen && paddingLeftExpand};
+export const Main = styled.main<{ $isTranslateXByMobileNavsWidth: boolean }>`
+  position: relative;
+  width: 100vw;
+  animation-name: ${(props) =>
+    props.$isTranslateXByMobileNavsWidth && translateXByMobileNavsWidth};
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};

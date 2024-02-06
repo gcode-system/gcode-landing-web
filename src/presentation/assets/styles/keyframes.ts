@@ -2,7 +2,7 @@ import { keyframes } from '@emotion/react';
 import { mobileNavsWidth } from '@presentation/assets/styles/variables';
 
 // Mobile_BaseLayout
-export const paddingLeftExpand = keyframes`0% { padding-left: 0 } 100% { padding-left: ${mobileNavsWidth} }`;
+export const translateXByMobileNavsWidth = keyframes`0% { transform: translateX(0) } 100% { transform: translateX(${mobileNavsWidth}); }`;
 
 // Mobile_Nav
 export const widthExpand = keyframes`0% { width: 0% } 100% { width: 100% }`;

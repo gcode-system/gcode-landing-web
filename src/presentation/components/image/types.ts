@@ -1,4 +1,4 @@
-export type LogoProps = {
+export type ImageProps = {
   href?: string;
   width?: string;
   height?: string;

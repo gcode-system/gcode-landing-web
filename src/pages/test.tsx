@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import { BaseLayout } from '@presentation/layout/base';
 
-export default function TestPage(): React.ReactNode {
+export default function TestPage() {
   return (
     <BaseLayout>
-      <Link href={`/`}>Go to Home Page !!!</Link>
+      <Link href={'/'}>
+        <span>Move to Homepage !!!</span>
+      </Link>
     </BaseLayout>
   );
 }

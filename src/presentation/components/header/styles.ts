@@ -10,12 +10,22 @@ export const Container = styled.header<{ $isHidden: boolean }>`
   position: fixed;
   top: 0;
   left: 0;
-  border-bottom: 0.1rem solid ${palette.gray};
+  width: 100vw;
   background: hsla(0, 0%, 100%, 0.9);
   transform: ${(props) => props.$isHidden && 'translateY(-100%);'};
-  z-index: 10;
   transition: transform 0.2s ease;
   will-change: transform;
+  z-index: 10;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0.1rem;
+    background-color: ${palette.gray};
+  }
 `;
 
 export const Content = styled.div`

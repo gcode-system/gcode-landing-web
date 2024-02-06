@@ -4,7 +4,7 @@ import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
 import { Footer } from '@presentation/components/footer';
 import { BaseLayoutProps } from './types';
-import { Container, Content, Main } from './styles';
+import { Container, Main } from './styles';
 
 export function BaseLayout(props: BaseLayoutProps) {
   const { useHeader = true, useFooter = true, children } = props;
@@ -14,15 +14,11 @@ export function BaseLayout(props: BaseLayoutProps) {
     <Container>
       {useHeader && <Header />}
 
-      <Content $isDisabledScroll={isHamburgerOpen}>
-        {isHamburgerOpen && <MobileNavs />}
+      {isHamburgerOpen && <MobileNavs />}
 
-        <Main $isHamburgerOpen={isHamburgerOpen}>
-          {children}
+      <Main $isTranslateXByMobileNavsWidth={isHamburgerOpen}>{children}</Main>
 
-          {useFooter && <Footer />}
-        </Main>
-      </Content>
+      {useFooter && <Footer />}
     </Container>
   );
 }

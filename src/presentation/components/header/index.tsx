@@ -3,8 +3,8 @@ import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
 import { useRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
-import { Inner } from '@presentation/components/inner';
-import { Logo } from '@presentation/components/logo';
+import { Section } from '@presentation/components/section';
+import { Image } from '@presentation/components/image';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
 import { Container, Content, Hamburger } from './styles';
 
@@ -28,12 +28,17 @@ export function Header(): React.ReactNode {
     };
   }, [isHamburgerOpen]);
 
-  const headerContent = useMemo(
-    () => (
+  const headerContent = useMemo(() => {
+    return (
       <Container $isHidden={!isHamburgerOpen && scrollDir === 'down'}>
-        <Inner>
+        <Section useMaxWidth useHorizontalCenterAlignment>
           <Content>
-            <Logo height="60%" aspectRatio="2.9565217391 / 1" alt="" />
+            <Image
+              height="50%"
+              aspectRatio="2.9565217391 / 1"
+              alt=""
+              href="/"
+            />
 
             <Hamburger>
               <Divide
@@ -46,11 +51,10 @@ export function Header(): React.ReactNode {
           </Content>
 
           <DesktopNavs />
-        </Inner>
+        </Section>
       </Container>
-    ),
-    [isHamburgerOpen, scrollDir]
-  );
+    );
+  }, [isHamburgerOpen, scrollDir]);
 
   return headerContent;
 }
