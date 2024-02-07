@@ -2,7 +2,7 @@ import Link from 'next/link';
 import styled from '@emotion/styled';
 import {
   commonBorderRadius,
-  commonPaddingHorizontal,
+  commonPadding,
 } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 import { palette } from '@presentation/assets/styles/palette';
@@ -38,7 +38,7 @@ export const MainItemChevron = styled.svg`
 `;
 
 export const MainItemLink = styled(Link)`
-  padding: 0 ${commonPaddingHorizontal};
+  padding: 0 ${commonPadding};
   height: 100%;
   display: flex;
   align-items: center;

@@ -1,5 +1,5 @@
 // common
-export const commonPaddingHorizontal = '1.8rem';
+export const commonPadding = '1.8rem';
 export const commonBorderRadius = '0.5rem';
 
 // desktop
