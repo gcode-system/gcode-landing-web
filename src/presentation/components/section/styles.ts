@@ -1,13 +1,13 @@
-import styled from '@emotion/styled';
-import { desktopMaxWidth } from '@presentation/assets/styles/variables';
+import { css } from '@emotion/css';
+import { desktopInnerMaxWidth } from '@presentation/assets/styles/variables';
 
-export const Container = styled.section<{
-  $useMaxWidth?: boolean;
-  $useHorizontalCenterAlignment?: boolean;
-  $usePaddingHorizontal?: boolean;
-}>`
-  max-width: ${(props) => props.$useMaxWidth && desktopMaxWidth};
-  margin: ${(props) => props.$useHorizontalCenterAlignment && `0 auto`};
-  padding: ${(props) => props.$usePaddingHorizontal && `0 2rem`};
+export const container = (
+  useMaxWidth?: boolean,
+  useHorizontalCenterAlignment?: boolean,
+  usePaddingHorizontal?: boolean
+) => css`
+  max-width: ${useMaxWidth ? desktopInnerMaxWidth : 'none'};
+  margin: ${useHorizontalCenterAlignment ? '0 auto' : '0'};
+  padding: ${usePaddingHorizontal ? '0 2rem' : '0'};
   width: 100%;
 `;

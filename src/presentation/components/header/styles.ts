@@ -1,34 +1,33 @@
-import styled from '@emotion/styled';
+import { css } from '@emotion/css';
 import {
   desktopHeaderHeight,
   mobileHeaderHeight,
 } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
-import { palette } from '@presentation/assets/styles/palette';
 
-export const Container = styled.header<{ $isHidden: boolean }>`
+export const container = css`
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
-  background: hsla(0, 0%, 100%, 0.9);
-  transform: ${(props) => props.$isHidden && 'translateY(-100%);'};
   transition: transform 0.2s ease;
   will-change: transform;
   z-index: 10;
-
-  &::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0.1rem;
-    background-color: ${palette.gray};
-  }
 `;
 
-export const Content = styled.div`
+export const hiddenContainer = css`
+  transform: translateY(-100%);
+`;
+
+export const transparentContainer = css`
+  background: transparent;
+`;
+
+export const opacityContainer = css`
+  background: hsla(0, 0%, 100%, 0.9);
+`;
+
+export const content = css`
   position: relative;
   height: ${desktopHeaderHeight};
   display: flex;
@@ -36,11 +35,12 @@ export const Content = styled.div`
   align-items: center;
 
   @media ${breakPoints.lgDown} {
+    padding: 0 2rem;
     height: ${mobileHeaderHeight};
   }
 `;
 
-export const Hamburger = styled.div`
+export const hamburger = css`
   -webkit-tap-highlight-color: transparent !important;
   position: relative;
   right: -0.8rem;

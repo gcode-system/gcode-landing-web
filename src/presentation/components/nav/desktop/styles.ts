@@ -1,18 +1,18 @@
-import Link from 'next/link';
-import styled from '@emotion/styled';
+import { css } from '@emotion/css';
 import {
   commonBorderRadius,
   commonPadding,
+  desktopHeaderHeight,
 } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 import { palette } from '@presentation/assets/styles/palette';
 
-export const Container = styled.ul`
+export const container = css`
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  height: 100%;
+  height: ${desktopHeaderHeight};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -23,7 +23,28 @@ export const Container = styled.ul`
   }
 `;
 
-export const MainItemChevron = styled.svg`
+export const content = css`
+  position: relative;
+  height: 100%;
+
+  &:hover {
+    > div {
+      display: block;
+    }
+  }
+`;
+
+export const mainItemLink = css`
+  padding: 0 ${commonPadding};
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+`;
+
+export const mainItemTitle = css``;
+
+export const mainItemChevron = css`
   width: 1.3rem;
   aspect-ratio: 1 / 1;
   fill: none;
@@ -37,23 +58,7 @@ export const MainItemChevron = styled.svg`
   }
 `;
 
-export const MainItemLink = styled(Link)`
-  padding: 0 ${commonPadding};
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-
-  &:hover {
-    ${MainItemChevron} {
-      transform: scaleY(-1);
-    }
-  }
-`;
-
-export const MainItemTitle = styled.h1``;
-
-export const Sub = styled.div`
+export const sub = css`
   margin-top: -0.6rem;
   position: absolute;
   top: 100%;
@@ -63,7 +68,7 @@ export const Sub = styled.div`
   display: none;
 `;
 
-export const SubItems = styled.ul`
+export const subItems = css`
   position: relative;
   padding: 2rem;
   display: flex;
@@ -88,9 +93,9 @@ export const SubItems = styled.ul`
   }
 `;
 
-export const SubItem = styled.li``;
+export const subItem = css``;
 
-export const SubItemLink = styled(Link)`
+export const subItemLink = css`
   padding: 1.2rem;
   display: flex;
   flex-direction: column;
@@ -102,17 +107,6 @@ export const SubItemLink = styled(Link)`
   }
 `;
 
-export const SubItemTitle = styled.h1``;
+export const subItemTitle = css``;
 
-export const SubItemDesc = styled.p``;
-
-export const Content = styled.li`
-  position: relative;
-  height: 100%;
-
-  &:hover {
-    ${Sub} {
-      display: block;
-    }
-  }
-`;
+export const subItemDesc = css``;

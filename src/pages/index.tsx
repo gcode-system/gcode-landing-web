@@ -10,7 +10,7 @@ export default function HomePage({
   companyInfo: CompanyInfoTypes;
 }) {
   return (
-    <BaseLayout>
+    <BaseLayout usePaddingTop={false}>
       <Home companyInfo={companyInfo} />
     </BaseLayout>
   );

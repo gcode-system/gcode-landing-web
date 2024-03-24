@@ -1,8 +1,4 @@
-export type headerNavItemsTypes = {
-  title: string;
-  link: string;
-  items?: Array<{ title: string; link: string; description: string }>;
-};
+import { headerNavItemsTypes } from './types';
 
 export const headerNavItems: headerNavItemsTypes[] = [
   {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
 import { useRecoilState } from 'recoil';
@@ -6,7 +6,14 @@ import { HamburgerState } from '@application/recoil/hamburger';
 import { Section } from '@presentation/components/section';
 import { Image } from '@presentation/components/image';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
-import { Container, Content, Hamburger } from './styles';
+import {
+  container,
+  content,
+  hamburger,
+  hiddenContainer,
+  opacityContainer,
+  transparentContainer,
+} from './styles';
 
 export function Header(): React.ReactNode {
   const { scrollDir } = useDetectScroll();
@@ -30,9 +37,13 @@ export function Header(): React.ReactNode {
 
   const headerContent = useMemo(() => {
     return (
-      <Container $isHidden={!isHamburgerOpen && scrollDir === 'down'}>
+      <header
+        className={`${container} ${
+          !isHamburgerOpen && scrollDir === 'down' ? hiddenContainer : ''
+        }`}
+      >
         <Section useMaxWidth useHorizontalCenterAlignment>
-          <Content>
+          <div className={content}>
             <Image
               height="50%"
               aspectRatio="2.9565217391 / 1"
@@ -40,19 +51,19 @@ export function Header(): React.ReactNode {
               href="/"
             />
 
-            <Hamburger>
+            <div className={hamburger}>
               <Divide
                 toggled={isHamburgerOpen}
                 toggle={setIsHamburgerOpen}
                 size={22}
                 rounded
               />
-            </Hamburger>
-          </Content>
+            </div>
+          </div>
 
           <DesktopNavs />
         </Section>
-      </Container>
+      </header>
     );
   }, [isHamburgerOpen, scrollDir]);
 

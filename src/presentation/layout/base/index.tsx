@@ -4,21 +4,35 @@ import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
 import { Footer } from '@presentation/components/footer';
 import { BaseLayoutProps } from './types';
-import { Container, Main } from './styles';
+import {
+  container,
+  containerWithPaddingTop,
+  main,
+  mainTranslate,
+} from './styles';
 
 export function BaseLayout(props: BaseLayoutProps) {
-  const { useHeader = true, useFooter = true, children } = props;
+  const {
+    usePaddingTop = true,
+    useHeader = true,
+    useFooter = true,
+    children,
+  } = props;
   const isHamburgerOpen = useRecoilValue(HamburgerState);
 
   return (
-    <Container>
+    <div
+      className={`${container} ${usePaddingTop ? containerWithPaddingTop : ''}`}
+    >
       {useHeader && <Header />}
 
       {isHamburgerOpen && <MobileNavs />}
 
-      <Main $isTranslateXByMobileNavsWidth={isHamburgerOpen}>{children}</Main>
+      <main className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
+        {children}
+      </main>
 
       {useFooter && <Footer />}
-    </Container>
+    </div>
   );
 }

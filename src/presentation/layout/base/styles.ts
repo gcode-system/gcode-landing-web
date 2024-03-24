@@ -1,4 +1,4 @@
-import styled from '@emotion/styled';
+import { css } from '@emotion/css';
 import {
   desktopHeaderHeight,
   mobileHeaderHeight,
@@ -9,25 +9,30 @@ import {
 import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyframes';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
-export const Container = styled.div`
+export const container = css`
   width: 100vw;
-  padding-top: ${desktopHeaderHeight};
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+`;
+
+export const containerWithPaddingTop = css`
+  padding-top: ${desktopHeaderHeight};
 
   @media ${breakPoints.lgDown} {
     padding-top: ${mobileHeaderHeight};
   }
 `;
 
-export const Main = styled.main<{ $isTranslateXByMobileNavsWidth: boolean }>`
+export const main = css`
   position: relative;
   width: 100vw;
-  animation-name: ${(props) =>
-    props.$isTranslateXByMobileNavsWidth && translateXByMobileNavsWidth};
+  min-height: 100vh;
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};
+`;
+
+export const mainTranslate = css`
+  animation-name: ${translateXByMobileNavsWidth};
 `;

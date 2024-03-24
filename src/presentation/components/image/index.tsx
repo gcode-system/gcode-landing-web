@@ -3,7 +3,7 @@ import NextImage from 'next/image';
 import { useSetRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
 import { ImageProps } from './types';
-import { Container } from './styles';
+import { container } from './styles';
 
 export function Image(props: ImageProps): React.ReactNode {
   const { href, width, height, aspectRatio, alt } = props;
@@ -12,7 +12,7 @@ export function Image(props: ImageProps): React.ReactNode {
   const image = <NextImage src={'/logo.png'} alt={alt} fill />;
 
   return (
-    <Container $width={width} $height={height} $aspectRatio={aspectRatio}>
+    <div className={container(width, height, aspectRatio)}>
       {href ? (
         <Link href={href} onClick={() => setIsHamburgerOpen(false)}>
           {image}
@@ -20,6 +20,6 @@ export function Image(props: ImageProps): React.ReactNode {
       ) : (
         image
       )}
-    </Container>
+    </div>
   );
 }

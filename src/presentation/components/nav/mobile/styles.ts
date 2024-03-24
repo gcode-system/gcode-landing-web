@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import styled from '@emotion/styled';
+import { css } from '@emotion/css';
 import {
   mobileHeaderHeight,
   mobileNavsAnimationDuration,
@@ -13,7 +12,7 @@ import {
 } from '@presentation/assets/styles/keyframes';
 import { palette } from '@presentation/assets/styles/palette';
 
-export const Container = styled.ul`
+export const container = css`
   position: fixed;
   max-width: ${mobileNavsWidth};
   height: calc(100vh - ${mobileHeaderHeight});
@@ -29,32 +28,32 @@ export const Container = styled.ul`
   z-index: 2;
 `;
 
-export const Content = styled.li`
+export const content = css`
   display: flex;
   flex-direction: column;
   white-space: nowrap;
 `;
 
-export const MainItemLink = styled(Link)``;
+export const mainItemLink = css``;
 
-export const MainItemTitle = styled.h1``;
+export const mainItemTitle = css``;
 
-export const Sub = styled.div`
+export const sub = css`
   padding-left: 2rem;
 `;
 
-export const SubItems = styled.ul`
+export const subItems = css`
   display: flex;
   flex-direction: column;
 `;
 
-export const SubItem = styled.li``;
+export const subItem = css``;
 
-export const SubItemLink = styled(Link)``;
+export const subItemLink = css``;
 
-export const SubItemTitle = styled.h1``;
+export const subItemTitle = css``;
 
-export const Background = styled.span`
+export const background = css`
   position: fixed;
   top: 0;
   left: 0;

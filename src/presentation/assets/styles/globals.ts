@@ -1,9 +1,6 @@
 import { css } from '@emotion/react';
-import { fontFace } from '@presentation/assets/styles/fontFace';
 
 export const globalStyles = () => css`
-  ${fontFace}
-
   /*
    * Version: v1.0.0
    * Updated: 2023-09-05

@@ -1,17 +1,17 @@
 import { useSetRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
-import { headerNavItems } from '@presentation/components/header/data';
+import { headerNavItems } from '@infrastructure/data/pages';
 import {
-  Background,
-  Container,
-  Content,
-  MainItemLink,
-  MainItemTitle,
-  Sub,
-  SubItem,
-  SubItemLink,
-  SubItemTitle,
-  SubItems,
+  container,
+  content,
+  mainItemLink,
+  mainItemTitle,
+  sub,
+  subItems,
+  subItem,
+  subItemLink,
+  subItemTitle,
+  background,
 } from './styles';
 
 export function MobileNavs(): React.ReactNode {
@@ -23,37 +23,39 @@ export function MobileNavs(): React.ReactNode {
 
   return (
     <>
-      <Container>
+      <ul className={container}>
         {headerNavItems.map((item, index) => (
-          <Content key={index}>
-            <MainItemLink
+          <li key={index} className={content}>
+            <a
               href={item.link}
               target={item.link.startsWith('http') ? '_blank' : '_self'}
               onClick={handleCloseHamburger}
+              className={mainItemLink}
             >
-              <MainItemTitle>{item.title}</MainItemTitle>
-            </MainItemLink>
+              <h1 className={mainItemTitle}>{item.title}</h1>
+            </a>
             {item.items && (
-              <Sub>
-                <SubItems>
+              <div className={sub}>
+                <ul className={subItems}>
                   {item.items.map((listItem, listItemIndex) => (
-                    <SubItem key={listItemIndex}>
-                      <SubItemLink
+                    <li key={listItemIndex} className={subItem}>
+                      <a
                         href={listItem.link}
                         onClick={handleCloseHamburger}
+                        className={subItemLink}
                       >
-                        <SubItemTitle>{listItem.title}</SubItemTitle>
-                      </SubItemLink>
-                    </SubItem>
+                        <h1 className={subItemTitle}>{listItem.title}</h1>
+                      </a>
+                    </li>
                   ))}
-                </SubItems>
-              </Sub>
+                </ul>
+              </div>
             )}
-          </Content>
+          </li>
         ))}
-      </Container>
+      </ul>
 
-      <Background onClick={handleCloseHamburger} />
+      <span className={background} onClick={handleCloseHamburger} />
     </>
   );
 }

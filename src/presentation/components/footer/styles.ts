@@ -1,4 +1,4 @@
-import styled from '@emotion/styled';
+import { css } from '@emotion/css';
 import {
   mobileNavsAnimationDuration,
   mobileNavsAnimationFillMode,
@@ -6,13 +6,12 @@ import {
 } from '@presentation/assets/styles/variables';
 import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyframes';
 
-export const Container = styled.footer<{
-  $isTranslateXByMobileNavsWidth: boolean;
-}>`
+export const container = (isTranslateXByMobileNavsWidth: boolean) => css`
   position: relative;
   width: 100vw;
-  animation-name: ${(props) =>
-    props.$isTranslateXByMobileNavsWidth && translateXByMobileNavsWidth};
+  animation-name: ${isTranslateXByMobileNavsWidth
+    ? translateXByMobileNavsWidth
+    : 'none'};
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};

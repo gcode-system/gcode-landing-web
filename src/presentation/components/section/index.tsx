@@ -1,21 +1,23 @@
 import { SectionProps } from './types';
-import { Container } from './styles';
+import { container } from './styles';
 
 export function Section(props: SectionProps): React.ReactNode {
   const {
     children,
     useHorizontalCenterAlignment = false,
     useMaxWidth = false,
-    usePaddingHorizontal = true,
+    usePaddingHorizontal = false,
   } = props;
 
   return (
-    <Container
-      $useHorizontalCenterAlignment={useHorizontalCenterAlignment}
-      $useMaxWidth={useMaxWidth}
-      $usePaddingHorizontal={usePaddingHorizontal}
+    <section
+      className={container(
+        useMaxWidth,
+        useHorizontalCenterAlignment,
+        usePaddingHorizontal
+      )}
     >
       {children}
-    </Container>
+    </section>
   );
 }
