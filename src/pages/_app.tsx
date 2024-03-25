@@ -1,9 +1,13 @@
+import { useEffect, useState } from 'react';
 import type { AppProps } from 'next/app';
 import localFont from 'next/font/local';
-import { RecoilEnv, RecoilRoot } from 'recoil';
 import createCache from '@emotion/cache';
 import { CacheProvider, Global } from '@emotion/react';
+import { RecoilEnv, RecoilRoot } from 'recoil';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import { globalStyles } from '@presentation/assets/styles/globals';
+import initAuth from 'initFirebaseAuth';
 
 const GMarketSans = localFont({
   src: [
@@ -145,11 +149,19 @@ const Pretendard = localFont({
   ],
 });
 
+initAuth();
+
 const emotionCache = createCache({ key: 'gcode' });
 
 RecoilEnv.RECOIL_DUPLICATE_ATOM_KEY_CHECKING_ENABLED = false;
 
 export default function App({ Component, pageProps }: AppProps) {
+  const [isClient, setIsClient] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <RecoilRoot>
       <CacheProvider value={emotionCache}>
@@ -160,6 +172,15 @@ export default function App({ Component, pageProps }: AppProps) {
         >
           <Component {...pageProps} />
         </main>
+
+        {isClient && (
+          <ToastContainer
+            newestOnTop={true}
+            autoClose={2000}
+            position="top-right"
+            closeOnClick
+          />
+        )}
       </CacheProvider>
     </RecoilRoot>
   );

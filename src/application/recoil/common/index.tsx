@@ -1,0 +1,8 @@
+import { atom } from 'recoil';
+import { RecoilEnum } from '@application/recoil/constants';
+import { CommonTypes } from '@infrastructure/dtos/common';
+
+export const CommonState = atom<CommonTypes | null>({
+  key: RecoilEnum.COMMON,
+  default: null,
+});

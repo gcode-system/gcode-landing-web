@@ -11,7 +11,6 @@ if (!admin.apps.length) {
   });
 }
 
-const db = admin.firestore();
-const storage = admin.storage();
+const firebaseAdminDB = admin.firestore();
 
-export { db, storage };
+export { firebaseAdminDB };

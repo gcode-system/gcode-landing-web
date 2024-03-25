@@ -1,6 +1,6 @@
 import { useSetRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
-import { headerNavItems } from '@infrastructure/data/pages';
+import { userPages } from '@infrastructure/data/pages/user';
 import {
   container,
   content,
@@ -24,7 +24,7 @@ export function MobileNavs(): React.ReactNode {
   return (
     <>
       <ul className={container}>
-        {headerNavItems.map((item, index) => (
+        {userPages.map((item, index) => (
           <li key={index} className={content}>
             <a
               href={item.link}

@@ -1,4 +1,5 @@
-import { headerNavItems } from '@infrastructure/data/pages';
+import Link from 'next/link';
+import { userPages } from '@infrastructure/data/pages/user';
 import {
   container,
   content,
@@ -12,14 +13,13 @@ import {
   subItemTitle,
   subItemDesc,
 } from './styles';
-import Link from 'next/link';
 
 export function DesktopNavs(): React.ReactNode {
   return (
     <div className={container}>
-      {headerNavItems.map((item, index) => (
+      {userPages.map((item, index) => (
         <div key={index} className={content}>
-          <a
+          <Link
             href={item.link}
             target={item.link.startsWith('http') ? '_blank' : '_self'}
             className={mainItemLink}
@@ -31,7 +31,7 @@ export function DesktopNavs(): React.ReactNode {
                 <path d="M19.1932 24.2557C18.5342 24.9148 17.4658 24.9148 16.8068 24.2557L6.68176 14.1307C6.02275 13.4717 6.02275 12.4033 6.68176 11.7443C7.34077 11.0852 8.40924 11.0852 9.06824 11.7443L18 20.676L26.9318 11.7443C27.5908 11.0852 28.6592 11.0852 29.3182 11.7443C29.9773 12.4033 29.9773 13.4717 29.3182 14.1307L19.1932 24.2557Z" />
               </svg>
             )}
-          </a>
+          </Link>
           {item.items && (
             <div className={sub}>
               <ul className={subItems}>

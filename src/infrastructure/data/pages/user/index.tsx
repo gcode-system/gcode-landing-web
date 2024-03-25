@@ -1,6 +1,6 @@
-import { headerNavItemsTypes } from './types';
+import { UserPageTypes } from './types';
 
-export const headerNavItems: headerNavItemsTypes[] = [
+export const userPages: UserPageTypes[] = [
   {
     title: 'Subject-1',
     link: 'https://www.naver.com',

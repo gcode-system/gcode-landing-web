@@ -1,16 +1,23 @@
-import { CompanyInfoTypes } from '@application/firebase/types/company';
-import { Section } from '@presentation/components/section';
+import { MachinesTypes } from '@infrastructure/dtos/common';
 import { Hero } from './hero';
+import { History } from './history';
+import { HistoriesTypes } from '@infrastructure/dtos/home';
 
 export function Home({
-  companyInfo,
+  historiesData,
+  machinesData,
 }: {
-  companyInfo: CompanyInfoTypes;
+  historiesData: HistoriesTypes;
+  machinesData: MachinesTypes;
 }): React.ReactNode {
+  console.log('historiesData: ', historiesData);
+  console.log('machinesData: ', machinesData);
+
   return (
-    <Section>
+    <>
       {/* <Hero /> */}
+      <History />
       <></>
-    </Section>
+    </>
   );
 }
