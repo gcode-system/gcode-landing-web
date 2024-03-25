@@ -29,13 +29,13 @@ export const opacityContainer = css`
 
 export const content = css`
   position: relative;
+  padding: 0 2rem;
   height: ${desktopHeaderHeight};
   display: flex;
   justify-content: space-between;
   align-items: center;
 
   @media ${breakPoints.lgDown} {
-    padding: 0 2rem;
     height: ${mobileHeaderHeight};
   }
 `;

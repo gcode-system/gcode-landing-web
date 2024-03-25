@@ -28,9 +28,9 @@ export function BaseLayout(props: BaseLayoutProps) {
 
       {isHamburgerOpen && <MobileNavs />}
 
-      <main className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
+      <div className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
         {children}
-      </main>
+      </div>
 
       {useFooter && <Footer />}
     </div>

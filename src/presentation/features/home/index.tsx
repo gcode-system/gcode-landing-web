@@ -9,7 +9,8 @@ export function Home({
 }): React.ReactNode {
   return (
     <Section>
-      <Hero />
+      {/* <Hero /> */}
+      <></>
     </Section>
   );
 }

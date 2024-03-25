@@ -5,7 +5,7 @@ import { HamburgerState } from '@application/recoil/hamburger';
 import { ImageProps } from './types';
 import { container } from './styles';
 
-export function Image(props: ImageProps): React.ReactNode {
+export function Logo(props: ImageProps): React.ReactNode {
   const { href, width, height, aspectRatio, alt } = props;
   const setIsHamburgerOpen = useSetRecoilState(HamburgerState);
 

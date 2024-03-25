@@ -4,16 +4,9 @@ import { Divide } from 'hamburger-react';
 import { useRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
 import { Section } from '@presentation/components/section';
-import { Image } from '@presentation/components/image';
+import { Logo } from '@presentation/components/logo';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
-import {
-  container,
-  content,
-  hamburger,
-  hiddenContainer,
-  opacityContainer,
-  transparentContainer,
-} from './styles';
+import { container, content, hamburger, hiddenContainer } from './styles';
 
 export function Header(): React.ReactNode {
   const { scrollDir } = useDetectScroll();
@@ -44,12 +37,7 @@ export function Header(): React.ReactNode {
       >
         <Section useMaxWidth useHorizontalCenterAlignment>
           <div className={content}>
-            <Image
-              height="50%"
-              aspectRatio="2.9565217391 / 1"
-              alt=""
-              href="/"
-            />
+            <Logo height="50%" aspectRatio="2.9565217391 / 1" alt="" href="/" />
 
             <div className={hamburger}>
               <Divide

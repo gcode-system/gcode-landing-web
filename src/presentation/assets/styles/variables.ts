@@ -4,7 +4,7 @@ export const commonBorderRadius = '0.5rem';
 
 // desktop
 export const desktopHeaderHeight = '7.2rem';
-export const desktopInnerMaxWidth = '144rem';
+export const desktopInnerMaxWidth = '171.2rem';
 
 // mobile
 export const mobileHeaderHeight = '6.4rem';
