@@ -14,7 +14,7 @@
     "@emotion/react": "11.11.3",
     "@smakss/react-scroll-direction": "4.0.3",
     "firebase": "10.9.0",
-    "firebase-admin": "12.0.0",
+    "firebase-admin": "11.0.0",
     "framer-motion": "11.0.20",
     "hamburger-react": "2.5.0",
     "next": "14.1.0",
