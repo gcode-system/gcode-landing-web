@@ -6,6 +6,10 @@ export const globalStyles = () => css`
    * Updated: 2023-09-05
    */
 
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -52,5 +56,11 @@ export const globalStyles = () => css`
   }
   button {
     cursor: pointer;
+  }
+
+  body.loading {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
   }
 `;

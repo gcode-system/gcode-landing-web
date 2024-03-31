@@ -1,8 +1,14 @@
 import { css } from '@emotion/css';
-import { desktopInnerMaxWidth } from '@presentation/assets/styles/variables';
+import { breakPoints } from '@presentation/assets/styles/responsive';
+import {
+  desktopPaddingHorizontal,
+  mobilePaddingHorizontal,
+} from '@presentation/assets/styles/variables';
 
 export const container = css`
-  max-width: ${desktopInnerMaxWidth};
-  width: 100%;
-  padding: 0 2rem;
+  padding: 0 ${desktopPaddingHorizontal};
+
+  @media ${breakPoints.lgDown} {
+    padding: 0 ${mobilePaddingHorizontal};
+  }
 `;

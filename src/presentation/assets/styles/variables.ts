@@ -3,12 +3,17 @@ export const commonPadding = '1.8rem';
 export const commonBorderRadius = '0.5rem';
 
 // desktop
-export const desktopHeaderHeight = '7.2rem';
+export const desktopPaddingHorizontal = 'max(4.8rem, 4.1667vw)';
+export const desktopHeaderHeight = '9.6rem';
 export const desktopInnerMaxWidth = '171.2rem';
+export const introMaskHeight = 3.2;
 
 // mobile
-export const mobileHeaderHeight = '6.4rem';
+export const mobilePaddingHorizontal = '5.1282vw';
+export const mobileHeaderHeight = '7.6rem';
 export const mobileNavsWidth = '84.4vw';
 export const mobileNavsAnimationDuration = '0.125s';
 export const mobileNavsAnimationTimingFunction = 'linear';
 export const mobileNavsAnimationFillMode = 'forwards';
+export const mobileIntroScaleUpSize = 2.8;
+export const mobileMaskGap = 1.6;

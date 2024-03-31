@@ -1,12 +1,7 @@
 import { css } from '@emotion/css';
 
-export const container = (
-  width?: string,
-  height?: string,
-  aspectRatio?: string
-) => css`
+export const container = css`
   position: relative;
-  width: ${width};
-  height: ${height};
-  aspect-ratio: ${aspectRatio};
+  height: max(3.2rem, 2.2917vw);
+  aspect-ratio: 1 / 0.3962264151;
 `;

@@ -6,13 +6,13 @@ import { ImageProps } from './types';
 import { container } from './styles';
 
 export function Logo(props: ImageProps): React.ReactNode {
-  const { href, width, height, aspectRatio, alt } = props;
+  const { href, alt } = props;
   const setIsHamburgerOpen = useSetRecoilState(HamburgerState);
 
-  const image = <NextImage src={'/logo.png'} alt={alt} fill />;
+  const image = <NextImage src={'/logo.svg'} alt={alt} fill />;
 
   return (
-    <div className={container(width, height, aspectRatio)}>
+    <div className={container}>
       {href ? (
         <Link href={href} onClick={() => setIsHamburgerOpen(false)}>
           {image}

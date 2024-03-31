@@ -10,7 +10,6 @@ import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyfram
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
-  width: 100vw;
   display: flex;
   flex-direction: column;
   overflow: hidden;

@@ -1,6 +1,9 @@
 import { keyframes } from '@emotion/react';
 import { mobileNavsWidth } from '@presentation/assets/styles/variables';
 
+// Main Intro
+export const chevronUpDown = keyframes`0% { transform: translateY(0); } 50% { transform: translateY(30%); } 90%, 100% { transform: translateY(0); }`;
+
 // Mobile_BaseLayout
 export const translateXByMobileNavsWidth = keyframes`0% { transform: translateX(0) } 100% { transform: translateX(${mobileNavsWidth}); }`;
 

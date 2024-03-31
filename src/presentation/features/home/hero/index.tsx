@@ -1,52 +1,277 @@
+import { useState, useEffect, useRef } from 'react';
+import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
+import { isMobile } from 'react-device-detect';
+import { useDeviceSize } from '@presentation/utils/useDeviceSize';
 import {
-  bottomButton,
-  bottomButtonContainer,
+  introMaskHeight,
+  mobileIntroScaleUpSize,
+} from '@presentation/assets/styles/variables';
+import { Inner } from '@presentation/components/inner';
+import {
+  blend,
+  chevron,
   container,
   content,
-  inner,
-  items,
+  fluidMessage,
+  group,
+  intro,
+  maskSvg,
   message,
-  topButtonContainer,
-  video,
+  messages,
+  slogan,
+  videoBackground,
 } from './styles';
+import { SlideInUpText } from '@presentation/components/slideInUpText';
 
-export function Hero(): React.ReactNode {
+const maskAnimationWidth = isMobile ? 80 : 200;
+const maskTransition = [0.645, 0.045, 0.355, 1];
+
+const maskAnimation: Variants = {
+  initial: { width: 0, height: '100%' },
+  animate: {
+    width: maskAnimationWidth,
+    height: '100%',
+    transition: {
+      delay: 0.5,
+      duration: 1,
+      ease: maskTransition,
+    },
+  },
+};
+
+export function Hero({
+  isSkipIntroMotion,
+}: {
+  isSkipIntroMotion: boolean;
+}): React.ReactNode {
+  const [isParentAnimationComplete, setIsParentAnimationComplete] =
+    useState(false);
+  const [isIntroEnded, setIsIntroEnded] = useState<boolean>(isSkipIntroMotion);
+  const { rectPosition, maskRef } = useRectPosition();
+  const { deviceWidth } = useDeviceSize();
+  const maskMessageHeight = isMobile
+    ? `${(introMaskHeight * mobileIntroScaleUpSize * deviceWidth) / 1000}rem`
+    : `${(introMaskHeight * deviceWidth) / 1000}rem`;
+
+  function useRectPosition() {
+    const [rectPosition, setRectPosition] = useState({
+      x: 0,
+      y: 0,
+      width: 0,
+      height: 0,
+    });
+    const maskRef = useRef<HTMLDivElement | null>(null);
+
+    const updatePosition = () => {
+      if (maskRef.current) {
+        const rect = maskRef.current.getBoundingClientRect();
+
+        setRectPosition({
+          x: rect.x + rect.width / 2 + 2,
+          y: rect.y + rect.height / 2 + 2,
+          width: rect.width,
+          height: rect.height,
+        });
+      }
+    };
+
+    useEffect(() => {
+      updatePosition();
+    }, [isParentAnimationComplete]);
+
+    return { rectPosition, maskRef };
+  }
+
+  function MaskRect({
+    rectPosition,
+    isParentAnimationComplete,
+  }: {
+    rectPosition: { x: number; y: number; width: number; height: number };
+    isParentAnimationComplete: boolean;
+  }) {
+    const width = useMotionValue(rectPosition.width);
+    const height = useMotionValue(rectPosition.height);
+    const x = useMotionValue(rectPosition.x);
+    const y = useMotionValue(rectPosition.y);
+    const controls = useAnimation();
+    const mounted = useRef(false);
+
+    useEffect(() => {
+      x.set(rectPosition.x - rectPosition.width / 2);
+      y.set(rectPosition.y - rectPosition.height / 2);
+    }, [rectPosition.x, rectPosition.y, rectPosition.width, x, y]);
+
+    useEffect(() => {
+      const unsubscribeX = width.on('change', (newWidth) => {
+        x.set(rectPosition.x - newWidth / 2);
+      });
+      const unsubscribeY = height.on('change', (newHeight) => {
+        y.set(rectPosition.y - newHeight / 2);
+      });
+
+      return () => {
+        unsubscribeX();
+        unsubscribeY();
+      };
+    }, [width, height, x, y, rectPosition.x, rectPosition.y]);
+
+    useEffect(() => {
+      mounted.current = true;
+      return () => {
+        mounted.current = false;
+      };
+    }, []);
+
+    useEffect(() => {
+      if (!isSkipIntroMotion && isParentAnimationComplete && mounted.current) {
+        controls.start('animate').then(() => {
+          if (mounted.current) {
+            controls
+              .start({
+                width: window.innerWidth * 2,
+                height: window.innerHeight * 2,
+                transition: {
+                  delay: 0.5,
+                  duration: 1,
+                  ease: [0.32, 0, 0.67, 1],
+                },
+              })
+              .then(() => {
+                if (mounted.current) {
+                  setIsIntroEnded(true);
+                }
+              });
+          }
+        });
+      }
+    }, [controls, isParentAnimationComplete]);
+
+    return (
+      <motion.rect
+        variants={maskAnimation}
+        initial="initial"
+        animate={controls}
+        style={{ x, y, width, height, willChange: 'width, height, transform' }}
+        rx={5}
+        ry={5}
+      />
+    );
+  }
+
+  const parentVariants = {
+    hidden: {},
+    visible: {
+      transition: { staggerChildren: 0.35 },
+    },
+  };
+
+  const childVariants = {
+    hidden: { translateY: '100%' },
+    visible: {
+      translateY: '0%',
+      transition: { type: 'linear', duration: 0.35 },
+    },
+  };
+
+  const handleAnimationComplete = () => {
+    setIsParentAnimationComplete(true);
+  };
+
+  useEffect(() => {
+    if (!isIntroEnded) {
+      document.body.classList.add('loading');
+      return;
+    }
+
+    document.body.classList.remove('loading');
+  }, [isIntroEnded]);
+
   return (
     <div className={container}>
-      <div className={content}>
-        <div className={inner}>
-          <div className={video}>
-            <video autoPlay muted loop>
-              <source src="videos/main/hero/video.mp4" />
-            </video>
+      <div className={content} style={{ clipPath: 'url(#contentMask)' }}>
+        <video className={videoBackground} autoPlay muted loop>
+          <source src="/videos/main/hero/video.mp4"></source>
+        </video>
+        <div className={blend} />
 
-            <div className={message}>
-              <span>당신을 위한 성공 파트너</span>
-              <span>지코드시스템</span>
-            </div>
+        <div className={slogan}>
+          <Inner>
+            {isIntroEnded ? (
+              <SlideInUpText staggerChildren={0.7} delay={0.7}>
+                <span>맞춤형 솔루션 제공을 </span>
+                <span>약속합니다.</span>
+              </SlideInUpText>
+            ) : (
+              <></>
+            )}
+          </Inner>
+        </div>
 
-            <div className={topButtonContainer}>
-              <p>💡</p>
-            </div>
-
-            <div className={bottomButtonContainer}>
-              <button className={bottomButton}>
-                <span>1</span>
-                <svg viewBox="0 0 64 64">
-                  <circle cx="32" cy="32" r="32" />
-                  <path d="M34.9292 25.5325L33.515 26.9467L38.1748 31.6065L23 31.6074V33.6015L38.1748 33.6005L33.515 38.2604L34.9292 39.6746L42.0002 32.6035L34.9292 25.5325Z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <ul className={items}>
-            <li>1</li>
-            <li>2</li>
-            <li>3</li>
-          </ul>
+        <div className={chevron}>
+          <svg viewBox="0 0 32 32">
+            <path d="M29.5647 17.5838C29.8384 17.3473 30 17.0422 30 16.6807C30 15.9589 29.3707 15.4167 28.533 15.4167C28.13 15.4167 27.7593 15.5559 27.4849 15.7782L16.0084 25.8889L4.53114 15.7782C4.25742 15.5559 3.8709 15.4167 3.4837 15.4167C2.64533 15.4167 2.00021 15.9589 2.00021 16.6807C2.00021 17.0422 2.16184 17.3473 2.43556 17.5838L14.9279 28.5834C15.1858 28.8477 15.5888 29 16.0077 29C16.4114 29 16.7821 28.8477 17.0881 28.5834L29.5647 17.5838ZM29.5647 5.18091C29.8384 4.93084 30 4.62566 30 4.2784C30 3.55603 29.3707 3.00078 28.533 3.00078C28.13 3.00078 27.7593 3.13944 27.4849 3.36166L16.0084 13.4724L4.53114 3.36166C4.25742 3.13944 3.8709 3.00019 3.4837 3.00019C3.28796 2.9973 3.09355 3.02839 2.91205 3.0916C2.73055 3.15481 2.56568 3.24886 2.42725 3.36813C2.28882 3.48741 2.17967 3.62947 2.10631 3.78585C2.03294 3.94224 1.99686 4.10975 2.00021 4.2784C2.00007 4.44412 2.03852 4.60818 2.1133 4.76087C2.18808 4.91355 2.29767 5.05175 2.43556 5.16728L14.9279 16.1811C15.1858 16.4448 15.5888 16.5841 16.0077 16.5841C16.4114 16.5841 16.7821 16.4448 17.0881 16.1811L29.5647 5.18091Z" />
+          </svg>
         </div>
       </div>
+
+      {!isIntroEnded && (
+        <>
+          <div style={{ position: 'absolute', height: maskMessageHeight }}>
+            <svg className={maskSvg}>
+              <defs>
+                <clipPath id="contentMask">
+                  <MaskRect
+                    rectPosition={rectPosition}
+                    isParentAnimationComplete={isParentAnimationComplete}
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+          </div>
+
+          <div className={intro}>
+            <motion.ul
+              className={messages}
+              variants={parentVariants}
+              initial="hidden"
+              animate="visible"
+              onAnimationComplete={handleAnimationComplete}
+            >
+              <li className={message}>
+                <motion.div className={group} variants={childVariants}>
+                  <span>{`신속한 고객 `}</span>
+                  <span>{`응대와 서비스로`}</span>
+                </motion.div>
+              </li>
+              <li className={message}>
+                <motion.div className={group} variants={childVariants}>
+                  <span>
+                    <b>{`지코드시스템`}</b>은
+                  </span>
+
+                  <div className={fluidMessage}>
+                    <motion.div
+                      variants={maskAnimation}
+                      initial="initial"
+                      animate={isParentAnimationComplete && 'animate'}
+                      ref={maskRef}
+                    >
+                      <span />
+                    </motion.div>
+                    <span>{`가맹주님들의`}</span>
+                  </div>
+                </motion.div>
+              </li>
+              <li className={message}>
+                <motion.div className={group} variants={childVariants}>
+                  <span>{`든든한 사업 파트너가 `}</span>
+                  <span>{`되겠습니다.`}</span>
+                </motion.div>
+              </li>
+            </motion.ul>
+          </div>
+        </>
+      )}
     </div>
   );
 }

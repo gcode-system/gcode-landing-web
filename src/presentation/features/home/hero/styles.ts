@@ -1,173 +1,179 @@
 import { css } from '@emotion/css';
-import { desktopInnerMaxWidth } from '@presentation/assets/styles/variables';
+import { chevronUpDown } from '@presentation/assets/styles/keyframes';
+import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
+import {
+  introMaskHeight,
+  mobileIntroScaleUpSize,
+  mobileMaskGap,
+} from '@presentation/assets/styles/variables';
 
 export const container = css`
-  margin-top: 9.2rem;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
 `;
 
-export const content = css`
-  position: relative;
+export const maskSvg = css`
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+`;
+
+export const intro = css`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: #ffffff;
+  z-index: 1;
 `;
 
-export const inner = css`
-  max-width: ${desktopInnerMaxWidth};
-  width: 100%;
-  padding: 0 2rem;
+export const messages = css`
   display: flex;
-  gap: 1.6rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
 
-  > div {
-    position: relative;
-    border-radius: 36px;
-    overflow: hidden;
+  @media ${breakPoints.lgDown} {
+    gap: ${mobileMaskGap}rem;
   }
-`;
 
-export const video = css`
-  flex: 5.5;
-  aspect-ratio: 16 / 9;
+  span {
+    position: relative;
+    top: 0.2rem;
+    display: inline-block;
+    white-space: break-spaces;
 
-  video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    @media ${breakPoints.lgDown} {
+      white-space: unset;
+    }
+  }
+
+  b {
+    font-weight: 700;
+    color: #2d5af0;
   }
 `;
 
 export const message = css`
   position: relative;
-  width: 100%;
-  height: 100%;
-  padding-top: 12rem;
-  padding-left: 10rem;
+  overflow: hidden;
+`;
+
+export const group = css`
   display: flex;
-  flex-direction: column;
-`;
+  height: ${`${introMaskHeight}vw`};
+  font-size: ${`${introMaskHeight}vw`};
 
-export const topButtonContainer = css`
-  position: absolute;
-  top: -0.2rem;
-  right: -0.2rem;
-  padding: 3.6rem;
-  background: #ffffff;
-  border-radius: 0 0 0 3.6rem;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: -3.6rem;
-    top: 0;
-    width: 3.8rem;
-    height: 3.8rem;
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M36 38h2V0H0v2c19.9 0 36 16.1 36 36z' fill='%23fff'/%3E%3C/svg%3E");
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: -3.6rem;
-    width: 3.8rem;
-    height: 3.8rem;
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M36 38h2V0H0v2c19.9 0 36 16.1 36 36z' fill='%23fff'/%3E%3C/svg%3E");
-  }
-
-  p {
-    background: #ffffff;
+  @media ${breakPoints.lgDown} {
+    flex-direction: column;
+    align-items: center;
+    gap: ${mobileMaskGap}rem;
+    height: unset;
+    font-size: ${`${introMaskHeight * mobileIntroScaleUpSize}vw`};
   }
 `;
 
-export const bottomButtonContainer = css`
-  position: absolute;
-  bottom: -0.2rem;
-  left: -0.2rem;
-  background: #ffffff;
-  border-radius: 0 3.6rem 0 0;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -3.6rem;
-    width: 3.8rem;
-    height: 3.8rem;
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M2 0H0v38h38v-2C18.1 36 2 19.9 2 0z' fill='%23fff'/%3E%3C/svg%3E");
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    right: -3.6rem;
-    bottom: 0;
-    width: 3.8rem;
-    height: 3.8rem;
-    background-position: 50%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M2 0H0v38h38v-2C18.1 36 2 19.9 2 0z' fill='%23fff'/%3E%3C/svg%3E");
-  }
-`;
-
-export const bottomButton = css`
-  padding: 2rem 8rem;
+export const fluidMessage = css`
   display: flex;
+
+  div:nth-of-type(1) {
+    margin-left: 0.45vw;
+    margin-right: 0.45vw;
+
+    @media ${breakPoints.lgDown} {
+      margin-left: unset;
+      margin-right: 2.5vw;
+    }
+  }
+`;
+
+export const content = css`
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 1.2rem;
+  background: #000000;
+  z-index: 2;
+`;
+
+export const videoBackground = css`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+
+  @media ${breakPoints.lgDown} {
+    object-position: 75%;
+  }
+`;
+
+export const blend = css`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+`;
+
+export const slogan = css`
+  position: absolute;
+  left: 0;
+  bottom: 15.6rem;
+
+  @media ${breakPoints.lgDown} {
+    bottom: 10rem;
+  }
+
+  span {
+    font-size: 2.9vw;
+    font-weight: 500;
+    color: #ffffff;
+
+    @media ${breakPoints.lgDown} {
+      line-height: 145%;
+      word-break: keep-all;
+      font-size: 7.4vw;
+    }
+  }
+`;
+
+export const chevron = css`
+  position: absolute;
+  bottom: 6rem;
+  left: 50%;
+  transform: translateX(-50%);
+
+  @media ${breakPoints.lgDown} {
+    bottom: 4.4rem;
+  }
 
   svg {
-    width: 6.4rem;
+    width: 2.4vw;
     aspect-ratio: 1 / 1;
-  }
+    object-fit: cover;
+    fill: ${palette.white};
+    animation: ${chevronUpDown} 2s infinite;
+    will-change: transform;
 
-  circle {
-    fill: #000000;
-  }
-
-  path {
-    fill: #ffffff;
-  }
-`;
-
-export const items = css`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-
-  li {
-    border-radius: 2.4rem;
-
-    &:nth-of-type(1) {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #367db2;
-    }
-
-    &:nth-of-type(2) {
-      flex: 2;
-      background: #f3f3f3;
-    }
-
-    &:nth-of-type(3) {
-      flex: 1.3;
-      background: #caddeb;
+    @media ${breakPoints.lgDown} {
+      width: 3.2rem;
     }
   }
 `;

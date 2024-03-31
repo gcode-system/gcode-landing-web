@@ -11,11 +11,13 @@ import {
   widthExpand,
 } from '@presentation/assets/styles/keyframes';
 import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: fixed;
   max-width: ${mobileNavsWidth};
-  height: calc(100vh - ${mobileHeaderHeight});
+  /* height: calc(100vh - ${mobileHeaderHeight}); */
+  height: 100vh;
   padding: 4.8rem 2rem 7.6rem;
   border-right: 0.1rem solid ${palette.gray};
   background: ${palette.white};
@@ -26,6 +28,10 @@ export const container = css`
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};
   z-index: 2;
+
+  @media ${breakPoints.lgDown} {
+    padding: 8.8rem 2rem 7.6rem;
+  }
 `;
 
 export const content = css`

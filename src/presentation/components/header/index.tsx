@@ -1,16 +1,27 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useRouter } from 'next/router';
 import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
 import { useRecoilState } from 'recoil';
 import { HamburgerState } from '@application/recoil/hamburger';
-import { Section } from '@presentation/components/section';
 import { Logo } from '@presentation/components/logo';
+import { Inner } from '@presentation/components/inner';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
-import { container, content, hamburger, hiddenContainer } from './styles';
+import {
+  appearContainer,
+  container,
+  content,
+  hamburger,
+  hiddenContainer,
+  homeInitContainer,
+  mobileImageFilterUnsetContainer,
+} from './styles';
 
 export function Header(): React.ReactNode {
-  const { scrollDir } = useDetectScroll();
+  const router = useRouter();
+  const { scrollDir, scrollPosition } = useDetectScroll();
   const [isHamburgerOpen, setIsHamburgerOpen] = useRecoilState(HamburgerState);
+  const isMainPage = router.pathname === '/';
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -32,12 +43,16 @@ export function Header(): React.ReactNode {
     return (
       <header
         className={`${container} ${
-          !isHamburgerOpen && scrollDir === 'down' ? hiddenContainer : ''
+          !isHamburgerOpen && scrollDir === 'down'
+            ? hiddenContainer
+            : appearContainer
+        } ${scrollPosition.top === 0 && isMainPage ? homeInitContainer : ''} ${
+          isHamburgerOpen ? mobileImageFilterUnsetContainer : ''
         }`}
       >
-        <Section useMaxWidth useHorizontalCenterAlignment>
+        <Inner>
           <div className={content}>
-            <Logo height="50%" aspectRatio="2.9565217391 / 1" alt="" href="/" />
+            <Logo alt="" href="/?intro=skip" />
 
             <div className={hamburger}>
               <Divide
@@ -50,10 +65,10 @@ export function Header(): React.ReactNode {
           </div>
 
           <DesktopNavs />
-        </Section>
+        </Inner>
       </header>
     );
-  }, [isHamburgerOpen, scrollDir]);
+  }, [isHamburgerOpen, scrollDir, scrollPosition]);
 
   return headerContent;
 }

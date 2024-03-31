@@ -12,18 +12,18 @@ export const userPages: UserPageTypes[] = [
       {
         title: 'Menu-2-1',
         link: '/test',
-        description: 'Lorem Ipsum.',
       },
       {
         title: 'Menu-2-2',
         link: '/test',
-        description:
-          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
       },
       {
         title: 'Menu-2-3',
         link: '/test',
-        description: 'Lorem Ipsum is simply dummy text.',
+      },
+      {
+        title: 'Menu-2-4',
+        link: '/test',
       },
     ],
   },
@@ -34,17 +34,14 @@ export const userPages: UserPageTypes[] = [
       {
         title: 'Menu-3-1',
         link: '/test',
-        description: 'Lorem Ipsum.',
       },
       {
         title: 'Menu-3-2',
         link: '/test',
-        description: 'Lorem Ipsum is simply dummy text of the printing',
       },
       {
         title: 'Menu-3-3',
         link: '/test',
-        description: 'Lorem Ipsum is simply dummy text.',
       },
     ],
   },

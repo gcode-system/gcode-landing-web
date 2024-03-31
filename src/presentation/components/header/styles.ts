@@ -4,32 +4,75 @@ import {
   mobileHeaderHeight,
 } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import { palette } from '@presentation/assets/styles/palette';
+
+export const hiddenContainer = css`
+  transform: translateY(-100%);
+`;
+
+export const appearContainer = css`
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(40px);
+  color: ${palette.black};
+
+  img {
+    filter: unset;
+  }
+`;
 
 export const container = css`
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
-  transition: transform 0.2s ease;
+  transition: all 0.2s ease;
   will-change: transform;
+  overflow: hidden;
   z-index: 10;
+
+  img {
+    transition: all 0.2s ease;
+  }
+
+  &.active {
+    background: ${palette.white};
+    color: ${palette.black};
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: ${desktopHeaderHeight};
+      left: 0;
+      width: 100%;
+      height: 0.1rem;
+      background: ${palette.gray};
+    }
+
+    img {
+      filter: unset;
+    }
+  }
 `;
 
-export const hiddenContainer = css`
-  transform: translateY(-100%);
-`;
-
-export const transparentContainer = css`
+export const homeInitContainer = css`
   background: transparent;
+  backdrop-filter: unset;
+  color: ${palette.white};
+  transition: unset;
+
+  img {
+    filter: brightness(10);
+  }
 `;
 
-export const opacityContainer = css`
-  background: hsla(0, 0%, 100%, 0.9);
+export const mobileImageFilterUnsetContainer = css`
+  img {
+    filter: unset;
+  }
 `;
 
 export const content = css`
   position: relative;
-  padding: 0 2rem;
   height: ${desktopHeaderHeight};
   display: flex;
   justify-content: space-between;

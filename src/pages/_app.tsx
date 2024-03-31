@@ -168,7 +168,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <Global styles={globalStyles} />
 
         <main
-          className={`${GMarketSans.className} ${Aggro.className} ${SCDream.className} ${Pretendard.className}`}
+          className={`${GMarketSans.className} ${Aggro.className} ${SCDream.className}`}
         >
           <Component {...pageProps} />
         </main>
