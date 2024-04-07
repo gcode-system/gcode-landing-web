@@ -1,6 +1,8 @@
 import { MachinesTypes } from '@infrastructure/dtos/common';
 import { HistoriesTypes } from '@infrastructure/dtos/home';
 import { Hero } from './hero';
+import { Message } from './message';
+import { Solution } from './solution';
 
 export function Home({
   historiesData,
@@ -20,7 +22,8 @@ export function Home({
   return (
     <>
       <Hero isSkipIntroMotion={isSkipIntroMotion} />
-      <div style={{ height: '200vh' }}></div>
+      <Message />
+      <Solution />
     </>
   );
 }

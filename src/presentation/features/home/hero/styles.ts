@@ -12,6 +12,7 @@ export const container = css`
   position: relative;
   width: 100vw;
   height: 100vh;
+  z-index: 1;
 `;
 
 export const maskSvg = css`
@@ -142,7 +143,7 @@ export const slogan = css`
   }
 
   span {
-    font-size: 2.9vw;
+    font-size: 7.2rem;
     font-weight: 500;
     color: #ffffff;
 

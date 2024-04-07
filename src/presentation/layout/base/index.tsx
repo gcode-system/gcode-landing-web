@@ -1,4 +1,5 @@
 import { useRecoilValue } from 'recoil';
+import { ReactLenis } from '@studio-freight/react-lenis';
 import { HamburgerState } from '@application/recoil/hamburger';
 import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
@@ -12,6 +13,12 @@ import {
   mainTranslate,
 } from './styles';
 
+const lenisOptions = {
+  lerp: 0.1,
+  // duration: 2,
+  smoothWheel: true,
+};
+
 export function BaseLayout(props: BaseLayoutProps) {
   const {
     usePaddingTop = true,
@@ -23,20 +30,24 @@ export function BaseLayout(props: BaseLayoutProps) {
   const isHamburgerOpen = useRecoilValue(HamburgerState);
 
   return (
-    <div
-      className={`${container} ${usePaddingTop ? containerWithPaddingTop : ''}`}
-    >
-      {useHeader && <Header />}
+    <ReactLenis root options={lenisOptions}>
+      <div
+        className={`${container} ${
+          usePaddingTop ? containerWithPaddingTop : ''
+        }`}
+      >
+        {useHeader && <Header />}
 
-      {isHamburgerOpen && <MobileNavs />}
+        {isHamburgerOpen && <MobileNavs />}
 
-      <div className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
-        {children}
+        <div className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
+          {children}
+        </div>
+
+        {useFloatingMenu && <FloatingMenu />}
+
+        {useFooter && <Footer />}
       </div>
-
-      {useFloatingMenu && <FloatingMenu />}
-
-      {useFooter && <Footer />}
-    </div>
+    </ReactLenis>
   );
 }

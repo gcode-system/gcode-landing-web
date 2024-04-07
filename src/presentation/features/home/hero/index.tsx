@@ -32,7 +32,7 @@ const maskAnimation: Variants = {
     width: maskAnimationWidth,
     height: '100%',
     transition: {
-      delay: 0.5,
+      delay: 0.75,
       duration: 1,
       ease: maskTransition,
     },

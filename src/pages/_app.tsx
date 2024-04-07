@@ -159,6 +159,9 @@ export default function App({ Component, pageProps }: AppProps) {
   const [isClient, setIsClient] = useState<boolean>(false);
 
   useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     setIsClient(true);
   }, []);
 

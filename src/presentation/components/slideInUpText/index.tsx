@@ -29,7 +29,7 @@ export function SlideInUpText({
   };
 
   const childVariants = {
-    hidden: { translateY: '100%' },
+    hidden: { translateY: '110%' },
     visible: {
       translateY: '0%',
       transition: { type, duration },
