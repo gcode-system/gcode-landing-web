@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
-import { useRecoilState } from 'recoil';
-import { HamburgerState } from '@application/recoil/hamburger';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { hamburgerState } from '@application/recoil/hamburger';
+import { introMotionState } from '@application/recoil/IntroMotion';
 import { Logo } from '@presentation/components/logo';
 import { Inner } from '@presentation/components/inner';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
@@ -13,14 +14,17 @@ import {
   content,
   hamburger,
   hiddenContainer,
-  homeInitContainer,
+  initContainer,
   mobileImageFilterUnsetContainer,
+  scrollTopContainer,
 } from './styles';
 
 export function Header(): React.ReactNode {
   const router = useRouter();
   const { scrollDir, scrollPosition } = useDetectScroll();
-  const [isHamburgerOpen, setIsHamburgerOpen] = useRecoilState(HamburgerState);
+  const [isHamburgerOpen, setIsHamburgerOpen] = useRecoilState(hamburgerState);
+  const isEndedIntroMotion = useRecoilValue(introMotionState);
+  const [isShowHeader, setIsShowHeader] = useState<boolean>(false);
   const isMainPage = router.pathname === '/';
 
   useEffect(() => {
@@ -39,14 +43,24 @@ export function Header(): React.ReactNode {
     };
   }, [isHamburgerOpen]);
 
+  useEffect(() => {
+    if (isEndedIntroMotion) {
+      setTimeout(() => {
+        setIsShowHeader(true);
+      }, 750);
+    }
+  }, [isEndedIntroMotion]);
+
   const headerContent = useMemo(() => {
     return (
       <header
         className={`${container} ${
+          isShowHeader ? initContainer : hiddenContainer
+        } ${
           !isHamburgerOpen && scrollDir === 'down'
             ? hiddenContainer
             : appearContainer
-        } ${scrollPosition.top === 0 && isMainPage ? homeInitContainer : ''} ${
+        } ${scrollPosition.top === 0 && isMainPage ? scrollTopContainer : ''} ${
           isHamburgerOpen ? mobileImageFilterUnsetContainer : ''
         }`}
       >
@@ -68,7 +82,13 @@ export function Header(): React.ReactNode {
         </Inner>
       </header>
     );
-  }, [isHamburgerOpen, scrollDir, scrollPosition]);
+  }, [
+    isEndedIntroMotion,
+    isHamburgerOpen,
+    isShowHeader,
+    scrollDir,
+    scrollPosition,
+  ]);
 
   return headerContent;
 }

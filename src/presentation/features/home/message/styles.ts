@@ -14,6 +14,9 @@ export const container = css`
   position: relative;
   background: #000000;
   z-index: 0;
+
+  // temp
+  /* opacity: 0.5; */
 `;
 
 export const message = css`

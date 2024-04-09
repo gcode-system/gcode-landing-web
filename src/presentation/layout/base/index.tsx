@@ -1,6 +1,6 @@
 import { useRecoilValue } from 'recoil';
 import { ReactLenis } from '@studio-freight/react-lenis';
-import { HamburgerState } from '@application/recoil/hamburger';
+import { hamburgerState } from '@application/recoil/hamburger';
 import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
 import { FloatingMenu } from '@presentation/components/floatingMenu';
@@ -27,7 +27,7 @@ export function BaseLayout(props: BaseLayoutProps) {
     useFloatingMenu = true,
     children,
   } = props;
-  const isHamburgerOpen = useRecoilValue(HamburgerState);
+  const isHamburgerOpen = useRecoilValue(hamburgerState);
 
   return (
     <ReactLenis root options={lenisOptions}>

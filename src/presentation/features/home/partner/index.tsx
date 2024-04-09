@@ -1,0 +1,30 @@
+import Marquee from 'react-fast-marquee';
+import { PartnerType } from '@infrastructure/dtos/home';
+import { container, marqueeItem } from './styles';
+
+export function Partner({ data }: { data: PartnerType[] }): React.ReactNode {
+  const rowItemLength = 10;
+  const numRows = Math.ceil(data.length / rowItemLength);
+
+  const rows = Array.from({ length: numRows }, (_, rowIndex) => {
+    const items = data.slice(
+      rowIndex * rowItemLength,
+      (rowIndex + 1) * rowItemLength
+    );
+    const isEvenRow = rowIndex % 2 === 0;
+
+    return (
+      <div key={rowIndex}>
+        <Marquee direction={isEvenRow ? 'right' : 'left'} speed={50}>
+          {items.map((item) => (
+            <div key={item.id} className={marqueeItem}>
+              <img src={item.imgUrl} alt={item.id} />
+            </div>
+          ))}
+        </Marquee>
+      </div>
+    );
+  });
+
+  return <div className={container}>{rows}</div>;
+}

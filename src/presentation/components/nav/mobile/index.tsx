@@ -1,5 +1,5 @@
 import { useSetRecoilState } from 'recoil';
-import { HamburgerState } from '@application/recoil/hamburger';
+import { hamburgerState } from '@application/recoil/hamburger';
 import { userPages } from '@infrastructure/data/pages/user';
 import {
   container,
@@ -15,7 +15,7 @@ import {
 } from './styles';
 
 export function MobileNavs(): React.ReactNode {
-  const setIsHamburgerOpen = useSetRecoilState(HamburgerState);
+  const setIsHamburgerOpen = useSetRecoilState(hamburgerState);
 
   const handleCloseHamburger = () => {
     setIsHamburgerOpen(false);

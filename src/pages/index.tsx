@@ -1,28 +1,62 @@
 import { GetServerSideProps } from 'next';
 import { getSelectorsByUserAgent } from 'react-device-detect';
-import { getHistoriesData } from '@application/firebase/services/home';
-import { getMachinesData } from '@application/firebase/services/common';
-import { HistoriesTypes } from '@infrastructure/dtos/home';
-import { MachinesTypes } from '@infrastructure/dtos/common';
+import {
+  getCompareData,
+  getMapData,
+  getPartnerData,
+  getPointData,
+  getReviewData,
+  getServiceData,
+  getSolutionData,
+  getStoreData,
+} from '@application/firebase/services/home';
+import {
+  CompareType,
+  MapType,
+  PartnerType,
+  PointType,
+  ReviewType,
+  ServiceType,
+  SolutionType,
+  StoreType,
+} from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
-  historiesData,
-  machinesData,
+  solutionData,
+  serviceData,
+  pointData,
+  compareData,
+  storeData,
+  reviewData,
+  partnerData,
+  mapData,
   isMobile,
   isSkipIntroMotion,
 }: {
-  historiesData: HistoriesTypes;
-  machinesData: MachinesTypes;
+  solutionData: SolutionType[];
+  serviceData: ServiceType[];
+  pointData: PointType[];
+  compareData: CompareType[];
+  storeData: StoreType[];
+  reviewData: ReviewType[];
+  partnerData: PartnerType[];
+  mapData: MapType;
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }) {
   return (
     <BaseLayout usePaddingTop={false}>
       <Home
-        historiesData={historiesData}
-        machinesData={machinesData}
+        solutionData={solutionData}
+        serviceData={serviceData}
+        pointData={pointData}
+        compareData={compareData}
+        storeData={storeData}
+        reviewData={reviewData}
+        partnerData={partnerData}
+        mapData={mapData}
         isMobile={isMobile}
         isSkipIntroMotion={isSkipIntroMotion}
       />
@@ -31,9 +65,24 @@ export default function HomePage({
 }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const [historiesData, machinesData] = await Promise.all([
-    getHistoriesData(),
-    getMachinesData(),
+  const [
+    solutionData,
+    serviceData,
+    pointData,
+    compareData,
+    storeData,
+    reviewData,
+    partnerData,
+    mapData,
+  ] = await Promise.all([
+    getSolutionData(),
+    getServiceData(),
+    getPointData(),
+    getCompareData(),
+    getStoreData(),
+    getReviewData(),
+    getPartnerData(),
+    getMapData(),
   ]);
 
   const userAgent = context.req.headers['user-agent'] || '';
@@ -42,6 +91,17 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const isSkipIntroMotion = context.query.intro === 'skip';
 
   return {
-    props: { historiesData, machinesData, isMobile, isSkipIntroMotion },
+    props: {
+      solutionData,
+      serviceData,
+      pointData,
+      compareData,
+      storeData,
+      reviewData,
+      partnerData,
+      mapData,
+      isMobile,
+      isSkipIntroMotion,
+    },
   };
 };

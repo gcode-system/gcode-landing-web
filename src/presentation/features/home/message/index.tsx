@@ -126,10 +126,6 @@ export function Message(): React.ReactNode {
   const thirdSpan = useRef<HTMLSpanElement | null>(null);
   const messageRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    console.log('isInRange: ', isInRange);
-  }, [isInRange]);
-
   const { scrollYProgress } = useScroll();
 
   const y = useTransform(
@@ -284,10 +280,6 @@ export function Message(): React.ReactNode {
     [thirdDescOpacityStartPoint, thirdDescOpacityEndPoint],
     [1, 0]
   );
-
-  scrollYProgress.on('change', (value) => {
-    console.log(value);
-  });
 
   useEffect(() => {
     const computeRelativePosition = (

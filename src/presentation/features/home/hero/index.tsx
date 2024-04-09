@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
+import { useLenis } from '@studio-freight/react-lenis';
 import { isMobile } from 'react-device-detect';
+import { useRecoilState } from 'recoil';
+import { introMotionState } from '@application/recoil/IntroMotion';
 import { useDeviceSize } from '@presentation/utils/useDeviceSize';
 import {
   introMaskHeight,
   mobileIntroScaleUpSize,
 } from '@presentation/assets/styles/variables';
+import { SlideInUpText } from '@presentation/components/slideInUpText';
 import { Inner } from '@presentation/components/inner';
 import {
   blend,
@@ -21,7 +25,6 @@ import {
   slogan,
   videoBackground,
 } from './styles';
-import { SlideInUpText } from '@presentation/components/slideInUpText';
 
 const maskAnimationWidth = isMobile ? 80 : 200;
 const maskTransition = [0.645, 0.045, 0.355, 1];
@@ -39,19 +42,18 @@ const maskAnimation: Variants = {
   },
 };
 
-export function Hero({
-  isSkipIntroMotion,
-}: {
-  isSkipIntroMotion: boolean;
-}): React.ReactNode {
+export function Hero(): React.ReactNode {
   const [isParentAnimationComplete, setIsParentAnimationComplete] =
     useState(false);
-  const [isIntroEnded, setIsIntroEnded] = useState<boolean>(isSkipIntroMotion);
+  const [isEndedIntroMotion, setIsEndedIntroMotion] =
+    useRecoilState(introMotionState);
   const { rectPosition, maskRef } = useRectPosition();
   const { deviceWidth } = useDeviceSize();
   const maskMessageHeight = isMobile
     ? `${(introMaskHeight * mobileIntroScaleUpSize * deviceWidth) / 1000}rem`
     : `${(introMaskHeight * deviceWidth) / 1000}rem`;
+
+  const lenis = useLenis();
 
   function useRectPosition() {
     const [rectPosition, setRectPosition] = useState({
@@ -123,7 +125,7 @@ export function Hero({
     }, []);
 
     useEffect(() => {
-      if (!isSkipIntroMotion && isParentAnimationComplete && mounted.current) {
+      if (!isEndedIntroMotion && isParentAnimationComplete && mounted.current) {
         controls.start('animate').then(() => {
           if (mounted.current) {
             controls
@@ -138,7 +140,7 @@ export function Hero({
               })
               .then(() => {
                 if (mounted.current) {
-                  setIsIntroEnded(true);
+                  setIsEndedIntroMotion(true);
                 }
               });
           }
@@ -178,13 +180,12 @@ export function Hero({
   };
 
   useEffect(() => {
-    if (!isIntroEnded) {
-      document.body.classList.add('loading');
-      return;
+    if (!isEndedIntroMotion) {
+      lenis?.stop();
+    } else {
+      lenis?.start();
     }
-
-    document.body.classList.remove('loading');
-  }, [isIntroEnded]);
+  }, [isEndedIntroMotion, lenis]);
 
   return (
     <div className={container}>
@@ -196,7 +197,7 @@ export function Hero({
 
         <div className={slogan}>
           <Inner>
-            {isIntroEnded ? (
+            {isEndedIntroMotion ? (
               <SlideInUpText staggerChildren={0.7} delay={0.7}>
                 <span>맞춤형 솔루션 제공을 </span>
                 <span>약속합니다.</span>
@@ -214,7 +215,7 @@ export function Hero({
         </div>
       </div>
 
-      {!isIntroEnded && (
+      {!isEndedIntroMotion && (
         <>
           <div style={{ position: 'absolute', height: maskMessageHeight }}>
             <svg className={maskSvg}>

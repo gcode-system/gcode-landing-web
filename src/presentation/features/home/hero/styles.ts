@@ -13,6 +13,9 @@ export const container = css`
   width: 100vw;
   height: 100vh;
   z-index: 1;
+
+  // temp
+  /* opacity: 0.5; */
 `;
 
 export const maskSvg = css`

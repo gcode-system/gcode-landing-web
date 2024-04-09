@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
 import { firebaseDB } from 'initFirebase';
 import { useRecoilState, useRecoilValue } from 'recoil';
-import { HamburgerState } from '@application/recoil/hamburger';
-import { CommonState } from '@application/recoil/common';
+import { hamburgerState } from '@application/recoil/hamburger';
+import { commonState } from '@application/recoil/common';
 import { CommonTypes } from '@infrastructure/dtos/common';
 import { container, hiddenContainer } from './styles';
 
 export function Footer(): React.ReactNode {
-  const isHamburgerOpen = useRecoilValue(HamburgerState);
-  const [commonData, setCommonData] = useRecoilState(CommonState);
+  const isHamburgerOpen = useRecoilValue(hamburgerState);
+  const [commonData, setCommonData] = useRecoilState(commonState);
 
   useEffect(() => {
     const fetchCommonData = async () => {
