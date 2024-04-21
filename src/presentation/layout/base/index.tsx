@@ -24,7 +24,7 @@ export function BaseLayout(props: BaseLayoutProps) {
     usePaddingTop = true,
     useHeader = true,
     useFooter = true,
-    useFloatingMenu = true,
+    useFloatingMenu = false,
     children,
   } = props;
   const isHamburgerOpen = useRecoilValue(hamburgerState);

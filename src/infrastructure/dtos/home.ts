@@ -28,7 +28,16 @@ export type PointType = {
 
 export type CompareType = {
   id: string;
-  name: string;
+  title: string;
+  desc: string;
+  item_1_title: string;
+  item_1_desc: string;
+  item_2_title: string;
+  item_2_desc: string;
+  item_3_title: string;
+  item_3_desc: string;
+  item_4_title: string;
+  item_4_desc: string;
   createdAt: string;
 };
 
@@ -46,6 +55,7 @@ export type ReviewType = {
   name: string;
   comment: string;
   order: number;
+  rating: string;
   createdAt: string;
 };
 

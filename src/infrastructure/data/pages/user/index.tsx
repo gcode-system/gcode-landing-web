@@ -2,46 +2,70 @@ import { UserPageTypes } from './types';
 
 export const userPages: UserPageTypes[] = [
   {
-    title: 'Subject-1',
-    link: 'https://www.naver.com',
-  },
-  {
-    title: 'Subject-2',
-    link: '/test',
+    title: '제품소개',
+    link: '/product',
     items: [
       {
-        title: 'Menu-2-1',
-        link: '/test',
+        title: '포스',
+        link: '/product?type=pos',
       },
       {
-        title: 'Menu-2-2',
-        link: '/test',
+        title: '카드단말기',
+        link: '/product?type=card',
       },
       {
-        title: 'Menu-2-3',
-        link: '/test',
+        title: '테이블오더',
+        link: '/product?type=table',
       },
       {
-        title: 'Menu-2-4',
-        link: '/test',
+        title: '키오스크',
+        link: '/product?type=kiosk',
+      },
+      {
+        title: '서빙로봇',
+        link: '/product?type=robot',
       },
     ],
   },
   {
-    title: 'Subject-3',
-    link: '/test',
+    title: '설치사례',
+    link: '/review',
     items: [
       {
-        title: 'Menu-3-1',
-        link: '/test',
+        title: '설치 가맹점',
+        link: '/review',
       },
       {
-        title: 'Menu-3-2',
-        link: '/test',
+        title: '설치 블로그',
+        link: 'https://www.naver.com',
+      },
+    ],
+  },
+  {
+    title: '회사소개',
+    link: '/introduction',
+    items: [
+      {
+        title: '지코드인사',
+        link: '/introduction',
       },
       {
-        title: 'Menu-3-3',
-        link: '/test',
+        title: '사업 소개',
+        link: '/business',
+      },
+    ],
+  },
+  {
+    title: '고객센터',
+    link: '/contact',
+    items: [
+      {
+        title: '상담신청',
+        link: '/contact',
+      },
+      {
+        title: '자주 묻는 질문',
+        link: '/faq',
       },
     ],
   },

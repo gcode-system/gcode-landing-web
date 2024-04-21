@@ -42,10 +42,10 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
   return (
     <div className={container}>
       <SectionTitle
-        title="청맥인사"
-        desc_1="부산 부산진구 중앙대로 716-1"
-        desc_2="지하 1층 ~ 지상 6층 (부전동)"
-        desc_3="* 주차는 건물 지하주차장에 하실 수 있습니다."
+        title="지코드시스템 소개"
+        desc_1="시작을 위한 탁월한 선택!"
+        desc_2="고객과 함께 꾸준히 성장해온"
+        desc_3="지코드시스템의 서비스를 소개합니다."
       />
 
       <div

@@ -38,6 +38,7 @@ export const message = css`
   span {
     position: relative;
     padding-bottom: 1.2rem;
+    white-space: break-spaces;
     font-size: 6.8rem;
     color: #ffffff;
     font-weight: 300;
@@ -113,6 +114,8 @@ export const desc = css`
 
   p {
     font-size: 3.2rem;
+    line-height: 1.45;
+    word-break: keep-all;
     color: #ffffff;
 
     @media ${breakPoints.lgDown} {

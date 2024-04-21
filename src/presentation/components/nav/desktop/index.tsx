@@ -77,7 +77,13 @@ export function DesktopNavs(): React.ReactNode {
               >
                 {item.items.map((listItem, listItemIndex) => (
                   <li key={listItemIndex} className={subItem}>
-                    <Link href={listItem.link} className={subItemLink}>
+                    <Link
+                      href={listItem.link}
+                      target={
+                        listItem.link.startsWith('http') ? '_blank' : '_self'
+                      }
+                      className={subItemLink}
+                    >
                       <h1 className={subItemTitle}>{listItem.title}</h1>
                     </Link>
                   </li>

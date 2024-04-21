@@ -14,7 +14,6 @@ import {
   content,
   hamburger,
   hiddenContainer,
-  initContainer,
   mobileImageFilterUnsetContainer,
   scrollTopContainer,
 } from './styles';
@@ -55,8 +54,6 @@ export function Header(): React.ReactNode {
     return (
       <header
         className={`${container} ${
-          isShowHeader ? initContainer : hiddenContainer
-        } ${
           !isHamburgerOpen && scrollDir === 'down'
             ? hiddenContainer
             : appearContainer

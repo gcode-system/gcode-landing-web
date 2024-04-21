@@ -368,26 +368,26 @@ export function Message(): React.ReactNode {
         <motion.div className={row} style={{ opacity }}>
           <motion.div className={group} style={{ y }}>
             <span ref={firstSpan} className={hiddenSpan}>
-              환자분의 상태
+              풍부한 업계 경력
             </span>
-            <span>가 어떤지 진단하고</span>
+            <span>을 기반으로</span>
           </motion.div>
         </motion.div>
         <motion.div className={row} style={{ opacity }}>
           <motion.div className={group} style={{ y }}>
-            <span>투명한 과정으로</span>
+            <span>고성능 장비 및 </span>
             <span ref={secondSpan} className={hiddenSpan}>
-              진료함
+              최고의 서비스
             </span>
-            <span>으로써,</span>
+            <span>를 더해,</span>
           </motion.div>
         </motion.div>
         <motion.div className={row} style={{ opacity }}>
           <motion.div className={group} style={{ y }}>
             <span ref={thirdSpan} className={hiddenSpan}>
-              환자분의 불편
+              평생의 파트너
             </span>
-            <span>한 부분만이 아닌</span>
+            <span>가 되겠습니다.</span>
           </motion.div>
         </motion.div>
 
@@ -417,19 +417,19 @@ export function Message(): React.ReactNode {
 
         <div className={desc}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>
-            가나다라마바사아자차카타파하
+            {`23년 경력의 노하우를 아낌없이 전수하겠습니다.`}
           </motion.p>
         </div>
 
         <div className={desc}>
           <motion.p style={{ y: secondDescY, opacity: secondDescOpacity }}>
-            아에이오우카케쿠케코사시스세소
+            {`연중무휴 상담원 대기와 평생 A/S 제공을 약속합니다.`}
           </motion.p>
         </div>
 
         <div className={desc}>
           <motion.p style={{ y: thirdDescY, opacity: thirdDescOpacity }}>
-            원투쓰리포파이브식스세븐에잇나인텐
+            {`변치않고 앞으로도 함께 걸어가겠습니다.`}
           </motion.p>
         </div>
       </div>

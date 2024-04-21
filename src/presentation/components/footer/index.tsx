@@ -1,42 +1,93 @@
-import { useEffect } from 'react';
-import { doc, getDoc } from 'firebase/firestore';
-import { firebaseDB } from 'initFirebase';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import Link from 'next/link';
+import NextImage from 'next/image';
+import { useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
-import { commonState } from '@application/recoil/common';
-import { CommonTypes } from '@infrastructure/dtos/common';
-import { container, hiddenContainer } from './styles';
+import {
+  address,
+  container,
+  copyright,
+  hiddenContainer,
+  info,
+  link,
+  logo,
+  tel,
+} from './styles';
 
 export function Footer(): React.ReactNode {
   const isHamburgerOpen = useRecoilValue(hamburgerState);
-  const [commonData, setCommonData] = useRecoilState(commonState);
-
-  useEffect(() => {
-    const fetchCommonData = async () => {
-      try {
-        const docRef = doc(firebaseDB, 'common', 'data');
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-          setCommonData(docSnap.data() as CommonTypes);
-        }
-      } catch (_error) {}
-    };
-
-    if (!commonData) {
-      fetchCommonData();
-    }
-  }, [commonData]);
-
-  if (!commonData) {
-    return <></>;
-  }
 
   return (
     <footer className={`${container} ${isHamburgerOpen && hiddenContainer}`}>
-      <h1>This is Footer Component !!!</h1>
-      <h1>{commonData.company}</h1>
-      <h1>{commonData.owner}</h1>
+      <div className={logo}>
+        <NextImage src={'/logo.svg'} alt={''} fill />
+      </div>
+
+      <div className={tel}>
+        <a href="tel:1688-2283">1688-2283</a>
+      </div>
+
+      <ul className={info}>
+        <li>
+          <span>사업자등록증:</span>
+          <span>000-00-00000</span>
+        </li>
+        <li>
+          <span>대표자:</span>
+          <span>고태준</span>
+        </li>
+        <li>
+          <span>팩스:</span>
+          <span>051-315-4606</span>
+        </li>
+        <li>
+          <span>이메일:</span>
+          <span>cardpos@naver.com</span>
+        </li>
+      </ul>
+
+      <div className={address}>
+        <span>주소:</span>
+        <ul>
+          <li>
+            <span>
+              서울 강남구 광평로 295, 동관동 15층 1518호(수서동, 사이룩스
+              오피스텔)
+            </span>
+          </li>
+          <li>
+            <span>부산광역시 부산진구 백양대로 34번길 18-5</span>
+          </li>
+          <li>
+            <span>경남 창원시 성산구 상남동 070-8195-8969</span>
+          </li>
+          <li>
+            <span>경남 양산시 양주동 070-8195-3691</span>
+          </li>
+          <li>
+            <span>울산 남구 삼산동 070-8195-3335</span>
+          </li>
+          <li>
+            <span>경남 김해시 장유동 070-8195-9118</span>
+          </li>
+        </ul>
+      </div>
+
+      <ul className={link}>
+        <li>
+          <Link href={`/policy`}>
+            <span>서비스이용약관</span>
+          </Link>
+        </li>
+        <li>
+          <Link href={`/privacy`}>
+            <span>개인정보취급방침</span>
+          </Link>
+        </li>
+      </ul>
+
+      <p className={copyright}>
+        Copyright 2024 gcodesystem.co.LTD All right reserved.
+      </p>
     </footer>
   );
 }

@@ -1,7 +1,7 @@
 import { SwiperSlide } from 'swiper/react';
 import { CompareType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
-import { container, slide } from './styles';
+import { container, detail, slide, title } from './styles';
 
 export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
   const slidesPerView = 2;
@@ -20,7 +20,28 @@ export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
         {data.map((item) => (
           <SwiperSlide key={item.id}>
             <div className={slide}>
-              <h1>{item.name}</h1>
+              <div className={title}>
+                <h1>{item.title}</h1>
+                <p>{item.desc}</p>
+              </div>
+              <ul className={detail}>
+                <li>
+                  <h2>{item.item_1_title}</h2>
+                  <span>{item.item_1_desc}</span>
+                </li>
+                <li>
+                  <h2>{item.item_2_title}</h2>
+                  <span>{item.item_2_desc}</span>
+                </li>
+                <li>
+                  <h2>{item.item_3_title}</h2>
+                  <span>{item.item_3_desc}</span>
+                </li>
+                <li>
+                  <h2>{item.item_4_title}</h2>
+                  <span>{item.item_4_desc}</span>
+                </li>
+              </ul>
             </div>
           </SwiperSlide>
         ))}
