@@ -117,6 +117,10 @@ const secondDescOpacityEndPoint = thirdMessageItemWidthStartPoint;
 const thirdDescOpacityStartPoint = dummyMEssageItemWidthStartPoint - descGap;
 const thirdDescOpacityEndPoint = dummyMEssageItemWidthStartPoint;
 
+const companyFoundationYear = 2001;
+const getCurrentYear = () => new Date().getFullYear();
+const careerYears = getCurrentYear() - companyFoundationYear;
+
 export function Message(): React.ReactNode {
   const [spanData, setSpanData] = useState<SpanData[]>([]);
   const [activeItem, setActiveItem] = useState<number | null>(null);
@@ -417,7 +421,7 @@ export function Message(): React.ReactNode {
 
         <div className={desc}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>
-            {`23년 경력의 노하우를 아낌없이 전수하겠습니다.`}
+            {`${careerYears}년 경력의 노하우를 아낌없이 전수하겠습니다.`}
           </motion.p>
         </div>
 

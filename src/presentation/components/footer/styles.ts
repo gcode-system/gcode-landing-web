@@ -1,19 +1,22 @@
 import { css } from '@emotion/css';
 import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyframes';
 import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import {
   desktopPaddingHorizontal,
   mobileNavsAnimationDuration,
   mobileNavsAnimationFillMode,
   mobileNavsAnimationTimingFunction,
+  mobilePaddingHorizontal,
 } from '@presentation/assets/styles/variables';
 
-const footerMargin = '5.2rem';
+const footerDesktopMargin = '5.2rem';
+const footerMobileMargin = '4.8rem';
 
 export const container = css`
   position: relative;
-  margin-top: ${footerMargin};
-  padding: ${footerMargin} ${desktopPaddingHorizontal} 12rem;
+  margin-top: ${footerDesktopMargin};
+  padding: ${footerDesktopMargin} ${desktopPaddingHorizontal} 12rem;
   width: 100vw;
   display: flex;
   flex-direction: column;
@@ -22,6 +25,11 @@ export const container = css`
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};
+
+  @media ${breakPoints.lgDown} {
+    margin-top: ${footerMobileMargin};
+    padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 10rem;
+  }
 `;
 
 export const hiddenContainer = css`
@@ -37,6 +45,10 @@ export const logo = css`
     mix-blend-mode: luminosity;
     filter: brightness(3);
   }
+
+  @media ${breakPoints.lgDown} {
+    width: 12rem;
+  }
 `;
 
 export const tel = css`
@@ -45,6 +57,14 @@ export const tel = css`
   a {
     font-weight: 600;
     font-size: 2.8rem;
+  }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 2.4rem;
+
+    a {
+      font-size: 2.3rem;
+    }
   }
 `;
 
@@ -66,6 +86,26 @@ export const info = css`
 
   span {
     font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 2.4rem;
+
+    flex-direction: column;
+    gap: 0.4rem;
+
+    li {
+      &:not(:first-of-type) {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: unset;
+      }
+    }
+
+    span {
+      font-size: 1.5rem;
+    }
   }
 `;
 
@@ -77,11 +117,28 @@ export const address = css`
   ul {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
+    gap: 1.6rem;
   }
 
   span {
     font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 0.4rem;
+
+    > span {
+      flex-shrink: 0;
+    }
+
+    ul {
+      gap: 0.4rem;
+    }
+
+    span {
+      font-size: 1.5rem;
+    }
   }
 `;
 
@@ -103,10 +160,23 @@ export const link = css`
       opacity: 1;
     }
   }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 4rem;
+    padding: 1.8rem 0;
+
+    span {
+      font-size: 1.4rem;
+    }
+  }
 `;
 
 export const copyright = css`
   margin-top: 3.2rem;
   font-size: 1.4rem;
   opacity: 0.5;
+
+  @media ${breakPoints.lgDown} {
+    font-size: 1.3rem;
+  }
 `;

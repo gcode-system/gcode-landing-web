@@ -86,7 +86,7 @@ export function Footer(): React.ReactNode {
       </ul>
 
       <p className={copyright}>
-        Copyright 2024 gcodesystem.co.LTD All right reserved.
+        {`Copyright ${new Date().getFullYear()} gcodesystem.co.LTD All right reserved.`}
       </p>
     </footer>
   );

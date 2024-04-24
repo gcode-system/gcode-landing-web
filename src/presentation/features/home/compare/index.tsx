@@ -1,10 +1,13 @@
 import { SwiperSlide } from 'swiper/react';
+import { useMedia } from 'react-use';
 import { CompareType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, detail, slide, title } from './styles';
 
 export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
-  const slidesPerView = 2;
+  const isMobile = useMedia('(max-width: 991px)', false);
+
+  const slidesPerView = isMobile ? 1 : 2;
 
   return (
     <div className={container}>
@@ -12,10 +15,7 @@ export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
         title="👀 렌탈 및 온라인 비교"
         dataLength={data.length}
         slidesPerView={slidesPerView}
-        useAutoplay
-        delay={2700}
-        useLoop
-        useNavigation={false}
+        useNavigation={isMobile ? true : false}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

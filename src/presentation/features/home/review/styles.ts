@@ -1,4 +1,5 @@
 import { css } from '@emotion/css';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: relative;
@@ -10,6 +11,7 @@ export const container = css`
 `;
 
 const tailSize = 1.6;
+
 export const slide = css`
   position: relative;
   height: 100%;
@@ -41,11 +43,29 @@ export const slide = css`
     font-size: 1.8rem;
     line-height: 1.6;
   }
+
+  @media ${breakPoints.lgDown} {
+    padding: 2.4rem 2.2rem;
+
+    h1 {
+      margin-top: 2.2rem;
+      font-size: 2rem;
+    }
+
+    p {
+      margin-top: 1rem;
+      font-size: 1.6rem;
+    }
+  }
 `;
 
 export const rating = css`
   span {
     font-size: 2.6rem;
     letter-spacing: 0.4rem;
+
+    @media ${breakPoints.lgDown} {
+      font-size: 1.8rem;
+    }
   }
 `;

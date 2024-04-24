@@ -11,6 +11,7 @@ export function Store({ data }: { data: StoreType[] }): React.ReactNode {
     '(max-width: 1199px) and (min-width: 992px)',
     false
   );
+
   const slidesPerView = isMobile ? 2 : isTablet ? 3 : 4;
 
   return (

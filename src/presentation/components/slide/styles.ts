@@ -1,5 +1,9 @@
 import { css } from '@emotion/css';
-import { desktopPaddingHorizontal } from '@presentation/assets/styles/variables';
+import {
+  desktopPaddingHorizontal,
+  mobilePaddingHorizontal,
+} from '@presentation/assets/styles/variables';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   padding: 18rem ${desktopPaddingHorizontal} 1.2rem;
@@ -8,6 +12,14 @@ export const container = css`
   .swiper {
     margin-top: 2.2rem;
     overflow: visible;
+  }
+
+  @media ${breakPoints.lgDown} {
+    padding: 8.8rem ${mobilePaddingHorizontal} 0;
+
+    .swiper {
+      margin-top: 1.4rem;
+    }
   }
 `;
 
@@ -19,6 +31,10 @@ export const header = css`
   h1 {
     font-weight: 600;
     font-size: 4rem;
+
+    @media ${breakPoints.lgDown} {
+      font-size: 2.4rem;
+    }
   }
 `;
 
@@ -27,8 +43,8 @@ export const navigation = css`
   gap: 0.8rem;
 
   button {
-    aspect-ratio: 1 / 1;
     width: 4.2rem;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -57,6 +73,10 @@ export const navigation = css`
 
     &:first-of-type {
       transform: scaleX(-1);
+    }
+
+    @media ${breakPoints.lgDown} {
+      width: 3.6rem;
     }
   }
 `;
@@ -99,12 +119,22 @@ export const more = css`
     }
 
     p {
-      color: #2d5af0;
+      color: #000000;
       font-weight: 500;
     }
 
     path {
       fill: #2d5af0;
+    }
+  }
+
+  @media ${breakPoints.lgDown} {
+    p {
+      font-size: 1.5rem;
+    }
+
+    svg {
+      width: 1.6rem;
     }
   }
 `;

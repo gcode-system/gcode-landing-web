@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { isMobile } from 'react-device-detect';
 import { Swiper, SwiperClass } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import { SlideProps } from './types';
@@ -80,7 +81,7 @@ export function Slide(props: SlideProps): React.ReactNode {
           handleSwiperUpdate();
         }}
         onSlideChange={handleSwiperUpdate}
-        spaceBetween={60}
+        spaceBetween={isMobile ? 30 : 60}
         slidesPerView={slidesPerView}
         modules={[Autoplay]}
         autoplay={useAutoplay ? autoplayOptions : false}

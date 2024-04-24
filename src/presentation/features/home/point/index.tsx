@@ -10,7 +10,7 @@ export function Point({ data }: { data: PointType[] }): React.ReactNode {
     '(max-width: 1199px) and (min-width: 992px)',
     false
   );
-  const slidesPerView = isMobile ? 1 : isTablet ? 2 : 3;
+  const slidesPerView = isMobile ? 1.25 : isTablet ? 2 : 3;
 
   return (
     <div className={container}>

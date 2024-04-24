@@ -1,4 +1,5 @@
 import { css } from '@emotion/css';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: relative;
@@ -7,6 +8,10 @@ export const container = css`
   flex-direction: column;
   gap: 2.4rem;
   z-index: 1;
+
+  @media ${breakPoints.lgDown} {
+    padding: 8rem 0 6.4rem;
+  }
 `;
 
 export const marqueeItem = css`
@@ -22,5 +27,9 @@ export const marqueeItem = css`
     left: 0;
     width: 100%;
     object-fit: cover;
+  }
+
+  @media ${breakPoints.lgDown} {
+    width: 25vw;
   }
 `;

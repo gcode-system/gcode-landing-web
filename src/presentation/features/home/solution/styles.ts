@@ -62,7 +62,7 @@ export const item = css`
     z-index: 1;
 
     @media ${breakPoints.lgDown} {
-      padding: 2.2rem;
+      padding: 2.8rem 2.2rem;
     }
   }
 
@@ -130,6 +130,15 @@ export const item = css`
 
     @media ${breakPoints.lgDown} {
       flex: 1;
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      ul {
+        margin-top: unset;
+        height: 0;
+      }
     }
   }
 `;
