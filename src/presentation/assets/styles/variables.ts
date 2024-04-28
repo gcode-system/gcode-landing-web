@@ -4,9 +4,9 @@ export const commonBorderRadius = '0.5rem';
 
 // desktop
 export const desktopPaddingHorizontal = 'max(4.8rem, 4.1667vw)';
-export const desktopHeaderHeight = '9.6rem';
+export const desktopHeaderHeight = '9.4rem';
 export const desktopInnerMaxWidth = '171.2rem';
-export const introMaskHeight = 3.2;
+export const introMaskHeight = 3;
 
 // mobile
 export const mobilePaddingHorizontal = '5.1282vw';

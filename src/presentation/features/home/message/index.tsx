@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { isMobile } from 'react-device-detect';
+import { useMedia } from 'react-use';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   blend,
@@ -22,117 +22,117 @@ export type SpanData = {
   text: string;
 };
 
-const slideInUpStartPoint = 0.09;
-const slideInUpEndPoint = 0.12;
-
-const messageOpacityStartPoint = 0.14;
-const messageOpacityEndPoint = 0.17;
-
-const messageTranslateXStartPoint = 0.19;
-const messageTranslateXEndPoint = 0.23;
-
-const messageContainerTranslateYStartPoint = 0.25;
-const messageContainerTranslateYCenterFrontPoint = 0.28;
-const messageContainerTranslateYCenterBackPoint = 0.68;
-const messageContainerTranslateYEndPoint = 0.78;
-
-const messageObjectGap = 0.14;
-const messagePointGap = 0.11;
-
-const firstMessageItemWidthStartPoint = 0.24;
-const firstMessageItemWidthCenterPoint =
-  firstMessageItemWidthStartPoint + messagePointGap;
-const firstMessageItemWidthEndPoint =
-  firstMessageItemWidthCenterPoint + messagePointGap;
-
-const secondMessageItemWidthStartPoint =
-  firstMessageItemWidthStartPoint + messageObjectGap;
-const secondMessageItemWidthCenterPoint =
-  secondMessageItemWidthStartPoint + messagePointGap;
-const secondMessageItemWidthEndPoint =
-  secondMessageItemWidthCenterPoint + messagePointGap;
-
-const thirdMessageItemWidthStartPoint =
-  secondMessageItemWidthStartPoint + messageObjectGap;
-const thirdMessageItemWidthCenterPoint =
-  thirdMessageItemWidthStartPoint + messagePointGap;
-const thirdMessageItemWidthEndPoint =
-  thirdMessageItemWidthCenterPoint + messagePointGap;
-
-const dummyMEssageItemWidthStartPoint =
-  thirdMessageItemWidthStartPoint + messageObjectGap;
-
-const messageBorderRadiusGap = 0.04;
-const messageBorderRadiusStop = 0.12;
-const messageBorderRadiusObjectGap = 0.1;
-
-const firstMessageBorderRadiusStartPoint = 0.26;
-const firstMessageBorderRadiusCenterFrontPoint =
-  firstMessageBorderRadiusStartPoint + messageBorderRadiusGap;
-const firstMessageBorderRadiusCenterEndPoint =
-  firstMessageBorderRadiusCenterFrontPoint + messageBorderRadiusStop;
-const firstMessageBorderRadiusEndPoint =
-  firstMessageBorderRadiusCenterEndPoint + messageBorderRadiusGap;
-
-const secondMessageBorderRadiusStartPoint =
-  firstMessageBorderRadiusStartPoint + messageBorderRadiusObjectGap;
-const secondMessageBorderRadiusCenterFrontPoint =
-  secondMessageBorderRadiusStartPoint + messageBorderRadiusGap;
-const secondMessageBorderRadiusCenterEndPoint =
-  secondMessageBorderRadiusCenterFrontPoint + messageBorderRadiusStop;
-const secondMessageBorderRadiusEndPoint =
-  secondMessageBorderRadiusCenterEndPoint + messageBorderRadiusGap;
-
-const thirdMessageBorderRadiusStartPoint =
-  secondMessageBorderRadiusStartPoint + messageBorderRadiusObjectGap;
-const thirdMessageBorderRadiusCenterFrontPoint =
-  thirdMessageBorderRadiusStartPoint + messageBorderRadiusGap;
-const thirdMessageBorderRadiusCenterEndPoint =
-  thirdMessageBorderRadiusCenterFrontPoint + messageBorderRadiusStop;
-const thirdMessageBorderRadiusEndPoint =
-  thirdMessageBorderRadiusCenterEndPoint + messageBorderRadiusGap;
-
-const descGap = 0.015;
-const descMobileGap = 0.04;
-
-const firstDescYStartPoint = isMobile
-  ? firstMessageItemWidthStartPoint + descMobileGap
-  : firstMessageItemWidthStartPoint + descGap;
-const firstDescYEndPoint = isMobile
-  ? firstMessageItemWidthStartPoint + descMobileGap * 2
-  : firstMessageItemWidthStartPoint + descGap * 2;
-
-const secondDescYStartPoint = secondMessageItemWidthStartPoint + descGap;
-const secondDescYEndPoint = secondMessageItemWidthStartPoint + descGap * 2;
-
-const thirdDescYStartPoint = thirdMessageItemWidthStartPoint + descGap;
-const thirdDescYEndPoint = thirdMessageItemWidthStartPoint + descGap * 2;
-
-const firstDescOpacityStartPoint = secondMessageItemWidthStartPoint - descGap;
-const firstDescOpacityEndPoint = secondMessageItemWidthStartPoint;
-
-const secondDescOpacityStartPoint = thirdMessageItemWidthStartPoint - descGap;
-const secondDescOpacityEndPoint = thirdMessageItemWidthStartPoint;
-
-const thirdDescOpacityStartPoint = dummyMEssageItemWidthStartPoint - descGap;
-const thirdDescOpacityEndPoint = dummyMEssageItemWidthStartPoint;
-
-const companyFoundationYear = 2001;
-const getCurrentYear = () => new Date().getFullYear();
-const careerYears = getCurrentYear() - companyFoundationYear;
-
 export function Message(): React.ReactNode {
   const [spanData, setSpanData] = useState<SpanData[]>([]);
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const [isInRange, setIsInRange] = useState<boolean>(false);
+  const [startYRatio, setStartYRatio] = useState<number>(0);
+  const [endYRatio, setEndYRatio] = useState<number>(0);
+  const [heightRatio, setHeightRatio] = useState<number>(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const firstSpan = useRef<HTMLSpanElement | null>(null);
   const secondSpan = useRef<HTMLSpanElement | null>(null);
   const thirdSpan = useRef<HTMLSpanElement | null>(null);
   const messageRef = useRef<HTMLDivElement | null>(null);
 
+  const isMobile = useMedia('(max-width: 991px)', false);
+
   const { scrollYProgress } = useScroll();
 
-  const y = useTransform(
+  const globalDuration = 0.03;
+  const sectionLength = 4;
+  const firstMessageAnimationLength = 3;
+
+  const slideInUpStartPoint = startYRatio;
+  const slideInUpEndPoint = slideInUpStartPoint + globalDuration;
+
+  const messageOpacityStartPoint =
+    startYRatio +
+    (heightRatio / sectionLength / firstMessageAnimationLength) * 1;
+  const messageOpacityEndPoint = messageOpacityStartPoint + globalDuration;
+
+  const messageTranslateXStartPoint =
+    startYRatio +
+    (heightRatio / sectionLength / firstMessageAnimationLength) * 2;
+  const messageTranslateXEndPoint =
+    messageTranslateXStartPoint + globalDuration;
+
+  const firstMessageItemWidthStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 1;
+  const firstMessageItemWidthEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 2;
+  const firstMessageItemWidthCenterPoint =
+    (firstMessageItemWidthStartPoint + firstMessageItemWidthEndPoint) / 2;
+
+  const secondMessageItemWidthStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 2;
+  const secondMessageItemWidthEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 3;
+  const secondMessageItemWidthCenterPoint =
+    (secondMessageItemWidthStartPoint + secondMessageItemWidthEndPoint) / 2;
+
+  const thirdMessageItemWidthStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 3;
+  const thirdMessageItemWidthEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 4;
+  const thirdMessageItemWidthCenterPoint =
+    (thirdMessageItemWidthStartPoint + thirdMessageItemWidthEndPoint) / 2;
+
+  const firstMessageBorderRadiusStartPoint = firstMessageItemWidthStartPoint;
+  const firstMessageBorderRadiusEndPoint = firstMessageItemWidthEndPoint;
+  const firstMessageBorderRadiusCenterFrontPoint =
+    firstMessageItemWidthCenterPoint - globalDuration / 2;
+  const firstMessageBorderRadiusCenterEndPoint =
+    firstMessageItemWidthCenterPoint + globalDuration / 2;
+
+  const secondMessageBorderRadiusStartPoint = secondMessageItemWidthStartPoint;
+  const secondMessageBorderRadiusEndPoint = secondMessageItemWidthEndPoint;
+  const secondMessageBorderRadiusCenterFrontPoint =
+    secondMessageItemWidthCenterPoint - globalDuration / 2;
+  const secondMessageBorderRadiusCenterEndPoint =
+    secondMessageItemWidthCenterPoint + globalDuration / 2;
+
+  const thirdMessageBorderRadiusStartPoint = thirdMessageItemWidthStartPoint;
+  const thirdMessageBorderRadiusEndPoint = thirdMessageItemWidthEndPoint;
+  const thirdMessageBorderRadiusCenterFrontPoint =
+    thirdMessageItemWidthCenterPoint - globalDuration / 2;
+  const thirdMessageBorderRadiusCenterEndPoint =
+    thirdMessageItemWidthCenterPoint + globalDuration / 2;
+
+  const firstDescYStartPoint = startYRatio + (heightRatio / sectionLength) * 1;
+  const firstDescYEndPoint = firstDescYStartPoint + globalDuration;
+  const firstDescOpacityStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 2 - globalDuration;
+  const firstDescOpacityEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 2;
+
+  const secondDescYStartPoint = startYRatio + (heightRatio / sectionLength) * 2;
+  const secondDescYEndPoint = secondDescYStartPoint + globalDuration;
+  const secondDescOpacityStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 3 - globalDuration;
+  const secondDescOpacityEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 3;
+
+  const thirdDescYStartPoint = startYRatio + (heightRatio / sectionLength) * 3;
+  const thirdDescYEndPoint = thirdDescYStartPoint + globalDuration;
+  const thirdDescOpacityStartPoint =
+    startYRatio + (heightRatio / sectionLength) * 4 - globalDuration * 2;
+  const thirdDescOpacityEndPoint =
+    startYRatio + (heightRatio / sectionLength) * 4 - globalDuration;
+
+  const messageContainerTranslateYStartPoint =
+    startYRatio +
+    (heightRatio / sectionLength / firstMessageAnimationLength) * 3;
+  const messageContainerTranslateYCenterFrontPoint =
+    messageContainerTranslateYStartPoint + globalDuration;
+  const messageContainerTranslateYCenterBackPoint = endYRatio - globalDuration;
+  const messageContainerTranslateYEndPoint = endYRatio + globalDuration;
+
+  const companyFoundationYear = 2001;
+  const getCurrentYear = () => new Date().getFullYear();
+  const careerYears = getCurrentYear() - companyFoundationYear;
+
+  const messageY = useTransform(
     scrollYProgress,
     [slideInUpStartPoint, slideInUpEndPoint],
     ['110%', '0%']
@@ -157,6 +157,7 @@ export function Message(): React.ReactNode {
     [messageTranslateXStartPoint, messageTranslateXEndPoint],
     spanData.length > 2 ? [spanData[2].x, isMobile ? 20 : 120] : [0, 0]
   );
+
   const getLeftPosition = (index: number) => {
     switch (index) {
       case 0:
@@ -175,10 +176,14 @@ export function Message(): React.ReactNode {
     [
       messageContainerTranslateYStartPoint,
       messageContainerTranslateYCenterFrontPoint,
-      messageContainerTranslateYCenterBackPoint,
-      messageContainerTranslateYEndPoint,
+      isMobile
+        ? messageContainerTranslateYCenterBackPoint + globalDuration
+        : messageContainerTranslateYCenterBackPoint,
+      isMobile
+        ? messageContainerTranslateYEndPoint + globalDuration
+        : messageContainerTranslateYEndPoint,
     ],
-    ['0%', isMobile ? '-27%' : '-18%', isMobile ? '-27%' : '-18%', '-100%']
+    ['0%', isMobile ? '-27%' : '-18%', isMobile ? '-27%' : '-18%', '-86%']
   );
 
   const firstItemImgWidth = useTransform(
@@ -237,7 +242,7 @@ export function Message(): React.ReactNode {
       thirdMessageItemWidthEndPoint,
     ],
     [
-      isMobile ? '90%' : '70%',
+      isMobile ? '90%' : '76%',
       isMobile ? '100%' : '120%',
       isMobile ? '100%' : '120%',
     ]
@@ -255,7 +260,10 @@ export function Message(): React.ReactNode {
 
   const firstDescY = useTransform(
     scrollYProgress,
-    [firstDescYStartPoint, firstDescYEndPoint],
+    [
+      isMobile ? firstDescYStartPoint + globalDuration : firstDescYStartPoint,
+      isMobile ? firstDescYEndPoint + globalDuration : firstDescYEndPoint,
+    ],
     ['110%', '0%']
   );
   const secondDescY = useTransform(
@@ -281,7 +289,14 @@ export function Message(): React.ReactNode {
   );
   const thirdDescOpacity = useTransform(
     scrollYProgress,
-    [thirdDescOpacityStartPoint, thirdDescOpacityEndPoint],
+    [
+      isMobile
+        ? thirdDescOpacityStartPoint + globalDuration
+        : thirdDescOpacityStartPoint,
+      isMobile
+        ? thirdDescOpacityEndPoint + globalDuration
+        : thirdDescOpacityEndPoint,
+    ],
     [1, 0]
   );
 
@@ -321,10 +336,7 @@ export function Message(): React.ReactNode {
 
   useEffect(() => {
     const checkRange = (value: number) => {
-      if (
-        value < messageTranslateXEndPoint ||
-        value > messageContainerTranslateYEndPoint
-      ) {
+      if (value < startYRatio || value > endYRatio + 0.1) {
         return -1;
       } else if (
         value >= firstMessageItemWidthStartPoint &&
@@ -343,11 +355,9 @@ export function Message(): React.ReactNode {
       }
     };
 
-    scrollYProgress.on('change', (value) => {
-      setIsInRange(
-        value > messageTranslateXEndPoint &&
-          value <= messageContainerTranslateYEndPoint
-      );
+    const handleScrollChange = (value: number) => {
+      const isInRange = value > startYRatio && value < endYRatio + 0.1;
+      setIsInRange(isInRange);
 
       const range = checkRange(value);
       switch (range) {
@@ -363,14 +373,50 @@ export function Message(): React.ReactNode {
         default:
           setActiveItem(null);
       }
-    });
+    };
+
+    const unsubscribe = scrollYProgress.on('change', handleScrollChange);
+
+    return () => unsubscribe();
+  }, [
+    startYRatio,
+    endYRatio,
+    firstMessageItemWidthStartPoint,
+    secondMessageItemWidthStartPoint,
+    thirdMessageItemWidthStartPoint,
+  ]);
+
+  const updatePosition = () => {
+    const docHeight = document.documentElement.scrollHeight;
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const startY = window.scrollY + rect.top;
+      const endY = window.scrollY + rect.bottom;
+
+      const newStartYRatio = startY / docHeight;
+      const newEndYRatio = endY / docHeight;
+
+      setStartYRatio(newStartYRatio);
+      setEndYRatio(newEndYRatio);
+
+      setHeightRatio(newEndYRatio - newStartYRatio);
+    }
+  };
+
+  useEffect(() => {
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+    };
   }, []);
 
   return (
-    <div className={container}>
+    <div className={container} ref={containerRef}>
       <div className={message} ref={messageRef}>
         <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y }}>
+          <motion.div className={group} style={{ y: messageY }}>
             <span ref={firstSpan} className={hiddenSpan}>
               풍부한 업계 경력
             </span>
@@ -378,7 +424,7 @@ export function Message(): React.ReactNode {
           </motion.div>
         </motion.div>
         <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y }}>
+          <motion.div className={group} style={{ y: messageY }}>
             <span>고성능 장비 및 </span>
             <span ref={secondSpan} className={hiddenSpan}>
               최고의 서비스
@@ -387,7 +433,7 @@ export function Message(): React.ReactNode {
           </motion.div>
         </motion.div>
         <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y }}>
+          <motion.div className={group} style={{ y: messageY }}>
             <span ref={thirdSpan} className={hiddenSpan}>
               평생의 파트너
             </span>
@@ -402,7 +448,10 @@ export function Message(): React.ReactNode {
               className={`${row} ${
                 activeItem === index
                   ? focusMessage
-                  : isInRange && opacityMessage
+                  : isInRange &&
+                    scrollYProgress.get() >= firstMessageItemWidthStartPoint
+                  ? opacityMessage
+                  : ''
               }`}
               style={{
                 position: 'absolute',
@@ -410,7 +459,7 @@ export function Message(): React.ReactNode {
                 top: data.y,
               }}
             >
-              <motion.div className={group} style={{ y }}>
+              <motion.div className={group} style={{ y: messageY }}>
                 <span>
                   <b>{data.text}</b>
                 </span>

@@ -30,22 +30,40 @@ export const container = css`
   z-index: 2;
 
   @media ${breakPoints.lgDown} {
-    padding: 8.8rem 2rem 7.6rem;
+    padding: 10rem 2rem 7.6rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3.6rem;
+
+    &::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 84.4vw;
+      height: ${mobileHeaderHeight};
+      background: ${palette.white};
+    }
   }
 `;
 
 export const content = css`
   display: flex;
   flex-direction: column;
+  gap: 1.2rem;
   white-space: nowrap;
 `;
 
 export const mainItemLink = css``;
 
-export const mainItemTitle = css``;
+export const mainItemTitle = css`
+  font-weight: 700;
+  font-size: 5.6vw;
+`;
 
 export const sub = css`
-  padding-left: 2rem;
+  padding-left: 2.6vw;
 `;
 
 export const subItems = css`
@@ -53,11 +71,20 @@ export const subItems = css`
   flex-direction: column;
 `;
 
-export const subItem = css``;
+export const subItem = css`
+  padding: 0.8rem 0;
+`;
+
+export const subActiveLink = css`
+  font-weight: 500;
+  color: #2d5af0;
+`;
 
 export const subItemLink = css``;
 
-export const subItemTitle = css``;
+export const subItemTitle = css`
+  font-size: 4.4vw;
+`;
 
 export const background = css`
   position: fixed;

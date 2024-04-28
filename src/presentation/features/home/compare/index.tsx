@@ -6,7 +6,6 @@ import { container, detail, slide, title } from './styles';
 
 export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
   const isMobile = useMedia('(max-width: 991px)', false);
-
   const slidesPerView = isMobile ? 1 : 2;
 
   return (
@@ -15,7 +14,7 @@ export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
         title="👀 렌탈 및 온라인 비교"
         dataLength={data.length}
         slidesPerView={slidesPerView}
-        useNavigation={isMobile ? true : false}
+        useNavigation={data.length > slidesPerView}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

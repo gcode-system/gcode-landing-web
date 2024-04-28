@@ -13,8 +13,11 @@ export const container = css`
   gap: 2.6rem;
 
   @media ${breakPoints.lgDown} {
+    padding-bottom: 5.2vmax;
     padding-left: 5.1282vw;
     padding-right: 5.1282vw;
+
+    gap: 1.6rem;
   }
 `;
 
@@ -28,21 +31,15 @@ export const link = css`
   }
 
   h1 {
-    font-size: 2.4rem;
-
-    @media ${breakPoints.lgDown} {
-      font-size: 1.4rem;
-    }
+    font-size: max(1.6rem, 1.33vw);
   }
 
   svg {
-    width: 2.4rem;
+    position: relative;
+    top: -0.1rem;
+    width: max(1.6rem, 1.6vw);
     aspect-ratio: 1 / 1;
     fill: none;
-
-    @media ${breakPoints.lgDown} {
-      width: 1.8rem;
-    }
   }
 
   path {
@@ -57,12 +54,12 @@ export const desc = css`
   flex-direction: column;
 
   span {
-    font-size: 6rem;
     font-weight: 500;
+    font-size: 3vw;
     line-height: 1.4;
 
     @media ${breakPoints.lgDown} {
-      font-size: 2rem;
+      font-size: 5.25vw;
     }
   }
 `;

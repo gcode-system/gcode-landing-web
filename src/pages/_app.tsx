@@ -159,27 +159,11 @@ export default function App({ Component, pageProps }: AppProps) {
   const [isClient, setIsClient] = useState<boolean>(false);
 
   useEffect(() => {
-    // temp
-    // window.history.scrollRestoration = 'manual';
-    // window.scrollTo(0, 0);
+    window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
 
     setIsClient(true);
   }, []);
-
-  /* 
-// temp
-  useEffect(() => {
-    const handleResize = () => {
-      window.location.reload();
-    };
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-   */
 
   return (
     <RecoilRoot>

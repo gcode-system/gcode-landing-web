@@ -10,7 +10,7 @@ export const container = css`
   background: #ffffff;
 
   .swiper {
-    margin-top: 2.2rem;
+    margin-top: 2.8rem;
     overflow: visible;
   }
 
@@ -30,20 +30,18 @@ export const header = css`
 
   h1 {
     font-weight: 600;
-    font-size: 4rem;
-
-    @media ${breakPoints.lgDown} {
-      font-size: 2.4rem;
-    }
+    font-size: max(2.5rem, 1.85vw);
   }
 `;
 
 export const navigation = css`
+  position: relative;
+  top: -0.1rem;
   display: flex;
   gap: 0.8rem;
 
   button {
-    width: 4.2rem;
+    width: max(3.6rem, 2vw);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     display: flex;
@@ -97,13 +95,14 @@ export const more = css`
   }
 
   p {
-    font-size: 1.8rem;
+    white-space: nowrap;
+    font-size: max(1.5rem, 0.75vw);
     color: #000000;
     transition: inherit;
   }
 
   svg {
-    width: 2.2rem;
+    width: max(1.6rem, 0.85vw);
     aspect-ratio: 1 / 1;
     fill: none;
   }
@@ -129,12 +128,5 @@ export const more = css`
   }
 
   @media ${breakPoints.lgDown} {
-    p {
-      font-size: 1.5rem;
-    }
-
-    svg {
-      width: 1.6rem;
-    }
   }
 `;

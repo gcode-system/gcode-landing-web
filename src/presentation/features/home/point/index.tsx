@@ -18,6 +18,7 @@ export function Point({ data }: { data: PointType[] }): React.ReactNode {
         title="👍 지코드의 장점"
         dataLength={data.length}
         slidesPerView={slidesPerView}
+        useNavigation={data.length > slidesPerView}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

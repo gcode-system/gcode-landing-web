@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import NextImage from 'next/image';
 import { useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import {
@@ -19,7 +18,7 @@ export function Footer(): React.ReactNode {
   return (
     <footer className={`${container} ${isHamburgerOpen && hiddenContainer}`}>
       <div className={logo}>
-        <NextImage src={'/logo.svg'} alt={''} fill />
+        <img src={'/logo.svg'} />
       </div>
 
       <div className={tel}>

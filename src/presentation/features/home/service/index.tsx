@@ -18,6 +18,7 @@ export function Service({ data }: { data: ServiceType[] }): React.ReactNode {
         title="🙌 지코드의 서비스"
         dataLength={data.length}
         slidesPerView={slidesPerView}
+        useNavigation={data.length > slidesPerView}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

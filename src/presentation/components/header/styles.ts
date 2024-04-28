@@ -16,9 +16,6 @@ export const container = css`
   overflow: hidden;
   z-index: 10;
 
-  // temp
-  /* opacity: 0.5; */
-
   img {
     transition: all 0.2s ease;
   }
@@ -87,6 +84,23 @@ export const content = css`
 
   @media ${breakPoints.lgDown} {
     height: ${mobileHeaderHeight};
+  }
+`;
+
+export const mobileTelButton = css`
+  display: none;
+`;
+
+export const activeMobileTelButton = css`
+  @media ${breakPoints.lgDown} {
+    position: absolute;
+    top: 50%;
+    right: 20vw;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: red;
   }
 `;
 

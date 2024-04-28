@@ -27,23 +27,23 @@ export const slide = css`
 
   h1 {
     position: absolute;
-    bottom: 2rem;
-    left: 2rem;
+    bottom: 1.4vw;
+    left: 1.4vw;
     z-index: 1;
     font-weight: 500;
-    font-size: 2rem;
+    font-size: max(1.5rem, 0.95vw);
     color: #ffffff;
   }
 
   p {
     margin-top: 2rem;
-    font-size: 2rem;
     line-height: 1.45;
   }
 
   @media ${breakPoints.lgDown} {
     h1 {
-      font-size: 1.6rem;
+      bottom: 2rem;
+      left: 2rem;
     }
   }
 `;

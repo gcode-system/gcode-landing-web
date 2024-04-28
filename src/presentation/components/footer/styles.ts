@@ -28,7 +28,7 @@ export const container = css`
 
   @media ${breakPoints.lgDown} {
     margin-top: ${footerMobileMargin};
-    padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 10rem;
+    padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 11.2rem;
   }
 `;
 
@@ -38,16 +38,14 @@ export const hiddenContainer = css`
 
 export const logo = css`
   position: relative;
-  width: 14rem;
-  aspect-ratio: 1 / 0.3962264151;
+  width: max(12rem, 6vw);
 
   img {
+    width: 100%;
+    aspect-ratio: 1 / 0.3962264151;
+    object-fit: cover;
     mix-blend-mode: luminosity;
     filter: brightness(3);
-  }
-
-  @media ${breakPoints.lgDown} {
-    width: 12rem;
   }
 `;
 
@@ -56,15 +54,11 @@ export const tel = css`
 
   a {
     font-weight: 600;
-    font-size: 2.8rem;
+    font-size: max(2.25rem, 1.12vw);
   }
 
   @media ${breakPoints.lgDown} {
     margin-top: 2.4rem;
-
-    a {
-      font-size: 2.3rem;
-    }
   }
 `;
 
@@ -85,7 +79,7 @@ export const info = css`
   }
 
   span {
-    font-size: 1.6rem;
+    font-size: max(1.6rem, 0.75vw);
     line-height: 1.6;
   }
 
@@ -102,10 +96,6 @@ export const info = css`
         border-left: unset;
       }
     }
-
-    span {
-      font-size: 1.5rem;
-    }
   }
 `;
 
@@ -121,7 +111,7 @@ export const address = css`
   }
 
   span {
-    font-size: 1.6rem;
+    font-size: max(1.6rem, 0.75vw);
     line-height: 1.6;
   }
 
@@ -134,10 +124,6 @@ export const address = css`
 
     ul {
       gap: 0.4rem;
-    }
-
-    span {
-      font-size: 1.5rem;
     }
   }
 `;
@@ -152,7 +138,8 @@ export const link = css`
   border-bottom: 0.1rem solid rgba(255, 255, 255, 0.5);
 
   span {
-    font-size: 1.6rem;
+    font-size: max(1.4rem, 0.65vw);
+
     opacity: 0.5;
     transition: opacity 0.15s ease;
 
@@ -164,19 +151,11 @@ export const link = css`
   @media ${breakPoints.lgDown} {
     margin-top: 4rem;
     padding: 1.8rem 0;
-
-    span {
-      font-size: 1.4rem;
-    }
   }
 `;
 
 export const copyright = css`
   margin-top: 3.2rem;
-  font-size: 1.4rem;
+  font-size: max(1.3rem, 0.6vw);
   opacity: 0.5;
-
-  @media ${breakPoints.lgDown} {
-    font-size: 1.3rem;
-  }
 `;

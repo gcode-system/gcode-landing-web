@@ -16,15 +16,13 @@ export const container = css`
   z-index: 1;
 `;
 
+const animationDealy = 0.3;
+
 export const content = css`
   height: 100vh;
   display: flex;
   background: #ffffff;
   overflow: hidden;
-
-  @media ${breakPoints.lgDown} {
-    flex-direction: column;
-  }
 
   a {
     transform: translateY(100%);
@@ -34,14 +32,21 @@ export const content = css`
     animation: ${translateYAnimation} 0.3s ease forwards;
   }
 
+  &.active a:nth-of-type(1) {
+    animation-delay: ${animationDealy * 0}s;
+  }
   &.active a:nth-of-type(2) {
-    animation-delay: 0.3s;
+    animation-delay: ${animationDealy * 1}s;
   }
   &.active a:nth-of-type(3) {
-    animation-delay: 0.6s;
+    animation-delay: ${animationDealy * 2}s;
   }
   &.active a:nth-of-type(4) {
-    animation-delay: 0.9s;
+    animation-delay: ${animationDealy * 3}s;
+  }
+
+  @media ${breakPoints.lgDown} {
+    flex-direction: column;
   }
 `;
 
@@ -62,7 +67,7 @@ export const item = css`
     z-index: 1;
 
     @media ${breakPoints.lgDown} {
-      padding: 2.8rem 2.2rem;
+      padding: 3.6rem 2.2rem;
     }
   }
 
@@ -89,27 +94,23 @@ export const item = css`
   }
 
   span {
-    font-size: 1.4rem;
-
-    @media ${breakPoints.lgDown} {
-      font-size: 1.3rem;
-    }
+    font-size: max(1.3rem, 0.66vw);
   }
 
   h1 {
     margin-top: 1.6rem;
     font-weight: 500;
-    font-size: 2.6rem;
+    font-size: max(2.2rem, 1.3vw);
 
     @media ${breakPoints.lgDown} {
       margin-top: 1.2rem;
-      font-size: 2rem;
     }
   }
 
   ul {
     height: 0;
-    font-size: 1.4rem;
+
+    font-size: max(1.4rem, 0.66vw);
     overflow: hidden;
   }
 
@@ -120,7 +121,8 @@ export const item = css`
     flex: 0 1 75%;
 
     h1 {
-      font-size: 4rem;
+      margin-top: 2.2rem;
+      font-size: max(2.2rem, 1.8vw);
     }
 
     ul {
@@ -132,7 +134,7 @@ export const item = css`
       flex: 1;
 
       h1 {
-        font-size: 2rem;
+        margin-top: 1.2rem;
       }
 
       ul {

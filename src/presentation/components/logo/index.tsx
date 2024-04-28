@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import NextImage from 'next/image';
 import { useSetRecoilState } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { ImageProps } from './types';
@@ -9,7 +8,7 @@ export function Logo(props: ImageProps): React.ReactNode {
   const { href, alt } = props;
   const setIsHamburgerOpen = useSetRecoilState(hamburgerState);
 
-  const image = <NextImage src={'/logo.svg'} alt={alt} fill />;
+  const image = <img src={'/logo.svg'} alt={alt} />;
 
   return (
     <div className={container}>

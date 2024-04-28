@@ -1,3 +1,4 @@
+import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { userPages } from '@infrastructure/data/pages/user';
@@ -12,10 +13,29 @@ import {
   subItemLink,
   subItemTitle,
   background,
+  subActiveLink,
 } from './styles';
 
+const getTitleIcon = (title: string): string => {
+  switch (title) {
+    case '제품소개':
+      return '⚙️';
+    case '설치사례':
+      return '💬';
+    case '회사소개':
+      return '🏢';
+    case '고객센터':
+      return '🙌';
+    default:
+      return '';
+  }
+};
+
 export function MobileNavs(): React.ReactNode {
+  const router = useRouter();
   const setIsHamburgerOpen = useSetRecoilState(hamburgerState);
+
+  console.log(router.pathname);
 
   const handleCloseHamburger = () => {
     setIsHamburgerOpen(false);
@@ -32,7 +52,9 @@ export function MobileNavs(): React.ReactNode {
               onClick={handleCloseHamburger}
               className={mainItemLink}
             >
-              <h1 className={mainItemTitle}>{item.title}</h1>
+              <h1 className={mainItemTitle}>
+                {getTitleIcon(item.title) + ' ' + item.title}
+              </h1>
             </a>
             {item.items && (
               <div className={sub}>
@@ -42,9 +64,13 @@ export function MobileNavs(): React.ReactNode {
                       <a
                         href={listItem.link}
                         onClick={handleCloseHamburger}
-                        className={subItemLink}
+                        className={`${subItemLink} ${
+                          router.asPath === listItem.link ? subActiveLink : ''
+                        }`}
                       >
-                        <h1 className={subItemTitle}>{listItem.title}</h1>
+                        <h1
+                          className={subItemTitle}
+                        >{`· ${listItem.title}`}</h1>
                       </a>
                     </li>
                   ))}

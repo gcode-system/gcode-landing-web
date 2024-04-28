@@ -14,7 +14,7 @@ export function Slide(props: SlideProps): React.ReactNode {
     useAutoplay = false,
     delay = 2500,
     useLoop = false,
-    useNavigation = true,
+    useNavigation = false,
     moreButtonUrl,
     children,
   } = props;
@@ -31,7 +31,7 @@ export function Slide(props: SlideProps): React.ReactNode {
   const handleSwiperUpdate = () => {
     if (swiperRef.current) {
       setIsBeginning(swiperRef.current.isBeginning);
-      setIsEnd(swiperRef.current.isEnd);
+      setIsEnd(swiperRef.current.activeIndex + 1 === dataLength);
     }
   };
 
@@ -65,7 +65,7 @@ export function Slide(props: SlideProps): React.ReactNode {
 
         {moreButtonUrl && dataLength > slidesPerView && (
           <div className={more}>
-            <Link href={moreButtonUrl}>
+            <Link href={moreButtonUrl} target="_blank">
               <p>더보기</p>
               <svg viewBox="0 0 32 32">
                 <path d="M22 16L12 26L10.6 24.6L19.2 16L10.6 7.4L12 6L22 16Z" />

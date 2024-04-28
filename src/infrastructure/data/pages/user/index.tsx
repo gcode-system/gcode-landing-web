@@ -3,7 +3,7 @@ import { UserPageTypes } from './types';
 export const userPages: UserPageTypes[] = [
   {
     title: '제품소개',
-    link: '/product',
+    link: '/product?type=pos',
     items: [
       {
         title: '포스',

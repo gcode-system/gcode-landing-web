@@ -15,26 +15,16 @@ export const title = css`
 
   h1 {
     font-weight: 500;
-    font-size: 2.6rem;
+    font-size: max(2rem, 1.15vw);
   }
 
   p {
     margin-top: 1.6rem;
     padding-left: 1.4rem;
     border-left: 0.3rem solid ${palette.black};
-    font-size: 2rem;
+    font-size: max(1.7rem, 0.9vw);
     line-height: 1.5;
     word-break: keep-all;
-  }
-
-  @media ${breakPoints.lgDown} {
-    h1 {
-      font-size: 2rem;
-    }
-
-    p {
-      font-size: 1.7rem;
-    }
   }
 `;
 
@@ -49,13 +39,13 @@ export const detail = css`
 
   h2 {
     font-weight: 500;
-    font-size: 2rem;
+    font-size: max(1.8rem, 0.9vw);
   }
 
   span {
     display: inline-block;
-    margin-top: 1.2rem;
-    font-size: 1.8rem;
+    margin-top: 1rem;
+    font-size: max(1.6rem, 0.75vw);
     line-height: 1.6;
     word-break: keep-all;
   }
@@ -64,13 +54,5 @@ export const detail = css`
     margin-top: 1.6rem;
     padding: 3rem 2.8rem;
     gap: 3.2rem;
-
-    h2 {
-      font-size: 1.8rem;
-    }
-
-    span {
-      font-size: 1.6rem;
-    }
   }
 `;

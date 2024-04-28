@@ -8,14 +8,16 @@ export const container = css`
 
 export const slide = css`
   h1 {
-    margin-top: 2.4rem;
+    margin-top: 2.8rem;
+    padding: 0 0.4rem;
     font-weight: 500;
-    font-size: 2.6rem;
+    font-size: max(2rem, 1.15vw);
   }
 
   p {
-    margin-top: 2rem;
-    font-size: 2rem;
+    margin-top: 1.6rem;
+    padding: 0 0.4rem;
+    font-size: max(1.7rem, 0.9vw);
     line-height: 1.45;
   }
 
@@ -23,12 +25,10 @@ export const slide = css`
     h1 {
       margin-top: 2.2rem;
       font-weight: 600;
-      font-size: 2rem;
     }
 
     p {
-      margin-top: 1.2rem;
-      font-size: 1.7rem;
+      margin-top: 1rem;
     }
   }
 `;

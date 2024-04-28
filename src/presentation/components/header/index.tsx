@@ -9,12 +9,14 @@ import { Logo } from '@presentation/components/logo';
 import { Inner } from '@presentation/components/inner';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
 import {
+  activeMobileTelButton,
   appearContainer,
   container,
   content,
   hamburger,
   hiddenContainer,
   mobileImageFilterUnsetContainer,
+  mobileTelButton,
   scrollTopContainer,
 } from './styles';
 
@@ -64,6 +66,15 @@ export function Header(): React.ReactNode {
         <Inner>
           <div className={content}>
             <Logo alt="" href="/?intro=skip" />
+
+            <a
+              href="tel:1688-2283"
+              className={`${mobileTelButton} ${
+                isHamburgerOpen ? activeMobileTelButton : ''
+              }`}
+            >
+              {/* // temp: 3d icon 추가 예정  */}
+            </a>
 
             <div className={hamburger}>
               <Divide

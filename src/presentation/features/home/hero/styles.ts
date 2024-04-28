@@ -13,9 +13,6 @@ export const container = css`
   width: 100vw;
   height: 100vh;
   z-index: 1;
-
-  // temp
-  /* opacity: 0.5; */
 `;
 
 export const maskSvg = css`
@@ -146,14 +143,14 @@ export const slogan = css`
   }
 
   span {
-    font-size: 7.2rem;
+    font-size: max(4.2rem, 2.72vw);
     font-weight: 500;
     color: #ffffff;
 
     @media ${breakPoints.lgDown} {
       line-height: 145%;
       word-break: keep-all;
-      font-size: 7.4vw;
+      font-size: min(max(1.6rem, 7.6vw), 5.2rem);
     }
   }
 `;
@@ -169,15 +166,11 @@ export const chevron = css`
   }
 
   svg {
-    width: 2.4vw;
+    width: min(max(3.2rem, 2.4vw), 6rem);
     aspect-ratio: 1 / 1;
     object-fit: cover;
     fill: ${palette.white};
     animation: ${chevronUpDown} 2s infinite;
     will-change: transform;
-
-    @media ${breakPoints.lgDown} {
-      width: 3.2rem;
-    }
   }
 `;

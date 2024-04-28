@@ -14,9 +14,6 @@ export const container = css`
   position: relative;
   background: #000000;
   z-index: 0;
-
-  // temp
-  /* opacity: 0.5; */
 `;
 
 export const message = css`
@@ -39,13 +36,14 @@ export const message = css`
     position: relative;
     padding-bottom: 1.2rem;
     white-space: break-spaces;
-    font-size: 6.8rem;
-    color: #ffffff;
     font-weight: 300;
+    font-size: 3vw;
+
+    color: #ffffff;
 
     @media ${breakPoints.lgDown} {
       padding-bottom: 0.8rem;
-      font-size: 2.4rem;
+      font-size: 5.33vw;
     }
 
     b {
@@ -72,6 +70,11 @@ export const messages = css`
   position: absolute;
   width: 100%;
   height: 100%;
+  will-change: transform;
+`;
+
+export const opacityMessage = css`
+  opacity: 0.5;
 `;
 
 export const focusMessage = css`
@@ -95,10 +98,6 @@ export const focusMessage = css`
   }
 `;
 
-export const opacityMessage = css`
-  opacity: 0.5;
-`;
-
 export const desc = css`
   position: absolute;
   right: 120px;
@@ -110,17 +109,14 @@ export const desc = css`
     bottom: unset;
     left: 20px;
     top: 36vh;
+    width: calc(100vw - 40px);
   }
 
   p {
-    font-size: 3.2rem;
-    line-height: 1.45;
+    font-size: max(2rem, 1.4vw);
+    line-height: 1.7;
     word-break: keep-all;
     color: #ffffff;
-
-    @media ${breakPoints.lgDown} {
-      font-size: 2rem;
-    }
   }
 `;
 

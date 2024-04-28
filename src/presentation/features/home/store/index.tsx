@@ -23,11 +23,11 @@ export function Store({ data }: { data: StoreType[] }): React.ReactNode {
         useAutoplay
         useLoop
         useNavigation={false}
-        moreButtonUrl="/"
+        moreButtonUrl="http://www.naver.com"
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <Link href={item.link}>
+            <Link href={item.href}>
               <div className={slide}>
                 <div className={image}>
                   <img src={item.imgUrl} alt={item.imgUrl} />

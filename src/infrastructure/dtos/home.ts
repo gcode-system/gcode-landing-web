@@ -5,6 +5,7 @@ export type SolutionType = {
   title: string;
   desc: string;
   order: number;
+  href: string;
   createdAt: string;
 };
 
@@ -43,10 +44,10 @@ export type CompareType = {
 
 export type StoreType = {
   id: string;
-  link: string;
   name: string;
   imgUrl: string;
   order: number;
+  href: string;
   createdAt: string;
 };
 

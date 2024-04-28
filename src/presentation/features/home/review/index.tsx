@@ -1,29 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { useMedia } from 'react-use';
+import { useEffect, useRef } from 'react';
+import { isMobile, isTablet } from 'react-device-detect';
 import { SwiperSlide } from 'swiper/react';
 import { ReviewType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, rating, slide } from './styles';
 
 export function Review({ data }: { data: ReviewType[] }): React.ReactNode {
-  const [isClient, setIsClient] = useState<boolean>(false);
-
-  const isMobile = useMedia('(max-width: 991px)', false);
-  const isTablet = useMedia(
-    '(max-width: 1199px) and (min-width: 992px)',
-    false
-  );
   const slidesPerView = isMobile ? 1.25 : isTablet ? 3 : 4;
-
   const swiperRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isClient) return;
-
     const adjustSlideHeight = () => {
       const swiper = swiperRef.current;
       if (swiper) {
@@ -44,9 +30,10 @@ export function Review({ data }: { data: ReviewType[] }): React.ReactNode {
     };
 
     adjustSlideHeight();
+
     window.addEventListener('resize', adjustSlideHeight);
     return () => window.removeEventListener('resize', adjustSlideHeight);
-  }, [data, isClient]);
+  }, [data]);
 
   return (
     <div className={container} ref={swiperRef}>
@@ -57,7 +44,7 @@ export function Review({ data }: { data: ReviewType[] }): React.ReactNode {
         useAutoplay
         delay={2700}
         useLoop
-        useNavigation={isMobile ? true : false}
+        useNavigation={data.length > slidesPerView}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

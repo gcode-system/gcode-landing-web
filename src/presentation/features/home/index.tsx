@@ -65,7 +65,7 @@ export function Home({
       <Store data={storeData} />
       <Review data={reviewData} />
       <Partner data={partnerData} />
-      <Map data={mapData} />
+      {/* <Map data={mapData} /> */}
     </>
   );
 }

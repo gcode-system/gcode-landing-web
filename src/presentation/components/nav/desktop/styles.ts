@@ -13,12 +13,12 @@ export const container = css`
   align-items: center;
   white-space: nowrap;
 
-  &:hover > div > a {
-    opacity: 0.4;
-  }
-
   @media ${breakPoints.lgDown} {
     display: none;
+  }
+
+  &:hover > div > a {
+    opacity: 0.4;
   }
 `;
 
@@ -59,7 +59,7 @@ export const mainItemLink = css`
 `;
 
 export const mainItemTitle = css`
-  font-size: 0.85vw;
+  font-size: min(max(1.6rem, 0.75vw), 2.2rem);
 `;
 
 export const sub = css``;
@@ -106,5 +106,5 @@ export const subItemLink = css`
 `;
 
 export const subItemTitle = css`
-  font-size: 0.75vw;
+  font-size: min(max(1.5rem, 0.7vw), 2.1rem);
 `;
