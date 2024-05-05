@@ -7,4 +7,7 @@ export enum CollectionEnum {
   SERVICE = 'service',
   SOLUTION = 'solution',
   STORE = 'store',
+  PRODUCT = 'product',
+  CONTACT = 'contact',
+  FAQ = 'faq',
 }

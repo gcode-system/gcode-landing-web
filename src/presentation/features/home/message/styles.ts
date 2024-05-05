@@ -22,6 +22,7 @@ export const message = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -70,6 +71,7 @@ export const messages = css`
   position: absolute;
   width: 100%;
   height: 100%;
+  height: calc(var(--vh, 1vh) * 100);
   will-change: transform;
 `;
 
@@ -132,11 +134,13 @@ export const images = css`
 export const image = css`
   position: relative;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   text-align: center;
   overflow: hidden;
 
   img {
     height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
     object-fit: cover;
   }
 `;
@@ -147,5 +151,6 @@ export const blend = css`
   left: 0;
   width: 100%;
   height: 100%;
+  height: calc(var(--vh, 1vh) * 100);
   background: rgba(0, 0, 0, 0.3);
 `;

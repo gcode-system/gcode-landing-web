@@ -2,7 +2,6 @@ import { firebaseAdminDB } from 'initFirebaseAdmin';
 import { CollectionEnum } from '@infrastructure/enums/home';
 import {
   CompareType,
-  MapType,
   PartnerType,
   PointType,
   ReviewType,
@@ -72,13 +71,4 @@ export async function getPartnerData(): Promise<PartnerType[]> {
     .get();
 
   return dataRef.docs.map((doc) => doc.data() as PartnerType);
-}
-
-export async function getMapData(): Promise<MapType> {
-  const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.MAP)
-    .limit(1)
-    .get();
-
-  return dataRef.docs[0].data() as MapType;
 }

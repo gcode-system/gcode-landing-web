@@ -3,7 +3,7 @@ import { Policy } from '@presentation/features/policy';
 
 export default function PolicyPage() {
   return (
-    <BaseLayout usePaddingTop={false}>
+    <BaseLayout>
       <Policy />
     </BaseLayout>
   );

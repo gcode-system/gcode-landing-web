@@ -3,7 +3,7 @@ import { Business } from '@presentation/features/business';
 
 export default function BusinessPage() {
   return (
-    <BaseLayout usePaddingTop={false}>
+    <BaseLayout usePaddingVertical={false}>
       <Business />
     </BaseLayout>
   );

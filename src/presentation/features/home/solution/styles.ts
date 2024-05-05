@@ -117,6 +117,10 @@ export const item = css`
   li {
   }
 
+  p {
+    line-height: 1.1;
+  }
+
   &:hover {
     flex: 0 1 75%;
 

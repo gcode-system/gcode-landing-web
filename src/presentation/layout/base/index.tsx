@@ -1,6 +1,7 @@
 import { useRecoilValue } from 'recoil';
 import { ReactLenis } from '@studio-freight/react-lenis';
 import { hamburgerState } from '@application/recoil/hamburger';
+import { introMotionState } from '@application/recoil/IntroMotion';
 import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
 import { FloatingMenu } from '@presentation/components/floatingMenu';
@@ -8,46 +9,56 @@ import { Footer } from '@presentation/components/footer';
 import { BaseLayoutProps } from './types';
 import {
   container,
-  containerWithPaddingTop,
   main,
   mainTranslate,
+  widthPaddingHorizontal,
+  widthPaddingVertical,
 } from './styles';
 
 const lenisOptions = {
   lerp: 0.1,
-  // duration: 2,
   smoothWheel: true,
 };
 
 export function BaseLayout(props: BaseLayoutProps) {
   const {
-    usePaddingTop = true,
     useHeader = true,
     useFooter = true,
-    useFloatingMenu = false,
+    useFloatingMenu = true,
+    usePaddingVertical = false,
+    usePaddingHorizontal = true,
+    useLenis = false,
     children,
   } = props;
+
   const isHamburgerOpen = useRecoilValue(hamburgerState);
+  const isEndedIntroMotion = useRecoilValue(introMotionState);
 
-  return (
-    <ReactLenis root options={lenisOptions}>
+  const content = (
+    <div className={`${container}`}>
+      {useHeader && isEndedIntroMotion && <Header />}
+
+      {isHamburgerOpen && isEndedIntroMotion && <MobileNavs />}
+
       <div
-        className={`${container} ${
-          usePaddingTop ? containerWithPaddingTop : ''
-        }`}
+        className={`${main} ${isHamburgerOpen ? mainTranslate : ''} ${
+          usePaddingVertical ? widthPaddingVertical : ''
+        } ${usePaddingHorizontal ? widthPaddingHorizontal : ''}`}
       >
-        {useHeader && <Header />}
-
-        {isHamburgerOpen && <MobileNavs />}
-
-        <div className={`${main} ${isHamburgerOpen ? mainTranslate : ''}`}>
-          {children}
-        </div>
-
-        {useFloatingMenu && <FloatingMenu />}
-
-        {useFooter && <Footer />}
+        {children}
       </div>
+
+      {useFloatingMenu && isEndedIntroMotion && <FloatingMenu />}
+
+      {useFooter && isEndedIntroMotion && <Footer />}
+    </div>
+  );
+
+  return useLenis ? (
+    <ReactLenis root options={lenisOptions}>
+      {content}
     </ReactLenis>
+  ) : (
+    content
   );
 }

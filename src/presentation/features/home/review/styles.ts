@@ -7,6 +7,7 @@ export const container = css`
 
   .swiper-slide {
     cursor: pointer;
+    height: auto;
   }
 `;
 

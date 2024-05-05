@@ -46,6 +46,7 @@ export const globalStyles = () => css`
     border: none;
     outline: none;
     background: none;
+    -webkit-tap-highlight-color: transparent;
   }
   input,
   textarea {
@@ -56,5 +57,35 @@ export const globalStyles = () => css`
   }
   button {
     cursor: pointer;
+  }
+
+  /* toastify */
+  .Toastify__toast-container {
+    white-space: pre-line;
+    line-height: 1.35;
+    font-family: 'SCoreDream';
+    font-size: max(1.6rem, 0.96vw);
+  }
+
+  .Toastify__toast-body {
+    padding: 0.7rem 1rem 0.9rem;
+    gap: 0.2rem;
+    font-family: 'SCoreDream';
+    color: #000000;
+  }
+
+  .Toastify__toast-icon {
+    margin-inline-end: 0.7rem;
+  }
+
+  .Toastify__toast-body > div:last-child {
+    position: relative;
+    top: 0.04rem;
+  }
+
+  .Toastify__close-button {
+    position: relative;
+    top: 0.2rem;
+    right: 0.2rem;
   }
 `;

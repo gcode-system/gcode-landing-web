@@ -1,9 +1,147 @@
-import { container } from './styles';
+import { useState } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+import { v4 as uuidv4 } from 'uuid';
+import dayjs from 'dayjs';
+import { addDoc, collection } from 'firebase/firestore';
+import { firebaseDB } from 'initFirebase';
+import { isMobile } from 'react-device-detect';
+import { toast } from 'react-toastify';
+import { ContactType } from '@infrastructure/dtos/contact';
+import { CollectionEnum } from '@infrastructure/enums/home';
+import { Title } from '@presentation/components/title';
+import { FadeInContent } from '@presentation/components/fadeInContent';
+import { FormErrorMessage } from './components/error';
+import { container, content, row, submit } from './styles';
 
 export function Contact(): React.ReactNode {
+  const [isCreating, setIsCreating] = useState<boolean>(false);
+  const {
+    register,
+    reset,
+    setFocus,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ContactType>();
+
+  const onValid: SubmitHandler<ContactType> = async (data) => {
+    if (isCreating) return;
+
+    setIsCreating(true);
+
+    try {
+      const now = dayjs().toISOString();
+      const newData: ContactType = {
+        id: uuidv4(),
+        name: data.name,
+        location: data.location,
+        email: data.email,
+        tel: data.email,
+        inquiry: data.inquiry,
+        createdAt: now,
+        updatedAt: now,
+      };
+      await addDoc(collection(firebaseDB, CollectionEnum.CONTACT), newData);
+
+      // temp: 이메일 연동
+      // temp: 문자 메시지 연동
+      toast.success(`상담 신청이 완료되었습니다.`);
+      setFocus('name');
+      reset();
+    } catch (error) {
+    } finally {
+      setIsCreating(false);
+    }
+  };
+
+  const onInValid = (errors: Record<string, any>): void => {
+    Object.values(errors).forEach((error): void => {
+      toast.error(error.message);
+    });
+  };
+
   return (
     <div className={container}>
-      <h1>상담신청 페이지</h1>
+      <Title
+        pageTitle="🤝 상담신청"
+        title_1={`상담부터 사후관리까지`}
+        title_2={`전 과정을 철저하게 관리하겠습니다.`}
+      />
+
+      <FadeInContent>
+        <form className={content} onSubmit={handleSubmit(onValid, onInValid)}>
+          <div className={row}>
+            <label htmlFor="name">🏠 매장명</label>
+            <input
+              id="name"
+              type="text"
+              {...register('name', { required: '매장명이 비어있습니다.' })}
+              placeholder="매장명을 입력해주세요."
+              autoFocus
+            />
+            {errors.name && (
+              <FormErrorMessage message={errors.name.message || ''} />
+            )}
+          </div>
+
+          <div className={row}>
+            <label htmlFor="location">📍 지역</label>
+            <input
+              id="location"
+              type="text"
+              {...register('location', { required: '지역이 비어있습니다.' })}
+              placeholder="지역을 입력해주세요."
+            />
+            {errors.location && (
+              <FormErrorMessage message={errors.location.message || ''} />
+            )}
+          </div>
+
+          <div className={row}>
+            <label htmlFor="email">📧 이메일</label>
+            <input
+              id="email"
+              type="email"
+              {...register('email', { required: '이메일이 비어있습니다.' })}
+              placeholder="이메일을 입력해주세요."
+            />
+            {errors.email && (
+              <FormErrorMessage message={errors.email.message || ''} />
+            )}
+          </div>
+
+          <div className={row}>
+            <label htmlFor="tel">📞 연락처</label>
+            <input
+              id="tel"
+              type="tel"
+              {...register('tel', { required: '연락처이 비어있습니다.' })}
+              placeholder="연락처를 입력해주세요."
+            />
+            {errors.tel && (
+              <FormErrorMessage message={errors.tel.message || ''} />
+            )}
+          </div>
+
+          <div className={row}>
+            <label htmlFor="inquiry">💬 문의 내용</label>
+            <textarea
+              id="inquiry"
+              {...register('inquiry', {
+                required: '문의 내용이 비어있습니다.',
+              })}
+              placeholder="문의 내용을 입력해주세요."
+              rows={isMobile ? 14 : 12}
+            />
+            {errors.inquiry && (
+              <FormErrorMessage message={errors.inquiry.message || ''} />
+            )}
+          </div>
+
+          <button type="submit" className={submit}>
+            <span>상담 신청하기</span>
+          </button>
+        </form>
+      </FadeInContent>
     </div>
   );
 }

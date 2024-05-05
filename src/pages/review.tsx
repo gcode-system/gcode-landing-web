@@ -3,7 +3,7 @@ import { Review } from '@presentation/features/review';
 
 export default function ReviewPage() {
   return (
-    <BaseLayout usePaddingTop={false}>
+    <BaseLayout usePaddingVertical={false}>
       <Review />
     </BaseLayout>
   );

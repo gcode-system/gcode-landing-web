@@ -3,7 +3,7 @@ import { Introduction } from '@presentation/features/introduction';
 
 export default function IntroductionPage() {
   return (
-    <BaseLayout usePaddingTop={false}>
+    <BaseLayout usePaddingVertical={false}>
       <Introduction />
     </BaseLayout>
   );

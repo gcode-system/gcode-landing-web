@@ -2,7 +2,6 @@ import { GetServerSideProps } from 'next';
 import { getSelectorsByUserAgent } from 'react-device-detect';
 import {
   getCompareData,
-  getMapData,
   getPartnerData,
   getPointData,
   getReviewData,
@@ -12,7 +11,6 @@ import {
 } from '@application/firebase/services/home';
 import {
   CompareType,
-  MapType,
   PartnerType,
   PointType,
   ReviewType,
@@ -31,7 +29,6 @@ export default function HomePage({
   storeData,
   reviewData,
   partnerData,
-  mapData,
   isMobile,
   isSkipIntroMotion,
 }: {
@@ -42,12 +39,15 @@ export default function HomePage({
   storeData: StoreType[];
   reviewData: ReviewType[];
   partnerData: PartnerType[];
-  mapData: MapType;
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }) {
   return (
-    <BaseLayout usePaddingTop={false}>
+    <BaseLayout
+      usePaddingVertical={false}
+      usePaddingHorizontal={false}
+      useLenis
+    >
       <Home
         solutionData={solutionData}
         serviceData={serviceData}
@@ -56,7 +56,6 @@ export default function HomePage({
         storeData={storeData}
         reviewData={reviewData}
         partnerData={partnerData}
-        mapData={mapData}
         isMobile={isMobile}
         isSkipIntroMotion={isSkipIntroMotion}
       />
@@ -73,7 +72,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     storeData,
     reviewData,
     partnerData,
-    mapData,
   ] = await Promise.all([
     getSolutionData(),
     getServiceData(),
@@ -82,7 +80,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     getStoreData(),
     getReviewData(),
     getPartnerData(),
-    getMapData(),
   ]);
 
   const userAgent = context.req.headers['user-agent'] || '';
@@ -99,7 +96,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       storeData,
       reviewData,
       partnerData,
-      mapData,
       isMobile,
       isSkipIntroMotion,
     },

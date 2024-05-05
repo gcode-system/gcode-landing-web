@@ -3,7 +3,6 @@ import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import {
   CompareType,
-  MapType,
   PartnerType,
   PointType,
   ReviewType,
@@ -24,7 +23,6 @@ import { Map } from './map';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import 'swiper/css/grid';
 
 export function Home({
   solutionData,
@@ -34,7 +32,6 @@ export function Home({
   storeData,
   reviewData,
   partnerData,
-  mapData,
   isMobile,
   isSkipIntroMotion,
 }: {
@@ -45,7 +42,6 @@ export function Home({
   storeData: StoreType[];
   reviewData: ReviewType[];
   partnerData: PartnerType[];
-  mapData: MapType;
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }): React.ReactNode {
@@ -54,6 +50,7 @@ export function Home({
   useEffect(() => {
     setIsEndedIntroMotion(isSkipIntroMotion);
   }, []);
+
   return (
     <>
       <Hero />
@@ -65,7 +62,7 @@ export function Home({
       <Store data={storeData} />
       <Review data={reviewData} />
       <Partner data={partnerData} />
-      {/* <Map data={mapData} /> */}
+      <Map />
     </>
   );
 }

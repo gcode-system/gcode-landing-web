@@ -31,7 +31,6 @@ export const container = css`
 
   @media ${breakPoints.lgDown} {
     padding: 10rem 2rem 7.6rem;
-
     display: flex;
     flex-direction: column;
     gap: 3.6rem;
@@ -41,7 +40,7 @@ export const container = css`
       position: fixed;
       top: 0;
       left: 0;
-      width: 84.4vw;
+      width: ${mobileNavsWidth};
       height: ${mobileHeaderHeight};
       background: ${palette.white};
     }
@@ -76,7 +75,7 @@ export const subItem = css`
 `;
 
 export const subActiveLink = css`
-  font-weight: 500;
+  font-weight: 600;
   color: #2d5af0;
 `;
 

@@ -90,7 +90,9 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
               <span>{itemData.type}</span>
               <h1>{itemData.title}</h1>
               <ul>
-                <li>{itemData.desc}</li>
+                <li>
+                  <p>{itemData.desc}</p>
+                </li>
               </ul>
             </div>
             <img src={itemData.imgUrl} alt={itemData.title} />

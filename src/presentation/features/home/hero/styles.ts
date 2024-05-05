@@ -12,6 +12,7 @@ export const container = css`
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   z-index: 1;
 `;
 
@@ -29,6 +30,7 @@ export const intro = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -101,6 +103,7 @@ export const content = css`
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -114,6 +117,7 @@ export const videoBackground = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   object-fit: cover;
   object-position: center;
   z-index: -2;
@@ -129,6 +133,7 @@ export const blend = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   background: rgba(0, 0, 0, 0.35);
   z-index: -1;
 `;

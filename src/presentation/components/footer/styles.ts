@@ -10,12 +10,12 @@ import {
   mobilePaddingHorizontal,
 } from '@presentation/assets/styles/variables';
 
-const footerDesktopMargin = '5.2rem';
+const footerDesktopMargin = '8rem';
 const footerMobileMargin = '4.8rem';
 
 export const container = css`
   position: relative;
-  margin-top: ${footerDesktopMargin};
+  /* margin-top: ${footerDesktopMargin}; */
   padding: ${footerDesktopMargin} ${desktopPaddingHorizontal} 12rem;
   width: 100vw;
   display: flex;
@@ -27,7 +27,7 @@ export const container = css`
   animation-fill-mode: ${mobileNavsAnimationFillMode};
 
   @media ${breakPoints.lgDown} {
-    margin-top: ${footerMobileMargin};
+    /* margin-top: ${footerMobileMargin}; */
     padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 11.2rem;
   }
 `;
@@ -38,7 +38,7 @@ export const hiddenContainer = css`
 
 export const logo = css`
   position: relative;
-  width: max(12rem, 6vw);
+  width: max(12.8rem, 9.2vw);
 
   img {
     width: 100%;
@@ -50,11 +50,11 @@ export const logo = css`
 `;
 
 export const tel = css`
-  margin-top: 2.8rem;
+  margin-top: 3.2rem;
 
   a {
     font-weight: 600;
-    font-size: max(2.25rem, 1.12vw);
+    font-size: max(2.4rem, 2vw);
   }
 
   @media ${breakPoints.lgDown} {
@@ -79,7 +79,7 @@ export const info = css`
   }
 
   span {
-    font-size: max(1.6rem, 0.75vw);
+    font-size: max(1.6rem, 1vw);
     line-height: 1.6;
   }
 
@@ -111,7 +111,7 @@ export const address = css`
   }
 
   span {
-    font-size: max(1.6rem, 0.75vw);
+    font-size: max(1.6rem, 1vw);
     line-height: 1.6;
   }
 

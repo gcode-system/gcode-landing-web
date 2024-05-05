@@ -37,7 +37,7 @@ export const userPages: UserPageTypes[] = [
       },
       {
         title: '설치 블로그',
-        link: 'https://www.naver.com',
+        link: 'https://blog.naver.com/gcodenet',
       },
     ],
   },

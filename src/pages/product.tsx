@@ -1,15 +1,40 @@
+import { useEffect } from 'react';
+import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
+import { useSetRecoilState } from 'recoil';
+import { introMotionState } from '@application/recoil/IntroMotion';
+import { getProductData } from '@application/firebase/services/product';
+import { ProductType } from '@infrastructure/dtos/product';
 import { BaseLayout } from '@presentation/layout/base';
 import { Product } from '@presentation/features/product';
 
-export default function ProductPage() {
+export default function ProductPage({
+  productData,
+}: {
+  productData: ProductType[];
+}) {
   const router = useRouter();
   const { type } = router.query;
   const validatedType = typeof type === 'string' ? type : 'pos';
+  const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
+
+  useEffect(() => {
+    setIsEndedIntroMotion(true);
+  }, []);
 
   return (
-    <BaseLayout usePaddingTop={false}>
-      <Product type={validatedType} />
+    <BaseLayout usePaddingVertical={true}>
+      <Product type={validatedType} data={productData} />
     </BaseLayout>
   );
 }
+
+export const getServerSideProps: GetServerSideProps = async (_context) => {
+  const [productData] = await Promise.all([getProductData()]);
+
+  return {
+    props: {
+      productData,
+    },
+  };
+};

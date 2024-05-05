@@ -7,6 +7,7 @@ export type SolutionType = {
   order: number;
   href: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type ServiceType = {
@@ -16,6 +17,7 @@ export type ServiceType = {
   desc: string;
   order: number;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type PointType = {
@@ -25,6 +27,7 @@ export type PointType = {
   desc: string;
   order: number;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type CompareType = {
@@ -40,6 +43,7 @@ export type CompareType = {
   item_4_title: string;
   item_4_desc: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type StoreType = {
@@ -49,6 +53,7 @@ export type StoreType = {
   order: number;
   href: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type ReviewType = {
@@ -58,6 +63,7 @@ export type ReviewType = {
   order: number;
   rating: string;
   createdAt: string;
+  updatedAt: string;
 };
 
 export type PartnerType = {
@@ -66,10 +72,5 @@ export type PartnerType = {
   imgUrl: string;
   order: number;
   createdAt: string;
-};
-
-export type MapType = {
-  id: string;
-  imgUrl: string;
-  createdAt: string;
+  updatedAt: string;
 };
