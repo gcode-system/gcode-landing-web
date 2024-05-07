@@ -7,6 +7,8 @@ export const container = css`
 `;
 
 export const slide = css`
+  cursor: pointer;
+
   h1 {
     margin-top: 2.8rem;
     padding: 0 0.4rem;

@@ -82,7 +82,7 @@ export function Product({
     <>
       <div className={container}>
         <Title
-          pageTitle="⚙️ 제품소개"
+          pageTitle="💡 제품소개"
           title_1={`풍부한 경험을 바탕으로 차별화된`}
           title_2={`기술력과 전문성을 제공하겠습니다.`}
         />

@@ -24,6 +24,7 @@ import {
   messages,
   slogan,
   videoBackground,
+  zIndexMaxContainer,
 } from './styles';
 
 const maskAnimationWidth = isMobile ? 80 : 200;
@@ -188,7 +189,11 @@ export function Hero(): React.ReactNode {
   }, [isEndedIntroMotion, lenis]);
 
   return (
-    <div className={container}>
+    <div
+      className={`${container} ${
+        !isEndedIntroMotion ? zIndexMaxContainer : ''
+      }`}
+    >
       <div className={content} style={{ clipPath: 'url(#contentMask)' }}>
         <video className={videoBackground} autoPlay muted loop>
           <source src="/videos/main/hero/video.mp4"></source>
@@ -259,7 +264,7 @@ export function Hero(): React.ReactNode {
                     >
                       <span />
                     </motion.div>
-                    <span>{`가맹주님들의`}</span>
+                    <span>{`사장님들의`}</span>
                   </div>
                 </motion.div>
               </li>

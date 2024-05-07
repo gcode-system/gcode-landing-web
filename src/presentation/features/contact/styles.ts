@@ -60,7 +60,7 @@ export const submit = css`
   }
 
   &:hover {
-    transform: scale(0.99);
+    transform: scale(0.992);
     opacity: 0.75;
   }
 

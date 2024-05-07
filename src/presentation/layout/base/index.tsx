@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
 import { ReactLenis } from '@studio-freight/react-lenis';
 import { hamburgerState } from '@application/recoil/hamburger';
@@ -34,11 +35,20 @@ export function BaseLayout(props: BaseLayoutProps) {
   const isHamburgerOpen = useRecoilValue(hamburgerState);
   const isEndedIntroMotion = useRecoilValue(introMotionState);
 
+  useEffect(() => {
+    if (!isEndedIntroMotion) {
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
+    document.body.style.overflow = '';
+  }, [isEndedIntroMotion]);
+
   const content = (
     <div className={`${container}`}>
-      {useHeader && isEndedIntroMotion && <Header />}
+      {useHeader && <Header />}
 
-      {isHamburgerOpen && isEndedIntroMotion && <MobileNavs />}
+      {isHamburgerOpen && <MobileNavs />}
 
       <div
         className={`${main} ${isHamburgerOpen ? mainTranslate : ''} ${
@@ -48,9 +58,9 @@ export function BaseLayout(props: BaseLayoutProps) {
         {children}
       </div>
 
-      {useFloatingMenu && isEndedIntroMotion && <FloatingMenu />}
+      {useFloatingMenu && <FloatingMenu />}
 
-      {useFooter && isEndedIntroMotion && <Footer />}
+      {useFooter && <Footer />}
     </div>
   );
 

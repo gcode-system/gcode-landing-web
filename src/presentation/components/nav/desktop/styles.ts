@@ -41,6 +41,10 @@ export const mainItemLink = css`
   align-items: center;
   gap: 0.8rem;
 
+  h1 {
+    font-size: min(max(1.6rem, 0.75vw), 2.2rem);
+  }
+
   &:hover {
     &::before {
       content: '';
@@ -55,11 +59,12 @@ export const mainItemLink = css`
     + div ul {
       background: rgba(0, 0, 0, 0.02);
     }
-  }
-`;
 
-export const mainItemTitle = css`
-  font-size: min(max(1.6rem, 0.75vw), 2.2rem);
+    h1 {
+      font-weight: 700;
+      color: #2d5af0;
+    }
+  }
 `;
 
 export const sub = css``;

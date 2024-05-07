@@ -10,4 +10,5 @@ export enum CollectionEnum {
   PRODUCT = 'product',
   CONTACT = 'contact',
   FAQ = 'faq',
+  POS = 'pos',
 }

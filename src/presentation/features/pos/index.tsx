@@ -1,0 +1,70 @@
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { PosTypes } from '@infrastructure/dtos/pos';
+import { getTypeTitle } from '@presentation/utils/getTypeTitle';
+import { Title } from '@presentation/components/title';
+import { FadeInContent } from '@presentation/components/fadeInContent';
+import {
+  activeTypeButton,
+  container,
+  typeButton,
+  types,
+} from '../product/styles';
+import { content } from './styles';
+
+export function Pos({
+  type,
+  data,
+}: {
+  type: string;
+  data: PosTypes[];
+}): React.ReactNode {
+  const router = useRouter();
+  const { type: queryType } = router.query;
+  const initialType = typeof queryType === 'string' ? queryType : type;
+  const [activeTypes, setActiveTypes] = useState<string[]>([initialType]);
+
+  useEffect(() => {
+    if (typeof queryType === 'string' && !activeTypes.includes(queryType)) {
+      setActiveTypes([queryType]);
+    }
+  }, [queryType]);
+
+  const sortedData = data.sort((a, b) => a.order - b.order);
+
+  const uniqueTypes = Array.from(new Set(data.map((d) => d.type)));
+  const filteredData = sortedData.filter((d) => activeTypes.includes(d.type));
+
+  return (
+    <div className={container}>
+      <Title
+        pageTitle="⚙️ 프로그램소개"
+        title_1={`풍부한 경험을 바탕으로 차별화된`}
+        title_2={`기술력과 전문성을 제공하겠습니다.`}
+      />
+
+      <FadeInContent>
+        <div className={types}>
+          {uniqueTypes.map((uniqueType) => {
+            return (
+              <Link
+                href={`/pos?type=${uniqueType}`}
+                key={uniqueType}
+                className={`${typeButton} ${
+                  activeTypes.includes(uniqueType) ? activeTypeButton : ''
+                }`}
+              >
+                <span>{`${getTypeTitle(uniqueType)}`}</span>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className={content}>
+          <img src={filteredData[0].imgUrl} alt="image" />
+        </div>
+      </FadeInContent>
+    </div>
+  );
+}

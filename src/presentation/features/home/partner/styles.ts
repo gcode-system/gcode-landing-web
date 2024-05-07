@@ -7,6 +7,7 @@ export const container = css`
   display: flex;
   flex-direction: column;
   gap: 2.4rem;
+  background: #ffffff;
   z-index: 1;
 
   @media ${breakPoints.lgDown} {

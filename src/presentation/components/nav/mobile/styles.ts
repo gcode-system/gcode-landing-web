@@ -16,8 +16,8 @@ import { breakPoints } from '@presentation/assets/styles/responsive';
 export const container = css`
   position: fixed;
   max-width: ${mobileNavsWidth};
-  /* height: calc(100vh - ${mobileHeaderHeight}); */
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   padding: 4.8rem 2rem 7.6rem;
   border-right: 0.1rem solid ${palette.gray};
   background: ${palette.white};
@@ -91,6 +91,7 @@ export const background = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   animation: ${backgroundFadeIn} 0.25s ease forwards;
   z-index: 1;
 `;

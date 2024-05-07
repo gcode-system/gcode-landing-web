@@ -18,6 +18,7 @@ export const main = css`
   position: relative;
   width: 100vw;
   min-height: 100vh;
+  min-height: calc(var(--vh, 1vh) * 100);
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};

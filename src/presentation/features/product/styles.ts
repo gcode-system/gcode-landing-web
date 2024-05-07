@@ -152,6 +152,7 @@ export const modal = css`
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   padding-left: ${desktopPaddingHorizontal};
   padding-right: ${desktopPaddingHorizontal};
   display: flex;

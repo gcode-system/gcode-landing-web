@@ -28,11 +28,29 @@ export const userPages: UserPageTypes[] = [
     ],
   },
   {
+    title: '프로그램소개',
+    link: '/pos?type=food',
+    items: [
+      {
+        title: '외식업',
+        link: '/pos?type=food',
+      },
+      {
+        title: '편의점/마트',
+        link: '/pos?type=mart',
+      },
+      {
+        title: '프로그램개발',
+        link: '/pos?type=program',
+      },
+    ],
+  },
+  {
     title: '설치사례',
     link: '/review',
     items: [
       {
-        title: '설치 가맹점',
+        title: '설치 가맹점 (X)',
         link: '/review',
       },
       {
@@ -46,12 +64,16 @@ export const userPages: UserPageTypes[] = [
     link: '/introduction',
     items: [
       {
-        title: '지코드인사',
+        title: '지코드인사 (X)',
         link: '/introduction',
       },
       {
-        title: '사업 소개',
+        title: '사업 소개 (X)',
         link: '/business',
+      },
+      {
+        title: '쇼핑몰',
+        link: 'https://smartstore.naver.com/busanpos',
       },
     ],
   },

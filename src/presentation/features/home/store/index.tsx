@@ -3,7 +3,7 @@ import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
 import { StoreType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
-import { container, image, slide } from './styles';
+import { container, content, image, slide } from './styles';
 
 export function Store({ data }: { data: StoreType[] }): React.ReactNode {
   const isMobile = useMedia('(max-width: 991px)', false);
@@ -23,16 +23,19 @@ export function Store({ data }: { data: StoreType[] }): React.ReactNode {
         useAutoplay
         useLoop
         useNavigation={false}
-        moreButtonUrl="http://www.naver.com"
+        moreButtonUrl="https://blog.naver.com/gcodenet"
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <Link href={item.href}>
+            <Link href={item.href} target="_blank">
               <div className={slide}>
                 <div className={image}>
                   <img src={item.imgUrl} alt={item.imgUrl} />
                 </div>
-                <h1>{item.name}</h1>
+                <div className={content}>
+                  <span>{item.type}</span>
+                  <h1>{item.name}</h1>
+                </div>
               </div>
             </Link>
           </SwiperSlide>

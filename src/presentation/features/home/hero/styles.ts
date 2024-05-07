@@ -16,6 +16,10 @@ export const container = css`
   z-index: 1;
 `;
 
+export const zIndexMaxContainer = css`
+  z-index: 20;
+`;
+
 export const maskSvg = css`
   position: absolute;
   top: 0;

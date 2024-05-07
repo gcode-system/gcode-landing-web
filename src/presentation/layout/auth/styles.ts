@@ -10,6 +10,7 @@ export const layout = css`
   position: relative;
   width: 100vw;
   min-height: 100vh;
+  min-height: calc(var(--vh, 1vh) * 100);
   display: flex;
 
   > section {
@@ -23,6 +24,7 @@ export const sidebar = css`
   left: 0;
   width: ${sidebarWidth};
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   flex-direction: column;
 

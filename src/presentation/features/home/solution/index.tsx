@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useScroll } from 'framer-motion';
 import { isMobile } from 'react-device-detect';
-import { useLenis } from '@studio-freight/react-lenis';
+// import { useLenis } from '@studio-freight/react-lenis';
 import { SolutionType } from '@infrastructure/dtos/home';
 import { SectionTitle } from '@presentation/components/sectionTitle';
 import { container, content, item } from './styles';
@@ -12,9 +12,10 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
   const [startYRatio, setStartYRatio] = useState<number>(0);
   const [heightRatio, setHeightRatio] = useState<number>(0);
   const contentRef = useRef<HTMLDivElement | null>(null);
-  const lenis = useLenis();
+  // const lenis = useLenis();
   const { scrollYProgress } = useScroll();
 
+  /* 
   let debounceTimer: NodeJS.Timeout;
   const handleMouseOver = () => {
     if (debounceTimer) clearTimeout(debounceTimer);
@@ -28,6 +29,7 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
       }
     }, 300);
   };
+   */
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (value) => {
@@ -82,7 +84,7 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
       <div
         ref={contentRef}
         className={`${content} ${isActive ? 'active' : ''}`}
-        onMouseOver={handleMouseOver}
+        // onMouseOver={handleMouseOver}
       >
         {data.map((itemData) => (
           <Link key={itemData.id} href={itemData.href} className={item}>

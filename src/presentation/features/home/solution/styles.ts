@@ -20,6 +20,7 @@ const animationDealy = 0.3;
 
 export const content = css`
   height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   background: #ffffff;
   overflow: hidden;

@@ -48,6 +48,7 @@ export type CompareType = {
 
 export type StoreType = {
   id: string;
+  type: string;
   name: string;
   imgUrl: string;
   order: number;

@@ -5,7 +5,6 @@ import {
   container,
   content,
   mainItemLink,
-  mainItemTitle,
   sub,
   subItems,
   subItem,
@@ -65,7 +64,7 @@ export function DesktopNavs(): React.ReactNode {
             target={item.link.startsWith('http') ? '_blank' : '_self'}
             className={mainItemLink}
           >
-            <h1 className={mainItemTitle}>{item.title}</h1>
+            <h1>{item.title}</h1>
           </Link>
           {item.items && (
             <div className={sub}>
