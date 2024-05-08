@@ -1,4 +1,3 @@
-import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
 import { TitleProps } from './types';
 import { breadcrumb, container, title } from './styles';
@@ -18,8 +17,6 @@ const fadeInUpVariants = {
 
 export function Title(props: TitleProps): React.ReactNode {
   const { pageTitle = '', title_1 = '', title_2 = '' } = props;
-  const router = useRouter();
-  const { pathname } = router;
 
   return (
     <div className={container}>

@@ -47,11 +47,11 @@ export const userPages: UserPageTypes[] = [
   },
   {
     title: '설치사례',
-    link: '/review',
+    link: '/case',
     items: [
       {
-        title: '설치 가맹점 (X)',
-        link: '/review',
+        title: '설치 가맹점',
+        link: '/case',
       },
       {
         title: '설치 블로그',

@@ -27,6 +27,7 @@
     "react-dom": "^18",
     "react-fast-marquee": "1.6.4",
     "react-hook-form": "7.51.4",
+    "react-paginate": "8.2.0",
     "react-toastify": "10.0.5",
     "react-use": "17.5.0",
     "recoil": "0.7.7",

@@ -168,7 +168,7 @@ export const modal = css`
 `;
 
 export const modalInner = css`
-  max-width: 57.2rem;
+  max-width: 100rem;
   width: 100%;
   height: 85vh;
   display: flex;
@@ -188,6 +188,10 @@ export const modalContent = css`
   position: relative;
   height: 100%;
   overflow-y: scroll;
+
+  img {
+    width: 100%;
+  }
 `;
 
 export const modalButtons = css`

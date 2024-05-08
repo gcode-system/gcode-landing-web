@@ -120,12 +120,7 @@ export function Hero(): React.ReactNode {
 
     useEffect(() => {
       mounted.current = true;
-      return () => {
-        mounted.current = false;
-      };
-    }, []);
 
-    useEffect(() => {
       if (!isEndedIntroMotion && isParentAnimationComplete && mounted.current) {
         controls.start('animate').then(() => {
           if (mounted.current) {
@@ -147,7 +142,11 @@ export function Hero(): React.ReactNode {
           }
         });
       }
-    }, [controls, isParentAnimationComplete]);
+
+      return () => {
+        mounted.current = false;
+      };
+    }, [controls, isEndedIntroMotion, isParentAnimationComplete]);
 
     return (
       <motion.rect

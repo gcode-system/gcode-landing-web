@@ -26,6 +26,10 @@ export function MobileNavs(): React.ReactNode {
     setIsHamburgerOpen(false);
   };
 
+  const isLinkActive = (currentPath: string, targetPath: string): boolean => {
+    return currentPath.startsWith(targetPath);
+  };
+
   return (
     <>
       <ul className={container}>
@@ -48,7 +52,9 @@ export function MobileNavs(): React.ReactNode {
                         href={listItem.link}
                         onClick={handleCloseHamburger}
                         className={`${subItemLink} ${
-                          router.asPath === listItem.link ? subActiveLink : ''
+                          isLinkActive(router.asPath, listItem.link)
+                            ? subActiveLink
+                            : ''
                         }`}
                       >
                         <h1

@@ -1,0 +1,69 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useState } from 'react';
+import { CaseType } from '@infrastructure/dtos/case';
+import { Title } from '@presentation/components/title';
+import { FadeInContent } from '@presentation/components/fadeInContent';
+import Pagination from '@presentation/components/pagenation';
+import { container, content, item, items } from './styles';
+
+const ITEMS_PER_PAGE = 8;
+
+export function Case({
+  data,
+  initialPage,
+}: {
+  data: CaseType[];
+  initialPage: number;
+}): JSX.Element {
+  const [currentPage, setCurrentPage] = useState(initialPage);
+  const router = useRouter();
+
+  const totalPages = Math.ceil(data.length / ITEMS_PER_PAGE);
+
+  const paginatedData = data.slice(
+    currentPage * ITEMS_PER_PAGE,
+    (currentPage + 1) * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (selectedItem: { selected: number }) => {
+    setCurrentPage(selectedItem.selected);
+    router.push(
+      {
+        pathname: '/case',
+        query: { page: selectedItem.selected + 1 },
+      },
+      undefined,
+      { shallow: true }
+    );
+  };
+
+  return (
+    <div className={container}>
+      <Title
+        pageTitle="🙌 설치 가맹점"
+        title_1={`지코드와 함께 더 멀리 나아가는`}
+        title_2={`가맹점들을 소개합니다.`}
+      />
+
+      <FadeInContent>
+        <div className={items}>
+          {paginatedData.map((data) => (
+            <Link key={data.id} href={`/story?id=${data.id}`} className={item}>
+              <img src={data.thumbnailUrl} alt="thumbnail" />
+              <div className={content}>
+                <h1>{data.title}</h1>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </FadeInContent>
+
+      <Pagination
+        totalPages={totalPages}
+        currentPage={currentPage}
+        onPageChange={handlePageChange}
+      />
+    </div>
+  );
+}
