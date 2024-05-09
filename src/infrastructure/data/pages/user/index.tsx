@@ -64,11 +64,11 @@ export const userPages: UserPageTypes[] = [
     link: '/introduction',
     items: [
       {
-        title: '지코드인사 (X)',
+        title: '지코드소개',
         link: '/introduction',
       },
       {
-        title: '사업 소개 (X)',
+        title: '사업소개 (X)',
         link: '/business',
       },
       {

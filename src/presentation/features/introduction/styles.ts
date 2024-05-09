@@ -1,10 +1,92 @@
 import { css } from '@emotion/css';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
-export const container = css`
-  width: 100%;
-  height: 100vh;
-  height: calc(var(--vh, 1vh) * 100);
+export const container = css``;
+
+export const items = css`
+  margin-top: 1.8vw;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 4rem;
+  row-gap: 4rem;
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 4vw;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 4vw;
+  }
+`;
+
+export const item = css`
+  position: relative;
+  padding: 4.4rem;
+  border-radius: 1.6rem;
+  box-shadow: 0.2rem 0.2rem 0.4rem rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+
+  h1 {
+    font-weight: 600;
+    line-height: 150%;
+    word-break: keep-all;
+    font-size: max(2rem, 1.5vw);
+    color: #ffffff;
+  }
+
+  @media ${breakPoints.lgDown} {
+    padding: 3.4rem 3.2rem;
+  }
+`;
+
+export const sub = css`
+  margin-top: 1.8rem;
+  padding-top: 1.8rem;
+  border-top: 0.2rem solid #ffffff;
+
+  p {
+    font-weight: 500;
+    line-height: 150%;
+    word-break: keep-all;
+    font-size: max(1.8rem, 1.4vw);
+    color: #ffffff;
+  }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+  }
+`;
+
+export const desc = css`
+  margin-top: 2.4rem;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  p {
+    line-height: 180%;
+    word-break: keep-all;
+    font-size: max(1.6rem, 1.1vw);
+    color: #ffffff;
+    opacity: 0.85;
+  }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 1.6rem;
+    gap: 1.2rem;
+  }
+`;
+
+export const backgroundImage = css`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.27);
+  z-index: -1;
+
+  @media ${breakPoints.lgDown} {
+    filter: brightness(0.3);
+  }
 `;
