@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
+import { isDesktop } from 'react-device-detect';
+import { css } from '@emotion/react';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { introMotionState } from '@application/recoil/IntroMotion';
@@ -46,50 +48,60 @@ export function Header(): React.ReactNode {
   }, [isHamburgerOpen]);
 
   const handleMouseEnter = () => {
-    setIsMouseOverHeader(true);
+    if (isDesktop) {
+      setIsMouseOverHeader(true);
+    }
   };
 
   const handleMouseLeave = () => {
-    setIsMouseOverHeader(false);
+    if (isDesktop) {
+      setIsMouseOverHeader(false);
+    }
   };
 
   useEffect(() => {
     if (isEndedIntroMotion) {
       setTimeout(() => {
         setIsShowHeader(true);
-      }, 750);
+      }, 0);
     }
   }, [isEndedIntroMotion]);
 
   const headerContent = useMemo(() => {
+    if (!isShowHeader) {
+      return <></>;
+    }
+
     return (
       <header
-        className={`${container} ${
-          !isHamburgerOpen && scrollDir === 'down'
+        css={css`
+          ${container};
+          ${!isHamburgerOpen && scrollDir === 'down'
             ? hiddenContainer
-            : appearContainer
-        } ${
-          scrollPosition.top === 0 && isMainPage && !isMouseOverHeader
+            : appearContainer};
+          ${scrollPosition.top === 0 && isMainPage && !isMouseOverHeader
             ? scrollTopContainer
-            : ''
-        } ${isHamburgerOpen ? mobileImageFilterUnsetContainer : ''}`}
+            : ''};
+          ${isHamburgerOpen ? mobileImageFilterUnsetContainer : ''};
+        `}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
         <Inner>
-          <div className={content}>
+          <div css={content}>
             <Logo alt="" href="/?intro=skip" />
 
             <a
               href="tel:1688-2283"
-              className={`${mobileTelButton} ${
-                isHamburgerOpen ? activeMobileTelButton : ''
-              }`}
+              css={css`
+                ${mobileTelButton};
+                ${isHamburgerOpen ? activeMobileTelButton : ''};
+              `}
             >
               {/* // temp: 3d icon 추가 예정  */}
             </a>
 
-            <div className={hamburger}>
+            <div css={hamburger}>
               <Divide
                 toggled={isHamburgerOpen}
                 toggle={setIsHamburgerOpen}

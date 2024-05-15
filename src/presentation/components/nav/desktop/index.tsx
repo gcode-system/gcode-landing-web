@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { css } from '@emotion/react';
 import Link from 'next/link';
 import { userPages } from '@infrastructure/data/pages/user';
 import {
@@ -53,37 +54,40 @@ export function DesktopNavs(): React.ReactNode {
 
   return (
     <div
-      className={`${container} ${isSubHovered ? hoveredContainer : ''}`}
+      css={css`
+        ${container};
+        ${isSubHovered ? hoveredContainer : ''};
+      `}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       {userPages.map((item, index) => (
-        <div key={index} className={content}>
+        <div key={index} css={content}>
           <Link
             href={item.link}
             target={item.link.startsWith('http') ? '_blank' : '_self'}
-            className={mainItemLink}
+            css={mainItemLink}
           >
             <h1>{item.title}</h1>
           </Link>
           {item.items && (
-            <div className={sub}>
+            <div css={sub}>
               <ul
                 ref={(el) => {
                   ulRefs.current[index] = el;
                 }}
-                className={subItems}
+                css={subItems}
               >
                 {item.items.map((listItem, listItemIndex) => (
-                  <li key={listItemIndex} className={subItem}>
+                  <li key={listItemIndex} css={subItem}>
                     <Link
                       href={listItem.link}
                       target={
                         listItem.link.startsWith('http') ? '_blank' : '_self'
                       }
-                      className={subItemLink}
+                      css={subItemLink}
                     >
-                      <h1 className={subItemTitle}>{listItem.title}</h1>
+                      <h1 css={subItemTitle}>{listItem.title}</h1>
                     </Link>
                   </li>
                 ))}

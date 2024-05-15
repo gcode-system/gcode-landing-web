@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { css } from '@emotion/react';
 import { useSetRecoilState } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { userPages } from '@infrastructure/data/pages/user';
@@ -32,34 +33,33 @@ export function MobileNavs(): React.ReactNode {
 
   return (
     <>
-      <ul className={container}>
+      <ul css={container}>
         {userPages.map((item, index) => (
-          <li key={index} className={content}>
+          <li key={index} css={content}>
             <Link
               href={item.link}
               target={item.link.startsWith('http') ? '_blank' : '_self'}
               onClick={handleCloseHamburger}
-              className={mainItemLink}
+              css={mainItemLink}
             >
-              <h1 className={mainItemTitle}>{getIconWithTitle(item.title)}</h1>
+              <h1 css={mainItemTitle}>{getIconWithTitle(item.title)}</h1>
             </Link>
             {item.items && (
-              <div className={sub}>
-                <ul className={subItems}>
+              <div css={sub}>
+                <ul css={subItems}>
                   {item.items.map((listItem, listItemIndex) => (
-                    <li key={listItemIndex} className={subItem}>
+                    <li key={listItemIndex} css={subItem}>
                       <Link
                         href={listItem.link}
                         onClick={handleCloseHamburger}
-                        className={`${subItemLink} ${
-                          isLinkActive(router.asPath, listItem.link)
+                        css={css`
+                          ${subItemLink};
+                          ${isLinkActive(router.asPath, listItem.link)
                             ? subActiveLink
-                            : ''
-                        }`}
+                            : ''};
+                        `}
                       >
-                        <h1
-                          className={subItemTitle}
-                        >{`· ${listItem.title}`}</h1>
+                        <h1 css={subItemTitle}>{`· ${listItem.title}`}</h1>
                       </Link>
                     </li>
                   ))}
@@ -70,7 +70,7 @@ export function MobileNavs(): React.ReactNode {
         ))}
       </ul>
 
-      <span className={background} onClick={handleCloseHamburger} />
+      <span css={background} onClick={handleCloseHamburger} />
     </>
   );
 }

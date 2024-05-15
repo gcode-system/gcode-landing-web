@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { css } from '@emotion/react';
 import { useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import {
@@ -16,16 +17,21 @@ export function Footer(): React.ReactNode {
   const isHamburgerOpen = useRecoilValue(hamburgerState);
 
   return (
-    <footer className={`${container} ${isHamburgerOpen && hiddenContainer}`}>
-      <div className={logo}>
+    <footer
+      css={css`
+        ${container};
+        ${isHamburgerOpen ? hiddenContainer : ''};
+      `}
+    >
+      <div css={logo}>
         <img src={'/logo.svg'} />
       </div>
 
-      <div className={tel}>
+      <div css={tel}>
         <a href="tel:1688-2283">1688-2283</a>
       </div>
 
-      <ul className={info}>
+      <ul css={info}>
         <li>
           <span>사업자등록증:</span>
           <span>000-00-00000</span>
@@ -44,7 +50,7 @@ export function Footer(): React.ReactNode {
         </li>
       </ul>
 
-      <div className={address}>
+      <div css={address}>
         <span>주소:</span>
         <ul>
           <li>
@@ -71,7 +77,7 @@ export function Footer(): React.ReactNode {
         </ul>
       </div>
 
-      <ul className={link}>
+      <ul css={link}>
         <li>
           <Link href={`/policy`}>
             <span>서비스이용약관</span>
@@ -84,7 +90,7 @@ export function Footer(): React.ReactNode {
         </li>
       </ul>
 
-      <p className={copyright}>
+      <p css={copyright}>
         {`Copyright ${new Date().getFullYear()} gcodesystem.co.LTD All right reserved.`}
       </p>
     </footer>

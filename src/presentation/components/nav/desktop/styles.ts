@@ -1,4 +1,4 @@
-import { css } from '@emotion/css';
+import { css } from '@emotion/react';
 import { desktopHeaderHeight } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
