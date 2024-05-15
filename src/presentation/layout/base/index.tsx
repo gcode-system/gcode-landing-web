@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
 import { ReactLenis } from '@studio-freight/react-lenis';
+import { css } from '@emotion/react';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import { Header } from '@presentation/components/header';
@@ -45,15 +46,18 @@ export function BaseLayout(props: BaseLayoutProps) {
   }, [isEndedIntroMotion]);
 
   const content = (
-    <div className={`${container}`}>
+    <div css={container}>
       {useHeader && <Header />}
 
       {isHamburgerOpen && <MobileNavs />}
 
       <div
-        className={`${main} ${isHamburgerOpen ? mainTranslate : ''} ${
-          usePaddingVertical ? widthPaddingVertical : ''
-        } ${usePaddingHorizontal ? widthPaddingHorizontal : ''}`}
+        css={css`
+          ${main};
+          ${isHamburgerOpen ? mainTranslate : ''};
+          ${usePaddingVertical ? widthPaddingVertical : ''};
+          ${usePaddingHorizontal ? widthPaddingHorizontal : ''};
+        `}
       >
         {children}
       </div>

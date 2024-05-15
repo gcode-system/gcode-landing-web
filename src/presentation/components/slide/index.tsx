@@ -36,12 +36,12 @@ export function Slide(props: SlideProps): React.ReactNode {
   };
 
   return (
-    <div className={container}>
-      <div className={header}>
+    <div css={container}>
+      <div css={header}>
         <h1>{title}</h1>
 
         {useNavigation && (
-          <div className={navigation}>
+          <div css={navigation}>
             <button
               onClick={() => swiperRef.current?.slidePrev()}
               disabled={isBeginning}
@@ -64,7 +64,7 @@ export function Slide(props: SlideProps): React.ReactNode {
         )}
 
         {moreButtonUrl && dataLength > slidesPerView && (
-          <div className={more}>
+          <div css={more}>
             <Link href={moreButtonUrl} target="_blank">
               <p>더보기</p>
               <svg viewBox="0 0 32 32">

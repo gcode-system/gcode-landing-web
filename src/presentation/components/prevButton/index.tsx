@@ -22,7 +22,7 @@ export function PrevButton(): JSX.Element {
           delay: 0.1,
         },
       }}
-      className={container}
+      css={container}
       onClick={handleClick}
     >
       <svg viewBox="0 0 32 32">

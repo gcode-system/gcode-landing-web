@@ -60,7 +60,7 @@ export function Contact(): React.ReactNode {
   };
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Title
         pageTitle="🤝 상담신청"
         title_1={`상담부터 사후관리까지`}
@@ -68,8 +68,8 @@ export function Contact(): React.ReactNode {
       />
 
       <FadeInContent>
-        <form className={content} onSubmit={handleSubmit(onValid, onInValid)}>
-          <div className={row}>
+        <form css={content} onSubmit={handleSubmit(onValid, onInValid)}>
+          <div css={row}>
             <label htmlFor="name">🏠 매장명</label>
             <input
               id="name"
@@ -83,7 +83,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <div className={row}>
+          <div css={row}>
             <label htmlFor="location">📍 지역</label>
             <input
               id="location"
@@ -96,7 +96,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <div className={row}>
+          <div css={row}>
             <label htmlFor="email">📧 이메일</label>
             <input
               id="email"
@@ -109,7 +109,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <div className={row}>
+          <div css={row}>
             <label htmlFor="tel">📞 연락처</label>
             <input
               id="tel"
@@ -122,7 +122,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <div className={row}>
+          <div css={row}>
             <label htmlFor="inquiry">💬 문의 내용</label>
             <textarea
               id="inquiry"
@@ -137,7 +137,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <button type="submit" className={submit}>
+          <button type="submit" css={submit}>
             <span>상담 신청하기</span>
           </button>
         </form>

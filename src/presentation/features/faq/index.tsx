@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { css } from '@emotion/react';
 import { FaqTypes } from '@infrastructure/dtos/faq';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
@@ -42,7 +43,7 @@ export function FAQ({
   const filteredData = sortedData.filter((d) => d.type === initialType);
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Title
         pageTitle="❣️ 자주묻는질문"
         title_1={`궁금증이 해소되지 않으시다면`}
@@ -50,14 +51,15 @@ export function FAQ({
       />
 
       <FadeInContent>
-        <div className={types}>
+        <div css={types}>
           {uniqueTypes.map(({ name, count }) => (
             <Link
               href={`/faq?type=${name}`}
               key={name}
-              className={`${typeButton} ${
-                name === initialType ? activeTypeButton : ''
-              }`}
+              css={css`
+                ${typeButton};
+                ${name === initialType ? activeTypeButton : ''};
+              `}
             >
               <span>{`${name} (${count})`}</span>
             </Link>
@@ -65,12 +67,13 @@ export function FAQ({
         </div>
 
         <div
-          className={`${items} ${
-            filteredData.length === 0 ? withoutBorderItems : ''
-          }`}
+          css={css`
+            ${items};
+            ${filteredData.length === 0 ? withoutBorderItems : ''};
+          `}
         >
           {filteredData.map((faq) => (
-            <details className={item} key={faq.id}>
+            <details css={item} key={faq.id}>
               <summary>
                 <h1>{`${faq.question}`}</h1>
 

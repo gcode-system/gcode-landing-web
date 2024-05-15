@@ -10,11 +10,11 @@ export function FloatingMenu(): React.ReactNode {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
-    <div className={container}>
+    <div css={container}>
       {!isOpen && (
-        <div className={open}>
+        <div css={open}>
           <motion.button
-            className={symbol}
+            css={symbol}
             initial={{ opacity: 0, rotateY: 180 }}
             animate={{ opacity: 1, rotateY: 0 }}
             transition={{ type: 'spring', duration: duration * 2 }}
@@ -34,7 +34,7 @@ export function FloatingMenu(): React.ReactNode {
               transition={{ type: 'spring', duration: duration * 2 }}
               onClick={() => setIsOpen(false)}
             >
-              <span className={emoji}>❌</span>
+              <span css={emoji}>❌</span>
             </motion.button>
           </div>
 
@@ -46,8 +46,8 @@ export function FloatingMenu(): React.ReactNode {
               exit={{ opacity: 0, scale: 0, y: 10 }}
               transition={{ type: 'spring', duration, delay }}
             >
-              <span className={emoji}>🛒</span>
-              <span className={title}>쇼핑하기</span>
+              <span css={emoji}>🛒</span>
+              <span css={title}>쇼핑하기</span>
             </motion.button>
           </Link>
 
@@ -59,8 +59,8 @@ export function FloatingMenu(): React.ReactNode {
               exit={{ opacity: 0, scale: 0, y: 10 }}
               transition={{ type: 'spring', duration, delay }}
             >
-              <span className={emoji}>💬</span>
-              <span className={title}>톡 상담</span>
+              <span css={emoji}>💬</span>
+              <span css={title}>톡 상담</span>
             </motion.button>
           </Link>
 
@@ -72,8 +72,8 @@ export function FloatingMenu(): React.ReactNode {
               exit={{ opacity: 0, scale: 0, y: 10 }}
               transition={{ type: 'spring', duration, delay: delay * 2 }}
             >
-              <span className={emoji}>✉️</span>
-              <span className={title}>상담신청</span>
+              <span css={emoji}>✉️</span>
+              <span css={title}>상담신청</span>
             </motion.button>
           </Link>
         </>

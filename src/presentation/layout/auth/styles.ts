@@ -1,4 +1,4 @@
-import { css } from '@emotion/css';
+import { css } from '@emotion/react';
 import { palette } from '@presentation/assets/styles/palette';
 import { commonPadding } from '@presentation/assets/styles/variables';
 

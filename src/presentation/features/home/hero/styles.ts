@@ -1,4 +1,4 @@
-import { css } from '@emotion/css';
+import { css } from '@emotion/react';
 import { chevronUpDown } from '@presentation/assets/styles/keyframes';
 import { palette } from '@presentation/assets/styles/palette';
 import { breakPoints } from '@presentation/assets/styles/responsive';

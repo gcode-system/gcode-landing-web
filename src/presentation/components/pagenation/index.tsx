@@ -17,7 +17,7 @@ function Pagination({
   };
 
   return (
-    <div className={container}>
+    <div css={container}>
       <ReactPaginate
         forcePage={currentPage}
         previousLabel={'이전'}

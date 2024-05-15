@@ -1,4 +1,4 @@
-import { css, keyframes } from '@emotion/css';
+import { css, keyframes } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 const borderBottomExpand = keyframes`

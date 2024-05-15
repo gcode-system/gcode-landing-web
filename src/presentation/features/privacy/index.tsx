@@ -2,7 +2,7 @@ import { container } from '@presentation/features//policy/styles';
 
 export function Privacy(): React.ReactNode {
   return (
-    <div className={container}>
+    <div css={container}>
       <h1>개인정보 처리방침</h1>
       <h2>1. 개인정보처리방침이란?</h2>
       <p>

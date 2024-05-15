@@ -19,9 +19,9 @@ export function Title(props: TitleProps): React.ReactNode {
   const { pageTitle = '', title_1 = '', title_2 = '' } = props;
 
   return (
-    <div className={container}>
+    <div css={container}>
       {pageTitle && (
-        <div className={breadcrumb}>
+        <div css={breadcrumb}>
           <motion.span
             custom={1}
             initial="hidden"
@@ -33,7 +33,7 @@ export function Title(props: TitleProps): React.ReactNode {
         </div>
       )}
 
-      <div className={title}>
+      <div css={title}>
         <div>
           <motion.span
             custom={2}

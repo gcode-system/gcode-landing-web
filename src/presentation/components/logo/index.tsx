@@ -11,7 +11,7 @@ export function Logo(props: ImageProps): React.ReactNode {
   const image = <img src={'/logo.svg'} alt={alt} />;
 
   return (
-    <div className={container}>
+    <div css={container}>
       {href ? (
         <Link href={href} onClick={() => setIsHamburgerOpen(false)}>
           {image}

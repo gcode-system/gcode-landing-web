@@ -2,6 +2,7 @@ import { signOut, getAuth } from 'firebase/auth';
 import { useUser } from 'next-firebase-auth';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { css } from '@emotion/react';
 import { adminPages } from '@infrastructure/data/pages/admin';
 import { AdminAuth } from '@presentation/features/admin/auth';
 import { AuthLayoutProps } from './types';
@@ -37,14 +38,16 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
   }
 
   return (
-    <main className={container}>
-      <div className={layout}>
-        <section className={sidebar}>
-          <ul className={items}>
+    <main css={container}>
+      <div css={layout}>
+        <section css={sidebar}>
+          <ul css={items}>
             {adminPages.map((page) => (
               <li
                 key={page.id}
-                className={router.pathname === page.url ? activeItem : ''}
+                css={css`
+                  ${router.pathname === page.url ? activeItem : ''};
+                `}
               >
                 <Link key={page.id} href={page.url}>
                   <span>{page.title}</span>
@@ -57,9 +60,9 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
             <span>로그아웃</span>
           </button>
         </section>
-        <section className={content}>
+        <section css={content}>
           {pageTitle && (
-            <div className={title}>
+            <div css={title}>
               <h1>{pageTitle}</h1>
             </div>
           )}

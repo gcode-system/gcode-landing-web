@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { css } from '@emotion/react';
 import { useMedia } from 'react-use';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
@@ -413,53 +414,54 @@ export function Message(): React.ReactNode {
   }, []);
 
   return (
-    <div className={container} ref={containerRef}>
-      <div className={message} ref={messageRef}>
-        <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y: messageY }}>
-            <span ref={firstSpan} className={hiddenSpan}>
+    <div css={container} ref={containerRef}>
+      <div css={message} ref={messageRef}>
+        <motion.div css={row} style={{ opacity }}>
+          <motion.div css={group} style={{ y: messageY }}>
+            <span ref={firstSpan} css={hiddenSpan}>
               풍부한 업계 경력
             </span>
             <span>을 기반으로</span>
           </motion.div>
         </motion.div>
-        <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y: messageY }}>
+        <motion.div css={row} style={{ opacity }}>
+          <motion.div css={group} style={{ y: messageY }}>
             <span>고성능 장비 및 </span>
-            <span ref={secondSpan} className={hiddenSpan}>
+            <span ref={secondSpan} css={hiddenSpan}>
               최고의 서비스
             </span>
             <span>를 더해,</span>
           </motion.div>
         </motion.div>
-        <motion.div className={row} style={{ opacity }}>
-          <motion.div className={group} style={{ y: messageY }}>
-            <span ref={thirdSpan} className={hiddenSpan}>
+        <motion.div css={row} style={{ opacity }}>
+          <motion.div css={group} style={{ y: messageY }}>
+            <span ref={thirdSpan} css={hiddenSpan}>
               평생의 파트너
             </span>
             <span>가 되겠습니다.</span>
           </motion.div>
         </motion.div>
 
-        <motion.div className={messages} style={{ y: messagesY }}>
+        <motion.div css={messages} style={{ y: messagesY }}>
           {spanData.map((data, index) => (
             <motion.div
               key={index}
-              className={`${row} ${
-                activeItem === index
+              css={css`
+                ${row};
+                ${activeItem === index
                   ? focusMessage
                   : isInRange &&
                     scrollYProgress.get() >= firstMessageItemWidthStartPoint
                   ? opacityMessage
-                  : ''
-              }`}
+                  : ''};
+              `}
               style={{
                 position: 'absolute',
                 left: getLeftPosition(index),
                 top: data.y,
               }}
             >
-              <motion.div className={group} style={{ y: messageY }}>
+              <motion.div css={group} style={{ y: messageY }}>
                 <span>
                   <b>{data.text}</b>
                 </span>
@@ -468,27 +470,27 @@ export function Message(): React.ReactNode {
           ))}
         </motion.div>
 
-        <div className={desc}>
+        <div css={desc}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>
             {`${careerYears}년 경력의 노하우를 아낌없이 전수하겠습니다.`}
           </motion.p>
         </div>
 
-        <div className={desc}>
+        <div css={desc}>
           <motion.p style={{ y: secondDescY, opacity: secondDescOpacity }}>
             {`연중무휴 상담원 대기와 평생 A/S 제공을 약속합니다.`}
           </motion.p>
         </div>
 
-        <div className={desc}>
+        <div css={desc}>
           <motion.p style={{ y: thirdDescY, opacity: thirdDescOpacity }}>
             {`변치않고 앞으로도 함께 걸어가겠습니다.`}
           </motion.p>
         </div>
       </div>
 
-      <div className={images}>
-        <div className={image}>
+      <div css={images}>
+        <div css={image}>
           <motion.img
             src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
             style={{
@@ -496,9 +498,9 @@ export function Message(): React.ReactNode {
               borderRadius: firstItemImgBorderRadius,
             }}
           />
-          <div className={blend} />
+          <div css={blend} />
         </div>
-        <div className={image}>
+        <div css={image}>
           <motion.img
             src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
             style={{
@@ -506,9 +508,9 @@ export function Message(): React.ReactNode {
               borderRadius: secondItemImgBorderRadius,
             }}
           />
-          <div className={blend} />
+          <div css={blend} />
         </div>
-        <div className={image}>
+        <div css={image}>
           <motion.img
             src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
             style={{
@@ -516,7 +518,7 @@ export function Message(): React.ReactNode {
               borderRadius: thirdItemImgBorderRadius,
             }}
           />
-          <div className={blend} />
+          <div css={blend} />
         </div>
       </div>
     </div>

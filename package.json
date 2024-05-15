@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@emotion/cache": "11.11.0",
-    "@emotion/css": "11.11.2",
     "@emotion/react": "11.11.3",
     "@floating-ui/react": "0.26.13",
     "@smakss/react-scroll-direction": "4.0.3",

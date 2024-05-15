@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
 import { isMobile } from 'react-device-detect';
+import { css } from '@emotion/react';
 import { useRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import { useDeviceSize } from '@presentation/utils/useDeviceSize';
@@ -189,17 +190,18 @@ export function Hero(): React.ReactNode {
 
   return (
     <div
-      className={`${container} ${
-        !isEndedIntroMotion ? zIndexMaxContainer : ''
-      }`}
+      css={css`
+        ${container};
+        ${!isEndedIntroMotion ? zIndexMaxContainer : ''};
+      `}
     >
-      <div className={content} style={{ clipPath: 'url(#contentMask)' }}>
-        <video className={videoBackground} autoPlay muted loop>
+      <div css={content} style={{ clipPath: 'url(#contentMask)' }}>
+        <video css={videoBackground} autoPlay muted loop>
           <source src="/videos/main/hero/video.mp4"></source>
         </video>
-        <div className={blend} />
+        <div css={blend} />
 
-        <div className={slogan}>
+        <div css={slogan}>
           <Inner>
             {isEndedIntroMotion ? (
               <SlideInUpText staggerChildren={0.7} delay={0.7}>
@@ -212,7 +214,7 @@ export function Hero(): React.ReactNode {
           </Inner>
         </div>
 
-        <div className={chevron}>
+        <div css={chevron}>
           <svg viewBox="0 0 32 32">
             <path d="M29.5647 17.5838C29.8384 17.3473 30 17.0422 30 16.6807C30 15.9589 29.3707 15.4167 28.533 15.4167C28.13 15.4167 27.7593 15.5559 27.4849 15.7782L16.0084 25.8889L4.53114 15.7782C4.25742 15.5559 3.8709 15.4167 3.4837 15.4167C2.64533 15.4167 2.00021 15.9589 2.00021 16.6807C2.00021 17.0422 2.16184 17.3473 2.43556 17.5838L14.9279 28.5834C15.1858 28.8477 15.5888 29 16.0077 29C16.4114 29 16.7821 28.8477 17.0881 28.5834L29.5647 17.5838ZM29.5647 5.18091C29.8384 4.93084 30 4.62566 30 4.2784C30 3.55603 29.3707 3.00078 28.533 3.00078C28.13 3.00078 27.7593 3.13944 27.4849 3.36166L16.0084 13.4724L4.53114 3.36166C4.25742 3.13944 3.8709 3.00019 3.4837 3.00019C3.28796 2.9973 3.09355 3.02839 2.91205 3.0916C2.73055 3.15481 2.56568 3.24886 2.42725 3.36813C2.28882 3.48741 2.17967 3.62947 2.10631 3.78585C2.03294 3.94224 1.99686 4.10975 2.00021 4.2784C2.00007 4.44412 2.03852 4.60818 2.1133 4.76087C2.18808 4.91355 2.29767 5.05175 2.43556 5.16728L14.9279 16.1811C15.1858 16.4448 15.5888 16.5841 16.0077 16.5841C16.4114 16.5841 16.7821 16.4448 17.0881 16.1811L29.5647 5.18091Z" />
           </svg>
@@ -222,7 +224,7 @@ export function Hero(): React.ReactNode {
       {!isEndedIntroMotion && (
         <>
           <div style={{ position: 'absolute', height: maskMessageHeight }}>
-            <svg className={maskSvg}>
+            <svg css={maskSvg}>
               <defs>
                 <clipPath id="contentMask">
                   <MaskRect
@@ -234,27 +236,27 @@ export function Hero(): React.ReactNode {
             </svg>
           </div>
 
-          <div className={intro}>
+          <div css={intro}>
             <motion.ul
-              className={messages}
+              css={messages}
               variants={parentVariants}
               initial="hidden"
               animate="visible"
               onAnimationComplete={handleAnimationComplete}
             >
-              <li className={message}>
-                <motion.div className={group} variants={childVariants}>
+              <li css={message}>
+                <motion.div css={group} variants={childVariants}>
                   <span>{`신속한 고객 `}</span>
                   <span>{`응대와 서비스로`}</span>
                 </motion.div>
               </li>
-              <li className={message}>
-                <motion.div className={group} variants={childVariants}>
+              <li css={message}>
+                <motion.div css={group} variants={childVariants}>
                   <span>
                     <b>{`지코드시스템`}</b>은
                   </span>
 
-                  <div className={fluidMessage}>
+                  <div css={fluidMessage}>
                     <motion.div
                       variants={maskAnimation}
                       initial="initial"
@@ -267,8 +269,8 @@ export function Hero(): React.ReactNode {
                   </div>
                 </motion.div>
               </li>
-              <li className={message}>
-                <motion.div className={group} variants={childVariants}>
+              <li css={message}>
+                <motion.div css={group} variants={childVariants}>
                   <span>{`든든한 사업 파트너가 `}</span>
                   <span>{`되겠습니다.`}</span>
                 </motion.div>

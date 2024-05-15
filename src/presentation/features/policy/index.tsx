@@ -2,7 +2,7 @@ import { container } from './styles';
 
 export function Policy(): React.ReactNode {
   return (
-    <div className={container}>
+    <div css={container}>
       <h1>서비스 이용약관</h1>
 
       <h3>제 1 조 (목적)</h3>

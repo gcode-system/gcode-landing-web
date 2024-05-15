@@ -10,7 +10,7 @@ export function Review({ data }: { data: ReviewType[] }): React.ReactNode {
   const swiperRef = useRef<HTMLDivElement | null>(null);
 
   return (
-    <div className={container} ref={swiperRef}>
+    <div css={container} ref={swiperRef}>
       <Slide
         title="💬 실제 사용 후기"
         dataLength={data.length}
@@ -22,8 +22,8 @@ export function Review({ data }: { data: ReviewType[] }): React.ReactNode {
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <div className={slide}>
-              <ul className={rating}>
+            <div css={slide}>
+              <ul css={rating}>
                 <li>
                   <span>{item.rating}</span>
                 </li>

@@ -9,7 +9,7 @@ export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
   const slidesPerView = isMobile ? 1 : 2;
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Slide
         title="👀 렌탈 및 온라인 비교"
         dataLength={data.length}
@@ -18,12 +18,12 @@ export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <div className={slide}>
-              <div className={title}>
+            <div css={slide}>
+              <div css={title}>
                 <h1>{item.title}</h1>
                 <p>{item.desc}</p>
               </div>
-              <ul className={detail}>
+              <ul css={detail}>
                 <li>
                   <h2>{item.item_1_title}</h2>
                   <span>{item.item_1_desc}</span>

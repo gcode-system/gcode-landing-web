@@ -23,8 +23,8 @@ export function AdminAuth(): React.ReactNode {
   };
 
   return (
-    <div className={container}>
-      <form className={form} onSubmit={handleSubmit}>
+    <div css={container}>
+      <form css={form} onSubmit={handleSubmit}>
         <input
           type="text"
           id="email"

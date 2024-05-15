@@ -17,7 +17,7 @@ export function Partner({ data }: { data: PartnerType[] }): React.ReactNode {
       <div key={rowIndex}>
         <Marquee direction={isEvenRow ? 'right' : 'left'} speed={50}>
           {items.map((item) => (
-            <div key={item.id} className={marqueeItem}>
+            <div key={item.id} css={marqueeItem}>
               <img src={item.imgUrl} alt={item.id} />
             </div>
           ))}
@@ -26,5 +26,5 @@ export function Partner({ data }: { data: PartnerType[] }): React.ReactNode {
     );
   });
 
-  return <div className={container}>{rows}</div>;
+  return <div css={container}>{rows}</div>;
 }

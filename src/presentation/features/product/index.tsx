@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react'; // React를 명시적으로 import
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { css } from '@emotion/react';
 import { ProductType } from '@infrastructure/dtos/product';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
@@ -80,7 +81,7 @@ export function Product({
 
   return (
     <>
-      <div className={container}>
+      <div css={container}>
         <Title
           pageTitle="💡 제품소개"
           title_1={`풍부한 경험을 바탕으로 차별화된`}
@@ -88,7 +89,7 @@ export function Product({
         />
 
         <FadeInContent>
-          <div className={types}>
+          <div css={types}>
             {uniqueTypes.map((uniqueType) => {
               const itemCount = sortedData.filter(
                 (d) => d.type === uniqueType
@@ -96,9 +97,10 @@ export function Product({
               return (
                 <button
                   key={uniqueType}
-                  className={`${typeButton} ${
-                    activeTypes.includes(uniqueType) ? activeTypeButton : ''
-                  }`}
+                  css={css`
+                    ${typeButton};
+                    ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
+                  `}
                   onClick={() => toggleActiveType(uniqueType)}
                 >
                   <span>{`${getTypeTitle(uniqueType)} (${itemCount})`}</span>
@@ -107,12 +109,12 @@ export function Product({
             })}
           </div>
 
-          <div className={items}>
+          <div css={items}>
             {filteredData.length > 0 ? (
               filteredData.map((d) => (
                 <button
                   key={d.id}
-                  className={item}
+                  css={item}
                   onClick={() => modalOpen(d.imgUrl)}
                 >
                   <img src={d.thumbnailUrl} alt={d.name} />
@@ -122,7 +124,7 @@ export function Product({
                 </button>
               ))
             ) : (
-              <div className={empty}>
+              <div css={empty}>
                 <p>😭 선택된 제품이 없습니다.</p>
               </div>
             )}
@@ -131,21 +133,27 @@ export function Product({
       </div>
 
       {isModalOpen && (
-        <div className={modal} onClick={handleModalClick}>
-          <div className={modalInner} onClick={handleModalInnerClick}>
-            <div className={modalContent}>
+        <div css={modal} onClick={handleModalClick}>
+          <div css={modalInner} onClick={handleModalInnerClick}>
+            <div css={modalContent}>
               <img src={modalImageUrl} alt="detail" />
             </div>
-            <div className={modalButtons}>
+            <div css={modalButtons}>
               <button
-                className={`${modalButton} ${modalCloseButton}`}
+                css={css`
+                  ${modalButton};
+                  ${modalCloseButton};
+                `}
                 onClick={closeModal}
               >
                 <span>닫기</span>
               </button>
               <Link
                 href={`/contact`}
-                className={`${modalButton} ${modalContactButton}`}
+                css={css`
+                  ${modalButton};
+                  ${modalContactButton};
+                `}
                 onClick={closeModal}
               >
                 <span>문의하기</span>

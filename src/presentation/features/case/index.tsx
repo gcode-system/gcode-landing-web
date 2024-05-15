@@ -39,7 +39,7 @@ export function Case({
   };
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Title
         pageTitle="🙌 설치 가맹점"
         title_1={`지코드와 함께 더 멀리 나아가는`}
@@ -47,11 +47,11 @@ export function Case({
       />
 
       <FadeInContent>
-        <div className={items}>
+        <div css={items}>
           {paginatedData.map((data) => (
-            <Link key={data.id} href={`/story?id=${data.id}`} className={item}>
+            <Link key={data.id} href={`/story?id=${data.id}`} css={item}>
               <img src={data.thumbnailUrl} alt="thumbnail" />
-              <div className={content}>
+              <div css={content}>
                 <h1>{data.title}</h1>
               </div>
             </Link>

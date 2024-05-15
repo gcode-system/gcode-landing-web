@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { css } from '@emotion/react';
 import { PosTypes } from '@infrastructure/dtos/pos';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
@@ -37,7 +38,7 @@ export function Pos({
   const filteredData = sortedData.filter((d) => activeTypes.includes(d.type));
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Title
         pageTitle="⚙️ 프로그램소개"
         title_1={`풍부한 경험을 바탕으로 차별화된`}
@@ -45,15 +46,16 @@ export function Pos({
       />
 
       <FadeInContent>
-        <div className={types}>
+        <div css={types}>
           {uniqueTypes.map((uniqueType) => {
             return (
               <Link
                 href={`/pos?type=${uniqueType}`}
                 key={uniqueType}
-                className={`${typeButton} ${
-                  activeTypes.includes(uniqueType) ? activeTypeButton : ''
-                }`}
+                css={css`
+                  ${typeButton};
+                  ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
+                `}
               >
                 <span>{`${getTypeTitle(uniqueType)}`}</span>
               </Link>
@@ -61,7 +63,7 @@ export function Pos({
           })}
         </div>
 
-        <div className={content}>
+        <div css={content}>
           <img src={filteredData[0].imgUrl} alt="image" />
         </div>
       </FadeInContent>

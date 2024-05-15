@@ -1,4 +1,4 @@
-import { css } from '@emotion/css';
+import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 import { palette } from '@presentation/assets/styles/palette';
 

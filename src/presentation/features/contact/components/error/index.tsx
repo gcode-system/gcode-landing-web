@@ -10,7 +10,7 @@ export function FormErrorMessage({
   }
 
   return (
-    <div className={container}>
+    <div css={container}>
       <p>{`❗️ ${message}`}</p>
     </div>
   );

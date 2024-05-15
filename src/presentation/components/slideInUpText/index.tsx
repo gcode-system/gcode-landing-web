@@ -43,7 +43,7 @@ export function SlideInUpText({
       variants={parentVariants}
       initial="hidden"
       animate="visible"
-      className={container}
+      css={container}
     >
       {React.Children.map(children, (child) => (
         <motion.div variants={childVariants}>{child}</motion.div>

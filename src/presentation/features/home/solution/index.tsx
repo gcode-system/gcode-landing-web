@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useScroll } from 'framer-motion';
 import { isMobile } from 'react-device-detect';
+import { css } from '@emotion/react';
 // import { useLenis } from '@studio-freight/react-lenis';
 import { SolutionType } from '@infrastructure/dtos/home';
 import { SectionTitle } from '@presentation/components/sectionTitle';
@@ -72,7 +73,7 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
   }, []);
 
   return (
-    <div className={container}>
+    <div css={container}>
       <SectionTitle
         title="지코드시스템 소개"
         desc_1="시작을 위한 탁월한 선택!"
@@ -83,11 +84,12 @@ export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
 
       <div
         ref={contentRef}
-        className={`${content} ${isActive ? 'active' : ''}`}
+        css={content}
+        className={isActive ? `active` : ``}
         // onMouseOver={handleMouseOver}
       >
         {data.map((itemData) => (
-          <Link key={itemData.id} href={itemData.href} className={item}>
+          <Link key={itemData.id} href={itemData.href} css={item}>
             <div>
               <span>{itemData.type}</span>
               <h1>{itemData.title}</h1>

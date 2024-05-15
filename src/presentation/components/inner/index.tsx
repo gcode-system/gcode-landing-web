@@ -6,5 +6,5 @@ export type InnerProps = {
 export function Inner(props: InnerProps): React.ReactNode {
   const { children } = props;
 
-  return <div className={container}>{children}</div>;
+  return <div css={container}>{children}</div>;
 }

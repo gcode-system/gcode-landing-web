@@ -15,7 +15,7 @@ export function Store({ data }: { data: StoreType[] }): React.ReactNode {
   const slidesPerView = isMobile ? 2 : isTablet ? 3 : 4;
 
   return (
-    <div className={container}>
+    <div css={container}>
       <Slide
         title="🤝 지코드의 가맹점"
         dataLength={data.length}
@@ -28,11 +28,11 @@ export function Store({ data }: { data: StoreType[] }): React.ReactNode {
         {data.map((item) => (
           <SwiperSlide key={item.id}>
             <Link href={item.href} target="_blank">
-              <div className={slide}>
-                <div className={image}>
+              <div css={slide}>
+                <div css={image}>
                   <img src={item.imgUrl} alt={item.imgUrl} />
                 </div>
-                <div className={content}>
+                <div css={content}>
                   <span>{item.type}</span>
                   <h1>{item.name}</h1>
                 </div>
