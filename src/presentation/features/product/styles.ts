@@ -73,6 +73,7 @@ export const item = css`
   flex-direction: column;
   border-radius: 1.6rem;
   border: 0.1rem solid #e4e4e4;
+  background: #ffffff;
   transition: all 0.15s ease;
 
   &:hover {

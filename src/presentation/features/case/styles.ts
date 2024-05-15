@@ -4,9 +4,11 @@ import { breakPoints } from '@presentation/assets/styles/responsive';
 export const container = css``;
 
 export const items = css`
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1.2vw;
+  z-index: 1;
 
   @media ${breakPoints.lgDown} {
     grid-template-columns: repeat(2, 1fr);

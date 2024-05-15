@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react'; // React를 명시적으로 import
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ProductType } from '@infrastructure/dtos/product';

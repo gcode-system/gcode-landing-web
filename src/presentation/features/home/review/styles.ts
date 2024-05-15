@@ -42,7 +42,7 @@ export const slide = css`
   p {
     margin-top: 1.2rem;
     font-size: max(1.6rem, 0.75vw);
-    line-height: 1.6;
+    line-height: 1.7;
   }
 
   @media ${breakPoints.lgDown} {

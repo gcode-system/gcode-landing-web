@@ -68,7 +68,7 @@ export const userPages: UserPageTypes[] = [
         link: '/introduction',
       },
       {
-        title: '사업소개 (X)',
+        title: '사업소개',
         link: '/business',
       },
       {

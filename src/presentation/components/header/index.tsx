@@ -26,6 +26,7 @@ export function Header(): React.ReactNode {
   const [isHamburgerOpen, setIsHamburgerOpen] = useRecoilState(hamburgerState);
   const isEndedIntroMotion = useRecoilValue(introMotionState);
   const [isShowHeader, setIsShowHeader] = useState<boolean>(false);
+  const [isMouseOverHeader, setIsMouseOverHeader] = useState<boolean>(false);
   const isMainPage = router.pathname === '/';
 
   useEffect(() => {
@@ -44,6 +45,14 @@ export function Header(): React.ReactNode {
     };
   }, [isHamburgerOpen]);
 
+  const handleMouseEnter = () => {
+    setIsMouseOverHeader(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsMouseOverHeader(false);
+  };
+
   useEffect(() => {
     if (isEndedIntroMotion) {
       setTimeout(() => {
@@ -59,9 +68,13 @@ export function Header(): React.ReactNode {
           !isHamburgerOpen && scrollDir === 'down'
             ? hiddenContainer
             : appearContainer
-        } ${scrollPosition.top === 0 && isMainPage ? scrollTopContainer : ''} ${
-          isHamburgerOpen ? mobileImageFilterUnsetContainer : ''
-        }`}
+        } ${
+          scrollPosition.top === 0 && isMainPage && !isMouseOverHeader
+            ? scrollTopContainer
+            : ''
+        } ${isHamburgerOpen ? mobileImageFilterUnsetContainer : ''}`}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
       >
         <Inner>
           <div className={content}>
@@ -94,6 +107,7 @@ export function Header(): React.ReactNode {
     isEndedIntroMotion,
     isHamburgerOpen,
     isShowHeader,
+    isMouseOverHeader,
     scrollDir,
     scrollPosition,
   ]);

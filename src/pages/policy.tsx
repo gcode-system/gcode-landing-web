@@ -1,9 +1,18 @@
+import { useEffect } from 'react';
+import { useSetRecoilState } from 'recoil';
+import { introMotionState } from '@application/recoil/IntroMotion';
 import { BaseLayout } from '@presentation/layout/base';
 import { Policy } from '@presentation/features/policy';
 
 export default function PolicyPage() {
+  const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
+
+  useEffect(() => {
+    setIsEndedIntroMotion(true);
+  }, []);
+
   return (
-    <BaseLayout>
+    <BaseLayout usePaddingVertical={true}>
       <Policy />
     </BaseLayout>
   );
