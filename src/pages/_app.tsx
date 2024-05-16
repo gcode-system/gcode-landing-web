@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { AppProps } from 'next/app';
 import localFont from 'next/font/local';
-import createCache from '@emotion/cache';
-import { CacheProvider, Global } from '@emotion/react';
+import { Global } from '@emotion/react';
 import { isMobile } from 'react-device-detect';
 import { RecoilEnv, RecoilRoot } from 'recoil';
 import { ToastContainer } from 'react-toastify';
@@ -99,8 +98,6 @@ const SCDream = localFont({
   ],
 });
 
-const emotionCache = createCache({ key: 'gcode' });
-
 RecoilEnv.RECOIL_DUPLICATE_ATOM_KEY_CHECKING_ENABLED = false;
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -122,24 +119,22 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <RecoilRoot>
-      <CacheProvider value={emotionCache}>
-        <Global styles={globalStyles} />
+      <Global styles={globalStyles} />
 
-        <main
-          className={`${GMarketSans.className} ${Aggro.className} ${SCDream.className}`}
-        >
-          <Component {...pageProps} />
-        </main>
+      <main
+        className={`${GMarketSans.className} ${Aggro.className} ${SCDream.className}`}
+      >
+        <Component {...pageProps} />
+      </main>
 
-        {isClient && (
-          <ToastContainer
-            newestOnTop={true}
-            autoClose={2500}
-            position={isMobile ? 'bottom-center' : 'top-right'}
-            closeOnClick
-          />
-        )}
-      </CacheProvider>
+      {isClient && (
+        <ToastContainer
+          newestOnTop={true}
+          autoClose={2500}
+          position={isMobile ? 'bottom-center' : 'top-right'}
+          closeOnClick
+        />
+      )}
     </RecoilRoot>
   );
 }
