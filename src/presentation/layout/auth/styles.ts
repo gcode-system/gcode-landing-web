@@ -9,11 +9,10 @@ export const container = css``;
 export const layout = css`
   position: relative;
   width: 100vw;
-  min-height: 100vh;
-  min-height: calc(var(--vh, 1vh) * 100);
   display: flex;
 
   > section {
+    height: 100vh;
     padding: ${commonPadding};
   }
 `;
@@ -60,14 +59,23 @@ export const items = css`
 `;
 
 export const activeItem = css`
-  color: red;
+  font-weight: 500;
+  color: #2d5af0;
 `;
 
 export const content = css`
   margin-left: ${sidebarWidth};
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f7;
 `;
 
 export const title = css`
   margin-bottom: 2.8rem;
+`;
+
+export const inner = css`
+  flex: 1;
+  overflow: scroll;
 `;

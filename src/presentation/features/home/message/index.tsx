@@ -492,7 +492,7 @@ export function Message(): React.ReactNode {
       <div css={images}>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
+            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
             style={{
               width: firstItemImgWidth,
               borderRadius: firstItemImgBorderRadius,
@@ -502,7 +502,7 @@ export function Message(): React.ReactNode {
         </div>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
+            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
             style={{
               width: secondItemImgWidth,
               borderRadius: secondItemImgBorderRadius,
@@ -512,7 +512,7 @@ export function Message(): React.ReactNode {
         </div>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/toptopday-helper-web.appspot.com/o/home%2Fhero%2Fbackground.png?alt=media&token=60e46f8b-9248-4afe-bc42-21568e5e66e9"
+            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
             style={{
               width: thirdItemImgWidth,
               borderRadius: thirdItemImgBorderRadius,

@@ -10,6 +10,7 @@ import {
   activeItem,
   container,
   content,
+  inner,
   items,
   layout,
   sidebar,
@@ -99,7 +100,7 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
             </div>
           )}
 
-          {children}
+          <div css={inner}>{children}</div>
         </section>
       </div>
     </main>

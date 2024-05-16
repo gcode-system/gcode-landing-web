@@ -39,6 +39,7 @@ export const image = css`
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 0.5rem;
+  box-shadow: 0.2rem 0.2rem 0.4rem rgba(0, 0, 0, 0.2);
   overflow: hidden;
 
   img {

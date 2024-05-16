@@ -20,6 +20,7 @@ export const adminPages: AdminPageTypes[] = [
         url: '/admin/home/merit',
         title: '👍 지코드 장점',
       },
+      /* 
       {
         id: 'homeComparisons',
         url: '/admin/home/comparison',
@@ -40,12 +41,14 @@ export const adminPages: AdminPageTypes[] = [
         url: '/admin/home/partner',
         title: '⭐️ 지코드 파트너',
       },
+       */
     ],
   },
   {
     id: 'pages',
     title: '상세페이지',
     children: [
+      /* 
       {
         id: 'products',
         url: '/admin/product',
@@ -66,6 +69,7 @@ export const adminPages: AdminPageTypes[] = [
         url: '/admin/faq',
         title: '❣️ 자주묻는질문',
       },
+       */
     ],
   },
 ];
