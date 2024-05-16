@@ -25,6 +25,13 @@ export default NextAuth({
 
         if (!querySnapshot.empty) {
           const user = querySnapshot.docs[0].data() as CommonUserType;
+
+          if (user.role < 2) {
+            throw new Error(
+              `접근이 허용되지 않은 계정입니다.\n관리자에게 문의해주세요.`
+            );
+          }
+
           return {
             id: user.id,
             email: user.email,
@@ -32,7 +39,9 @@ export default NextAuth({
             role: user.role,
           };
         } else {
-          return null;
+          throw new Error(
+            `로그인에 실패하였습니다.\n로그인 정보를 확인해주세요.`
+          );
         }
       },
     }),

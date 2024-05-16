@@ -3,7 +3,7 @@ export type CommonUserType = {
   email: string;
   name: string;
   password: string;
-  role: string;
+  role: number;
   createdAt: string;
   updatedAt: string;
 };

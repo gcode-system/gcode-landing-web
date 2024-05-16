@@ -4,11 +4,11 @@ import { signIn } from 'next-auth/react';
 import { container, form } from './styles';
 
 export function AdminAuth(): React.ReactNode {
+  const router = useRouter();
   const [email, setEmail] = useState<string>('test@naver.com');
   const [password, setPassword] = useState<string>('1');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -49,6 +49,7 @@ export function AdminAuth(): React.ReactNode {
       </form>
 
       {isLoading && <h1>is Loading !!!</h1>}
+
       {error && <h1>{error}</h1>}
     </div>
   );
