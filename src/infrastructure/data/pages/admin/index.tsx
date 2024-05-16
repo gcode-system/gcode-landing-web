@@ -2,8 +2,70 @@ import { AdminPageTypes } from './types';
 
 export const adminPages: AdminPageTypes[] = [
   {
-    id: 0,
-    url: '/admin',
-    title: '🏠 홈',
+    id: 'home',
+    title: '메인페이지',
+    children: [
+      {
+        id: 'homeSolutions',
+        url: '/admin/home/solution',
+        title: '📦 지코드 제품',
+      },
+      {
+        id: 'homeServices',
+        url: '/admin/home/service',
+        title: '🛠️ 지코드 서비스',
+      },
+      {
+        id: 'homeMerits',
+        url: '/admin/home/merit',
+        title: '👍 지코드 장점',
+      },
+      {
+        id: 'homeComparisons',
+        url: '/admin/home/comparison',
+        title: '👀 렌탈/온라인 비교',
+      },
+      {
+        id: 'homeStores',
+        url: '/admin/home/store',
+        title: '🤝 지코드 가맹점',
+      },
+      {
+        id: 'homeReviews',
+        url: '/admin/home/review',
+        title: '💬 실제 사용 후기',
+      },
+      {
+        id: 'homePartners',
+        url: '/admin/home/partner',
+        title: '⭐️ 지코드 파트너',
+      },
+    ],
+  },
+  {
+    id: 'pages',
+    title: '상세페이지',
+    children: [
+      {
+        id: 'products',
+        url: '/admin/product',
+        title: '💡 제품소개',
+      },
+      {
+        id: 'programs',
+        url: '/admin/program',
+        title: '⚙️ 프로그램소개',
+      },
+      {
+        id: 'stores',
+        url: '/admin/store',
+        title: '🙌 설치가맹점',
+      },
+      {
+        id: 'faqs',
+        url: '/admin/faq',
+        title: '❣️ 자주묻는질문',
+      },
+    ],
   },
 ];

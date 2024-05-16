@@ -1,5 +1,6 @@
 export type AdminPageTypes = {
-  id: number;
-  url: string;
+  id: string;
+  url?: string;
   title: string;
+  children?: AdminPageTypes[];
 };
