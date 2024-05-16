@@ -6,10 +6,10 @@ import { ProductType } from '@infrastructure/dtos/product';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { Empty } from '@presentation/components/empty';
 import {
   activeTypeButton,
   container,
-  empty,
   item,
   items,
   modal,
@@ -89,29 +89,33 @@ export function Product({
         />
 
         <FadeInContent>
-          <div css={types}>
-            {uniqueTypes.map((uniqueType) => {
-              const itemCount = sortedData.filter(
-                (d) => d.type === uniqueType
-              ).length;
-              return (
-                <button
-                  key={uniqueType}
-                  css={css`
-                    ${typeButton};
-                    ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
-                  `}
-                  onClick={() => toggleActiveType(uniqueType)}
-                >
-                  <span>{`${getTypeTitle(uniqueType)} (${itemCount})`}</span>
-                </button>
-              );
-            })}
-          </div>
+          {data.length > 0 && (
+            <div css={types}>
+              {uniqueTypes.map((uniqueType) => {
+                const itemCount = sortedData.filter(
+                  (d) => d.type === uniqueType
+                ).length;
+                return (
+                  <button
+                    key={uniqueType}
+                    css={css`
+                      ${typeButton};
+                      ${activeTypes.includes(uniqueType)
+                        ? activeTypeButton
+                        : ''};
+                    `}
+                    onClick={() => toggleActiveType(uniqueType)}
+                  >
+                    <span>{`${getTypeTitle(uniqueType)} (${itemCount})`}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-          <div css={items}>
-            {filteredData.length > 0 ? (
-              filteredData.map((d) => (
+          {filteredData.length > 0 ? (
+            <div css={items}>
+              {filteredData.map((d) => (
                 <button
                   key={d.id}
                   css={item}
@@ -122,13 +126,11 @@ export function Product({
                   <h1>{d.name}</h1>
                   <p>{d.desc}</p>
                 </button>
-              ))
-            ) : (
-              <div css={empty}>
-                <p>😭 선택된 제품이 없습니다.</p>
-              </div>
-            )}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <Empty message="😭 선택된 제품이 없습니다." />
+          )}
         </FadeInContent>
       </div>
 

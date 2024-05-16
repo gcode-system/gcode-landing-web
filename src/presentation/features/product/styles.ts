@@ -134,19 +134,6 @@ export const item = css`
   }
 `;
 
-export const empty = css`
-  margin-top: 1.2vw;
-
-  p {
-    font-weight: 500;
-    font-size: max(1.6rem, 0.8vw);
-  }
-
-  @media ${breakPoints.lgDown} {
-    margin-top: 6.4vw;
-  }
-`;
-
 export const modal = css`
   position: fixed;
   top: 0;

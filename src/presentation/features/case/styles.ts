@@ -3,6 +3,14 @@ import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css``;
 
+export const content = css`
+  margin-top: 1.8vw;
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 4vw;
+  }
+`;
+
 export const items = css`
   position: relative;
   display: grid;
@@ -48,7 +56,7 @@ export const item = css`
   }
 `;
 
-export const content = css`
+export const title = css`
   padding: 2.3vw 2.3vw 3.2vw;
   width: 100%;
   height: 100%;

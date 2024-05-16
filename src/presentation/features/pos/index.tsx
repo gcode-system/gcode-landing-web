@@ -6,6 +6,7 @@ import { PosTypes } from '@infrastructure/dtos/pos';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { Empty } from '@presentation/components/empty';
 import {
   activeTypeButton,
   container,
@@ -46,26 +47,32 @@ export function Pos({
       />
 
       <FadeInContent>
-        <div css={types}>
-          {uniqueTypes.map((uniqueType) => {
-            return (
-              <Link
-                href={`/pos?type=${uniqueType}`}
-                key={uniqueType}
-                css={css`
-                  ${typeButton};
-                  ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
-                `}
-              >
-                <span>{`${getTypeTitle(uniqueType)}`}</span>
-              </Link>
-            );
-          })}
-        </div>
+        {data.length > 0 && (
+          <div css={types}>
+            {uniqueTypes.map((uniqueType) => {
+              return (
+                <Link
+                  href={`/pos?type=${uniqueType}`}
+                  key={uniqueType}
+                  css={css`
+                    ${typeButton};
+                    ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
+                  `}
+                >
+                  <span>{`${getTypeTitle(uniqueType)}`}</span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
 
-        <div css={content}>
-          <img src={filteredData[0].imgUrl} alt="image" />
-        </div>
+        {filteredData.length > 0 ? (
+          <div css={content}>
+            <img src={filteredData[0].imgUrl} alt="image" />
+          </div>
+        ) : (
+          <Empty message="😭 등록된 제품이 없습니다." />
+        )}
       </FadeInContent>
     </div>
   );

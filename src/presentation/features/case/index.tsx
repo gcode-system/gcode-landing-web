@@ -4,8 +4,9 @@ import { useState } from 'react';
 import { CaseType } from '@infrastructure/dtos/case';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { Empty } from '@presentation/components/empty';
 import Pagination from '@presentation/components/pagenation';
-import { container, content, item, items } from './styles';
+import { container, content, item, items, title } from './styles';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -47,15 +48,21 @@ export function Case({
       />
 
       <FadeInContent>
-        <div css={items}>
-          {paginatedData.map((data) => (
-            <Link key={data.id} href={`/story?id=${data.id}`} css={item}>
-              <img src={data.thumbnailUrl} alt="thumbnail" />
-              <div css={content}>
-                <h1>{data.title}</h1>
-              </div>
-            </Link>
-          ))}
+        <div css={content}>
+          {paginatedData.length > 0 ? (
+            <div css={items}>
+              {paginatedData.map((data) => (
+                <Link key={data.id} href={`/story?id=${data.id}`} css={item}>
+                  <img src={data.thumbnailUrl} alt="thumbnail" />
+                  <div css={title}>
+                    <h1>{data.title}</h1>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <Empty message="😭 등록된 가맹점이 없습니다." />
+          )}
         </div>
       </FadeInContent>
 
