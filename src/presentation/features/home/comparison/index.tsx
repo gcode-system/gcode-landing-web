@@ -1,10 +1,14 @@
 import { SwiperSlide } from 'swiper/react';
 import { useMedia } from 'react-use';
-import { CompareType } from '@infrastructure/dtos/home';
+import { HomeComparisonType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, detail, slide, title } from './styles';
 
-export function Compare({ data }: { data: CompareType[] }): React.ReactNode {
+export function Comparison({
+  data,
+}: {
+  data: HomeComparisonType[];
+}): React.ReactNode {
   const isMobile = useMedia('(max-width: 991px)', false);
   const slidesPerView = isMobile ? 1 : 2;
 

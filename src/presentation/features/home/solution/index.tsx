@@ -4,11 +4,15 @@ import { useScroll } from 'framer-motion';
 import { isMobile } from 'react-device-detect';
 import { css } from '@emotion/react';
 // import { useLenis } from '@studio-freight/react-lenis';
-import { SolutionType } from '@infrastructure/dtos/home';
+import { HomeSolutionType } from '@infrastructure/dtos/home';
 import { SectionTitle } from '@presentation/components/sectionTitle';
 import { container, content, item } from './styles';
 
-export function Solution({ data }: { data: SolutionType[] }): React.ReactNode {
+export function Solution({
+  data,
+}: {
+  data: HomeSolutionType[];
+}): React.ReactNode {
   const [isActive, setIsActive] = useState<boolean>(false);
   const [startYRatio, setStartYRatio] = useState<number>(0);
   const [heightRatio, setHeightRatio] = useState<number>(0);

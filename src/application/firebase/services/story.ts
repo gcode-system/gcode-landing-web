@@ -1,10 +1,10 @@
 import { firebaseAdminDB } from 'initFirebaseAdmin';
-import { CollectionEnum } from '@infrastructure/enums/home';
-import { CaseType } from '@infrastructure/dtos/case';
+import { CollectionEnum } from '@infrastructure/enums/collections';
+import { StoreType } from '@infrastructure/dtos/store';
 
-export async function getStoryData(id: string): Promise<CaseType | null> {
+export async function getStoriesData(id: string): Promise<StoreType | null> {
   const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.CASE)
+    .collection(CollectionEnum.STORES)
     .where('id', '==', id)
     .get();
 
@@ -12,5 +12,5 @@ export async function getStoryData(id: string): Promise<CaseType | null> {
     return null;
   }
 
-  return dataRef.docs[0].data() as CaseType;
+  return dataRef.docs[0].data() as StoreType;
 }

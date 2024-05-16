@@ -3,12 +3,12 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { getCaseData } from '@application/firebase/services/case';
-import { CaseType } from '@infrastructure/dtos/case';
+import { getStoresData } from '@application/firebase/services/store';
+import { StoreType } from '@infrastructure/dtos/store';
 import { BaseLayout } from '@presentation/layout/base';
-import { Case } from '@presentation/features/case';
+import { Store } from '@presentation/features/case';
 
-export default function CasePage({ caseData }: { caseData: CaseType[] }) {
+export default function StorePage({ storesData }: { storesData: StoreType[] }) {
   const router = useRouter();
   const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
 
@@ -22,17 +22,17 @@ export default function CasePage({ caseData }: { caseData: CaseType[] }) {
 
   return (
     <BaseLayout usePaddingVertical={true}>
-      <Case data={caseData} initialPage={page} />
+      <Store data={storesData} initialPage={page} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [caseData] = await Promise.all([getCaseData()]);
+  const [storesData] = await Promise.all([getStoresData()]);
 
   return {
     props: {
-      caseData,
+      storesData,
     },
   };
 };

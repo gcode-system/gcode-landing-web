@@ -1,4 +1,4 @@
-export type CommonUserType = {
+export type UserType = {
   id: string;
   email: string;
   name: string;

@@ -1,10 +1,14 @@
 import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
-import { ServiceType } from '@infrastructure/dtos/home';
+import { HomeServiceType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, image, slide } from './styles';
 
-export function Service({ data }: { data: ServiceType[] }): React.ReactNode {
+export function Service({
+  data,
+}: {
+  data: HomeServiceType[];
+}): React.ReactNode {
   const isMobile = useMedia('(max-width: 991px)', false);
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',

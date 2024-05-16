@@ -1,4 +1,4 @@
-export type CaseType = {
+export type StoreType = {
   id: string;
   thumbnailUrl: string;
   title: string;

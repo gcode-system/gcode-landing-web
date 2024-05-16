@@ -7,7 +7,7 @@ import { firebaseDB } from 'initFirebase';
 import { isMobile } from 'react-device-detect';
 import { toast } from 'react-toastify';
 import { ContactType } from '@infrastructure/dtos/contact';
-import { CollectionEnum } from '@infrastructure/enums/home';
+import { CollectionEnum } from '@infrastructure/enums/collections';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { FormErrorMessage } from './components/error';
@@ -20,7 +20,7 @@ export function Contact(): React.ReactNode {
     reset,
     setFocus,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<ContactType>();
 
   const onValid: SubmitHandler<ContactType> = async (data) => {
@@ -40,7 +40,7 @@ export function Contact(): React.ReactNode {
         createdAt: now,
         updatedAt: now,
       };
-      await addDoc(collection(firebaseDB, CollectionEnum.CONTACT), newData);
+      await addDoc(collection(firebaseDB, CollectionEnum.CONTACTS), newData);
 
       // temp: 이메일 연동
       // temp: 문자 메시지 연동
@@ -137,7 +137,7 @@ export function Contact(): React.ReactNode {
             )}
           </div>
 
-          <button type="submit" css={submit}>
+          <button type="submit" css={submit} disabled={!isValid}>
             <span>상담 신청하기</span>
           </button>
         </form>

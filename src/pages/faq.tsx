@@ -3,12 +3,12 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { getFaqData } from '@application/firebase/services/faq';
+import { getFaqsData } from '@application/firebase/services/faq';
 import { FaqTypes } from '@infrastructure/dtos/faq';
 import { BaseLayout } from '@presentation/layout/base';
 import { FAQ } from '@presentation/features/faq';
 
-export default function FAQPage({ faqData }: { faqData: FaqTypes[] }) {
+export default function FAQPage({ faqsData }: { faqsData: FaqTypes[] }) {
   const router = useRouter();
   const { type } = router.query;
   const validatedType = typeof type === 'string' ? type : '설치문의';
@@ -20,17 +20,17 @@ export default function FAQPage({ faqData }: { faqData: FaqTypes[] }) {
 
   return (
     <BaseLayout usePaddingVertical={true}>
-      <FAQ type={validatedType} data={faqData} />
+      <FAQ type={validatedType} data={faqsData} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [faqData] = await Promise.all([getFaqData()]);
+  const [faqsData] = await Promise.all([getFaqsData()]);
 
   return {
     props: {
-      faqData,
+      faqsData,
     },
   };
 };

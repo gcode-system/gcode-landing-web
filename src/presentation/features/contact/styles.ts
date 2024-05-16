@@ -59,6 +59,10 @@ export const submit = css`
     color: #ffffff;
   }
 
+  &:disabled {
+    background: #dddddd;
+  }
+
   &:hover {
     transform: scale(0.992);
     opacity: 0.75;

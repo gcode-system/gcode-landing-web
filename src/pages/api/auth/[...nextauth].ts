@@ -2,7 +2,8 @@ import NextAuth, { Session, User } from 'next-auth';
 import { JWT } from 'next-auth/jwt';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { firebaseAdminDB } from 'initFirebaseAdmin';
-import { CommonUserType } from '@infrastructure/dtos/common/users';
+import { CollectionEnum } from '@infrastructure/enums/collections';
+import { UserType } from '@infrastructure/dtos/users';
 
 export default NextAuth({
   providers: [
@@ -17,14 +18,14 @@ export default NextAuth({
           return null;
         }
 
-        const usersRef = firebaseAdminDB.collection('commonUsers');
+        const usersRef = firebaseAdminDB.collection(CollectionEnum.USERS);
         const querySnapshot = await usersRef
           .where('email', '==', credentials.email)
           .where('password', '==', credentials.password)
           .get();
 
         if (!querySnapshot.empty) {
-          const user = querySnapshot.docs[0].data() as CommonUserType;
+          const user = querySnapshot.docs[0].data() as UserType;
 
           if (user.role < 2) {
             throw new Error(
@@ -58,7 +59,7 @@ export default NextAuth({
       return token;
     },
     async session({ session, token }: { session: Session; token: JWT }) {
-      session.user = token.user as CommonUserType;
+      session.user = token.user as UserType;
       return session;
     },
   },

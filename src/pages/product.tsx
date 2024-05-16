@@ -3,15 +3,15 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { getProductData } from '@application/firebase/services/product';
+import { getProductsData } from '@application/firebase/services/product';
 import { ProductType } from '@infrastructure/dtos/product';
 import { BaseLayout } from '@presentation/layout/base';
 import { Product } from '@presentation/features/product';
 
 export default function ProductPage({
-  productData,
+  productsData,
 }: {
-  productData: ProductType[];
+  productsData: ProductType[];
 }) {
   const router = useRouter();
   const { type } = router.query;
@@ -24,17 +24,17 @@ export default function ProductPage({
 
   return (
     <BaseLayout usePaddingVertical={true}>
-      <Product type={validatedType} data={productData} />
+      <Product type={validatedType} data={productsData} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [productData] = await Promise.all([getProductData()]);
+  const [productsData] = await Promise.all([getProductsData()]);
 
   return {
     props: {
-      productData,
+      productsData,
     },
   };
 };

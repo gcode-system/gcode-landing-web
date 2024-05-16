@@ -1,44 +1,44 @@
 import { GetServerSideProps } from 'next';
 import { getSelectorsByUserAgent } from 'react-device-detect';
 import {
-  getCompareData,
-  getPartnerData,
-  getPointData,
-  getReviewData,
-  getServiceData,
-  getSolutionData,
-  getStoreData,
+  getHomeMeritsData,
+  getHomeServicesData,
+  getHomeSolutionsData,
+  getHomeComparisonsData,
+  getHomeStoresData,
+  getHomeReviewsData,
+  getHomePartnersData,
 } from '@application/firebase/services/home';
 import {
-  CompareType,
-  PartnerType,
-  PointType,
-  ReviewType,
-  ServiceType,
-  SolutionType,
-  StoreType,
+  HomeServiceType,
+  HomeSolutionType,
+  HomeMeritType,
+  HomeComparisonType,
+  HomeStoreType,
+  HomeReviewType,
+  HomePartnerType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
-  solutionData,
-  serviceData,
-  pointData,
-  compareData,
-  storeData,
-  reviewData,
-  partnerData,
+  homeSolutionsData,
+  homeServicesData,
+  homeMeritsData,
+  homeComparisonsData,
+  homeStoresData,
+  homeReviewsData,
+  homePartnersData,
   isMobile,
   isSkipIntroMotion,
 }: {
-  solutionData: SolutionType[];
-  serviceData: ServiceType[];
-  pointData: PointType[];
-  compareData: CompareType[];
-  storeData: StoreType[];
-  reviewData: ReviewType[];
-  partnerData: PartnerType[];
+  homeSolutionsData: HomeSolutionType[];
+  homeServicesData: HomeServiceType[];
+  homeMeritsData: HomeMeritType[];
+  homeComparisonsData: HomeComparisonType[];
+  homeStoresData: HomeStoreType[];
+  homeReviewsData: HomeReviewType[];
+  homePartnersData: HomePartnerType[];
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }) {
@@ -49,13 +49,13 @@ export default function HomePage({
       useLenis
     >
       <Home
-        solutionData={solutionData}
-        serviceData={serviceData}
-        pointData={pointData}
-        compareData={compareData}
-        storeData={storeData}
-        reviewData={reviewData}
-        partnerData={partnerData}
+        homeSolutionsData={homeSolutionsData}
+        homeServicesData={homeServicesData}
+        homeMeritsData={homeMeritsData}
+        homeComparisonsData={homeComparisonsData}
+        homeStoresData={homeStoresData}
+        homeReviewsData={homeReviewsData}
+        homePartnersData={homePartnersData}
         isMobile={isMobile}
         isSkipIntroMotion={isSkipIntroMotion}
       />
@@ -65,21 +65,21 @@ export default function HomePage({
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
-    solutionData,
-    serviceData,
-    pointData,
-    compareData,
-    storeData,
-    reviewData,
-    partnerData,
+    homeSolutionsData,
+    homeServicesData,
+    homeMeritsData,
+    homeComparisonsData,
+    homeStoresData,
+    homeReviewsData,
+    homePartnersData,
   ] = await Promise.all([
-    getSolutionData(),
-    getServiceData(),
-    getPointData(),
-    getCompareData(),
-    getStoreData(),
-    getReviewData(),
-    getPartnerData(),
+    getHomeSolutionsData(),
+    getHomeServicesData(),
+    getHomeMeritsData(),
+    getHomeComparisonsData(),
+    getHomeStoresData(),
+    getHomeReviewsData(),
+    getHomePartnersData(),
   ]);
 
   const userAgent = context.req.headers['user-agent'] || '';
@@ -89,13 +89,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   return {
     props: {
-      solutionData,
-      serviceData,
-      pointData,
-      compareData,
-      storeData,
-      reviewData,
-      partnerData,
+      homeSolutionsData,
+      homeServicesData,
+      homeMeritsData,
+      homeComparisonsData,
+      homeStoresData,
+      homeReviewsData,
+      homePartnersData,
       isMobile,
       isSkipIntroMotion,
     },

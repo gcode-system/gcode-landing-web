@@ -29,29 +29,29 @@ export const userPages: UserPageTypes[] = [
   },
   {
     title: '프로그램소개',
-    link: '/pos?type=food',
+    link: '/program?type=food',
     items: [
       {
         title: '외식업',
-        link: '/pos?type=food',
+        link: '/program?type=food',
       },
       {
         title: '편의점/마트',
-        link: '/pos?type=mart',
+        link: '/program?type=mart',
       },
       {
         title: '프로그램개발',
-        link: '/pos?type=program',
+        link: '/program?type=program',
       },
     ],
   },
   {
     title: '설치사례',
-    link: '/case',
+    link: '/store',
     items: [
       {
         title: '설치 가맹점',
-        link: '/case',
+        link: '/store',
       },
       {
         title: '설치 블로그',

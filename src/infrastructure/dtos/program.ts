@@ -1,4 +1,4 @@
-export type PosTypes = {
+export type ProgramTypes = {
   id: string;
   type: string;
   title: string;

@@ -2,20 +2,20 @@ import { useEffect } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import {
-  CompareType,
-  PartnerType,
-  PointType,
-  ReviewType,
-  ServiceType,
-  SolutionType,
-  StoreType,
+  HomeServiceType,
+  HomeSolutionType,
+  HomeMeritType,
+  HomeComparisonType,
+  HomeStoreType,
+  HomeReviewType,
+  HomePartnerType,
 } from '@infrastructure/dtos/home';
 import { Hero } from './hero';
 import { Message } from './message';
 import { Solution } from './solution';
 import { Service } from './service';
-import { Point } from './point';
-import { Compare } from './compare';
+import { Merit } from './merit';
+import { Comparison } from './comparison';
 import { Store } from './store';
 import { Review } from './review';
 import { Partner } from './partner';
@@ -25,23 +25,23 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 export function Home({
-  solutionData,
-  serviceData,
-  pointData,
-  compareData,
-  storeData,
-  reviewData,
-  partnerData,
+  homeSolutionsData,
+  homeServicesData,
+  homeMeritsData,
+  homeComparisonsData,
+  homeStoresData,
+  homeReviewsData,
+  homePartnersData,
   isMobile,
   isSkipIntroMotion,
 }: {
-  solutionData: SolutionType[];
-  serviceData: ServiceType[];
-  pointData: PointType[];
-  compareData: CompareType[];
-  storeData: StoreType[];
-  reviewData: ReviewType[];
-  partnerData: PartnerType[];
+  homeSolutionsData: HomeSolutionType[];
+  homeServicesData: HomeServiceType[];
+  homeMeritsData: HomeMeritType[];
+  homeComparisonsData: HomeComparisonType[];
+  homeStoresData: HomeStoreType[];
+  homeReviewsData: HomeReviewType[];
+  homePartnersData: HomePartnerType[];
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }): React.ReactNode {
@@ -55,13 +55,15 @@ export function Home({
     <>
       <Hero />
       <Message />
-      <Solution data={solutionData} />
-      <Service data={serviceData} />
-      <Point data={pointData} />
-      <Compare data={compareData.slice(0, 2)} />
-      <Store data={storeData} />
-      <Review data={reviewData} />
-      <Partner data={partnerData} />
+      {homeSolutionsData.length > 0 && <Solution data={homeSolutionsData} />}
+      {homeServicesData.length > 0 && <Service data={homeServicesData} />}
+      {homeMeritsData.length > 0 && <Merit data={homeMeritsData} />}
+      {homeComparisonsData.length > 0 && (
+        <Comparison data={homeComparisonsData.slice(0, 2)} />
+      )}
+      {homeStoresData.length > 0 && <Store data={homeStoresData} />}
+      {homeReviewsData.length > 0 && <Review data={homeReviewsData} />}
+      {homePartnersData.length > 0 && <Partner data={homePartnersData} />}
       <Map />
     </>
   );

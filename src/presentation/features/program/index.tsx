@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { css } from '@emotion/react';
-import { PosTypes } from '@infrastructure/dtos/pos';
+import { ProgramTypes } from '@infrastructure/dtos/program';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
@@ -15,12 +15,12 @@ import {
 } from '../product/styles';
 import { content } from './styles';
 
-export function Pos({
+export function Program({
   type,
   data,
 }: {
   type: string;
-  data: PosTypes[];
+  data: ProgramTypes[];
 }): React.ReactNode {
   const router = useRouter();
   const { type: queryType } = router.query;
@@ -52,7 +52,7 @@ export function Pos({
             {uniqueTypes.map((uniqueType) => {
               return (
                 <Link
-                  href={`/pos?type=${uniqueType}`}
+                  href={`/program?type=${uniqueType}`}
                   key={uniqueType}
                   css={css`
                     ${typeButton};

@@ -3,12 +3,16 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { getPosData } from '@application/firebase/services/pos';
-import { PosTypes } from '@infrastructure/dtos/pos';
+import { getProgramsData } from '@application/firebase/services/program';
+import { ProgramTypes } from '@infrastructure/dtos/program';
 import { BaseLayout } from '@presentation/layout/base';
-import { Pos } from '@presentation/features/pos';
+import { Program } from '@presentation/features/program';
 
-export default function PosPage({ posData }: { posData: PosTypes[] }) {
+export default function ProgramPage({
+  programsData,
+}: {
+  programsData: ProgramTypes[];
+}) {
   const router = useRouter();
   const { type } = router.query;
   const validatedType = typeof type === 'string' ? type : 'food';
@@ -20,17 +24,17 @@ export default function PosPage({ posData }: { posData: PosTypes[] }) {
 
   return (
     <BaseLayout usePaddingVertical={true}>
-      <Pos type={validatedType} data={posData} />
+      <Program type={validatedType} data={programsData} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [posData] = await Promise.all([getPosData()]);
+  const [programsData] = await Promise.all([getProgramsData()]);
 
   return {
     props: {
-      posData,
+      programsData,
     },
   };
 };

@@ -1,3 +1,15 @@
 export enum CollectionEnum {
-  COMMON_USERS = 'commonUsers',
+  CONTACTS = 'contacts',
+  FAQS = 'faqs',
+  HOME_COMPARISONS = 'homeComparisons',
+  HOME_MERITS = 'homeMerits',
+  HOME_PARTNERS = 'homePartners',
+  HOME_REVIEWS = 'homeReviews',
+  HOME_SERVICES = 'homeServices',
+  HOME_SOLUTIONS = 'homeSolutions',
+  HOME_STORES = 'homeStores',
+  PRODUCTS = 'products',
+  PROGRAMS = 'programs',
+  STORES = 'stores',
+  USERS = 'users',
 }

@@ -1,4 +1,4 @@
-export type SolutionType = {
+export type HomeSolutionType = {
   id: string;
   imgUrl: string;
   type: string;
@@ -10,7 +10,7 @@ export type SolutionType = {
   updatedAt: string;
 };
 
-export type ServiceType = {
+export type HomeServiceType = {
   id: string;
   imgUrl: string;
   title: string;
@@ -20,7 +20,7 @@ export type ServiceType = {
   updatedAt: string;
 };
 
-export type PointType = {
+export type HomeMeritType = {
   id: string;
   imgUrl: string;
   title: string;
@@ -30,7 +30,7 @@ export type PointType = {
   updatedAt: string;
 };
 
-export type CompareType = {
+export type HomeComparisonType = {
   id: string;
   title: string;
   desc: string;
@@ -42,32 +42,33 @@ export type CompareType = {
   item_3_desc: string;
   item_4_title: string;
   item_4_desc: string;
+  order: number;
   createdAt: string;
   updatedAt: string;
 };
 
-export type StoreType = {
+export type HomeStoreType = {
   id: string;
   type: string;
   name: string;
   imgUrl: string;
-  order: number;
   href: string;
+  order: number;
   createdAt: string;
   updatedAt: string;
 };
 
-export type ReviewType = {
+export type HomeReviewType = {
   id: string;
   name: string;
   comment: string;
-  order: number;
   rating: string;
+  order: number;
   createdAt: string;
   updatedAt: string;
 };
 
-export type PartnerType = {
+export type HomePartnerType = {
   id: string;
   name: string;
   imgUrl: string;

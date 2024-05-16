@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import { CaseType } from '@infrastructure/dtos/case';
+import { StoreType } from '@infrastructure/dtos/store';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Empty } from '@presentation/components/empty';
@@ -10,11 +10,11 @@ import { container, content, item, items, title } from './styles';
 
 const ITEMS_PER_PAGE = 8;
 
-export function Case({
+export function Store({
   data,
   initialPage,
 }: {
-  data: CaseType[];
+  data: StoreType[];
   initialPage: number;
 }): JSX.Element {
   const [currentPage, setCurrentPage] = useState(initialPage);
@@ -31,7 +31,7 @@ export function Case({
     setCurrentPage(selectedItem.selected);
     router.push(
       {
-        pathname: '/case',
+        pathname: '/store',
         query: { page: selectedItem.selected + 1 },
       },
       undefined,

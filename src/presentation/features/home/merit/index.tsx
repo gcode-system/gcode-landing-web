@@ -1,10 +1,10 @@
 import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
-import { PointType } from '@infrastructure/dtos/home';
+import { HomeMeritType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, image, slide } from './styles';
 
-export function Point({ data }: { data: PointType[] }): React.ReactNode {
+export function Merit({ data }: { data: HomeMeritType[] }): React.ReactNode {
   const isMobile = useMedia('(max-width: 991px)', false);
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',

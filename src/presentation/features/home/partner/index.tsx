@@ -1,8 +1,12 @@
 import Marquee from 'react-fast-marquee';
-import { PartnerType } from '@infrastructure/dtos/home';
+import { HomePartnerType } from '@infrastructure/dtos/home';
 import { container, marqueeItem } from './styles';
 
-export function Partner({ data }: { data: PartnerType[] }): React.ReactNode {
+export function Partner({
+  data,
+}: {
+  data: HomePartnerType[];
+}): React.ReactNode {
   const rowItemLength = 10;
   const numRows = Math.ceil(data.length / rowItemLength);
 
