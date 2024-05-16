@@ -51,7 +51,7 @@ export function FloatingMenu(): React.ReactNode {
             </motion.button>
           </Link>
 
-          <Link href={`https://pf.kakao.com/_qaNSK/chat`} target="_blank">
+          <Link href={`https://pf.kakao.com/_PrauK/chat`} target="_blank">
             <motion.button
               key="item-1"
               initial={{ opacity: 0, scale: 0, y: 10 }}
