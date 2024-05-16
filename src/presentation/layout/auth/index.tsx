@@ -1,5 +1,4 @@
-import { signOut, getAuth } from 'firebase/auth';
-import { useUser } from 'next-firebase-auth';
+import { signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { css } from '@emotion/react';
@@ -19,8 +18,15 @@ import {
 export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
   const { children } = props;
   const router = useRouter();
-  const auth = getAuth();
-  const user = useUser();
+  const { data: session, status } = useSession();
+
+  if (status === 'loading') {
+    return <div>Loading...</div>;
+  }
+
+  if (!session) {
+    return <AdminAuth />;
+  }
 
   const currentPageData = adminPages.find(
     (page) => page.url === router.pathname
@@ -28,14 +34,9 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
   const pageTitle = currentPageData ? currentPageData.title : '';
 
   const handleLogout = async () => {
-    try {
-      await signOut(auth);
-    } catch (_error) {}
+    await signOut();
+    router.push('/admin/auth');
   };
-
-  if (!user.id) {
-    return <AdminAuth />;
-  }
 
   return (
     <main css={container}>

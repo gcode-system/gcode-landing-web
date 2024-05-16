@@ -1,16 +1,32 @@
 import { GetServerSideProps } from 'next';
-import { withUser, withUserTokenSSR } from 'next-firebase-auth';
+import { Session } from 'next-auth';
+import { getSession, SessionProvider } from 'next-auth/react';
 import { AuthLayout } from '@presentation/layout/auth';
 import { Admin } from '@presentation/features/admin';
 
-function AdminPage() {
+export default function AdminPage({ session }: { session: Session | null }) {
   return (
-    <AuthLayout>
-      <Admin />
-    </AuthLayout>
+    <SessionProvider session={session}>
+      <AuthLayout>
+        <Admin />
+      </AuthLayout>
+    </SessionProvider>
   );
 }
 
-export const getServerSideProps: GetServerSideProps = withUserTokenSSR()();
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const session = await getSession(context);
 
-export default withUser()(AdminPage);
+  if (!session) {
+    return {
+      redirect: {
+        destination: '/admin/auth',
+        permanent: false,
+      },
+    };
+  }
+
+  return {
+    props: { session },
+  };
+};

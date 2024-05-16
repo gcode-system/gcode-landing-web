@@ -1,24 +1,32 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { signInWithEmailAndPassword, getAuth } from 'firebase/auth';
+import { signIn } from 'next-auth/react';
 import { container, form } from './styles';
 
 export function AdminAuth(): React.ReactNode {
   const [email, setEmail] = useState<string>('test@naver.com');
-  const [password, setPassword] = useState<string>('123123');
+  const [password, setPassword] = useState<string>('1');
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
-  const auth = getAuth();
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
+    setError(null);
+
+    const result = await signIn('credentials', {
+      redirect: false,
+      email,
+      password,
+    });
+
+    setIsLoading(false);
+
+    if (result?.error) {
+      setError(result.error);
+    } else {
       router.push('/admin');
-    } catch (_error) {
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -41,6 +49,7 @@ export function AdminAuth(): React.ReactNode {
       </form>
 
       {isLoading && <h1>is Loading !!!</h1>}
+      {error && <h1>{error}</h1>}
     </div>
   );
 }

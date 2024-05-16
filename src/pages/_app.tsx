@@ -8,7 +8,6 @@ import { RecoilEnv, RecoilRoot } from 'recoil';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { globalStyles } from '@presentation/assets/styles/globals';
-import initAuth from 'initFirebaseAuth';
 
 const GMarketSans = localFont({
   src: [
@@ -99,8 +98,6 @@ const SCDream = localFont({
     },
   ],
 });
-
-initAuth();
 
 const emotionCache = createCache({ key: 'gcode' });
 
