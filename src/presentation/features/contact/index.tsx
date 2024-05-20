@@ -16,7 +16,7 @@ import { container, content, row, submit } from './styles';
 
 const ICODE_API_KEY = '6c92406fa0e0fc93adaf03d1692f8b2a';
 const ICODE_SEND_NUMBER = '16884388'; // 지정된 발신자
-const ICODE_RECEIVE_NUMBER = '01049940916'; // 수신자
+const ICODE_RECEIVE_NUMBER = '01041411499'; // 수신자
 const ICODE_LMS_TITLE = '지코드시스템 상담 문의';
 
 export function Contact(): React.ReactNode {

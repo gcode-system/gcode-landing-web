@@ -1,5 +1,6 @@
 import { css } from '@emotion/react';
 import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { commonPadding } from '@presentation/assets/styles/variables';
 
 const sidebarWidth = '28rem';
@@ -15,6 +16,10 @@ export const layout = css`
     height: 100vh;
     padding: ${commonPadding};
   }
+
+  @media ${breakPoints.lgDown} {
+    display: none;
+  }
 `;
 
 export const sidebar = css`
@@ -23,7 +28,6 @@ export const sidebar = css`
   left: 0;
   width: ${sidebarWidth};
   height: 100vh;
-  height: calc(var(--vh, 1vh) * 100);
   display: flex;
   flex-direction: column;
 
@@ -38,29 +42,85 @@ export const sidebar = css`
   }
 `;
 
-export const items = css`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow-y: scroll;
+export const logo = css`
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
 
-  li {
+  img {
+    position: relative;
+    left: -3.4%;
+    width: 60%;
   }
 
-  a {
-    padding: 1.2rem 0;
-    display: inline-block;
-    width: 100%;
+  @media ${breakPoints.lgDown} {
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
 
-    &:hover {
-      opacity: 0.5;
+    img {
+      left: -5%;
+      width: 50%;
     }
   }
 `;
 
+export const groups = css`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+`;
+
+export const group = css`
+  margin-top: 4.4rem;
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 3.6rem;
+  }
+`;
+
 export const activeItem = css`
-  font-weight: 500;
+  font-weight: 600;
   color: #2d5af0;
+`;
+
+export const groupTitle = css`
+  font-size: max(1.5rem, 0.6vw);
+  opacity: 0.75;
+`;
+
+export const items = css`
+  margin-top: 1.2rem;
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 1rem;
+  }
+`;
+
+export const link = css`
+  padding: 1.5rem 0;
+  display: inline-block;
+  font-size: max(1.6rem, 0.7vw);
+  width: 100%;
+  transition: all 0.15s ease;
+
+  &:hover {
+    font-weight: 600;
+    color: #2d5af0;
+  }
+
+  @media ${breakPoints.lgDown} {
+    padding: 1.2rem 0;
+  }
+`;
+
+export const logout = css`
+  margin-top: ${commonPadding};
+  height: 4.8rem;
+  background: #2d5af0;
+  font-size: max(1.5rem, 0.6vw);
+  border-radius: 0.5rem;
+  color: #ffffff;
 `;
 
 export const content = css`
@@ -73,7 +133,10 @@ export const content = css`
 `;
 
 export const title = css`
-  margin-bottom: 2.8rem;
+  margin-top: 1.4rem;
+  margin-bottom: 3.6rem;
+  font-weight: 500;
+  font-size: max(2rem, 1.2vw);
 `;
 
 export const inner = css`

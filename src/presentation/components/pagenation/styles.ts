@@ -1,12 +1,14 @@
 import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import { commonPadding } from '@presentation/assets/styles/variables';
 
 export const container = css`
-  margin-top: 8rem;
+  margin-top: ${commonPadding};
   width: 100%;
+  height: 4.8rem;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
 
   ul {
     display: flex;

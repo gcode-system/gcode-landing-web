@@ -1,7 +1,7 @@
 import { css } from '@emotion/react';
 import { palette } from '@presentation/assets/styles/palette';
 
-const spacing = '2rem 0';
+const spacing = '1.6rem 0';
 
 export const container = css`
   margin: ${spacing};

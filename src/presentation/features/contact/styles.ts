@@ -27,7 +27,7 @@ export const row = css`
     padding: 1.5rem 2.3rem;
     font-weight: 600;
     font-size: max(1.6rem, 1.1vw);
-    border: 0.1rem solid #e4e4e4;
+    border: 0.1rem solid #000000;
     border-radius: 0.5rem;
 
     &::placeholder {

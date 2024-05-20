@@ -31,12 +31,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   const client = new net.Socket();
 
   client.connect(9201, '211.172.232.124', () => {
-    console.log('Connected to server');
     client.write(fullMessage);
   });
 
   client.on('data', (data) => {
-    console.log('Received: ' + data);
     client.destroy();
 
     // 서버로부터 받은 응답을 클라이언트로 전달
@@ -48,14 +46,12 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   });
 
   client.on('close', () => {
-    console.log('Connection closed');
     if (!res.headersSent) {
       res.status(500).json({ message: 'Connection closed before response' });
     }
   });
 
   client.on('error', (error) => {
-    console.error('Socket Error: ', error);
     if (!res.headersSent) {
       res.status(500).json({ message: 'Socket error', error });
     }

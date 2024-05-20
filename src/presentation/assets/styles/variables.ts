@@ -1,5 +1,5 @@
 // common
-export const commonPadding = '1.8rem';
+export const commonPadding = '2.8rem';
 export const commonBorderRadius = '0.5rem';
 export const commonFloatingMenuSize = 'max(6rem, 3.8vw)';
 
