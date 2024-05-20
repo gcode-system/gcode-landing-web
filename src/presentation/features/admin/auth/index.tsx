@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { signIn } from 'next-auth/react';
+import MD5 from 'crypto-js/md5';
 import { container, form } from './styles';
 
 export function AdminAuth(): React.ReactNode {
   const router = useRouter();
   const [email, setEmail] = useState<string>('test@naver.com');
-  const [password, setPassword] = useState<string>('1');
+  const [password, setPassword] = useState<string>('Ko45742300**');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,7 +19,7 @@ export function AdminAuth(): React.ReactNode {
     const result = await signIn('credentials', {
       redirect: false,
       email,
-      password,
+      password: MD5(password).toString(),
     });
 
     setIsLoading(false);
