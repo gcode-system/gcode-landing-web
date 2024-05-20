@@ -6,7 +6,7 @@ import { introMotionState } from '@application/recoil/IntroMotion';
 import { getStoresData } from '@application/firebase/services/store';
 import { StoreType } from '@infrastructure/dtos/store';
 import { BaseLayout } from '@presentation/layout/base';
-import { Store } from '@presentation/features/case';
+import { Store } from '@presentation/features/store';
 
 export default function StorePage({ storesData }: { storesData: StoreType[] }) {
   const router = useRouter();

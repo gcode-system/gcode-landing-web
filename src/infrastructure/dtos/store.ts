@@ -1,8 +1,8 @@
 export type StoreType = {
   id: string;
   thumbnailUrl: string;
-  title: string;
-  content: string;
+  imgUrl: string;
+  name: string;
   order: number;
   createdAt: string;
   updatedAt: string;

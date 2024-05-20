@@ -27,7 +27,7 @@ export function Store({ data }: { data: HomeStoreType[] }): React.ReactNode {
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <Link href={item.href} target="_blank">
+            <Link href={item.href ? item.href : '/'} target="_blank">
               <div css={slide}>
                 <div css={image}>
                   <img src={item.imgUrl} alt={item.imgUrl} />

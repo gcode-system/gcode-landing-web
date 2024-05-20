@@ -21,6 +21,10 @@ export const header = css`
   overflow-x: scroll;
 `;
 
+export const justifyContentRightHeader = css`
+  justify-content: flex-end;
+`;
+
 export const form = css`
   flex: 1;
   display: flex;
@@ -59,6 +63,10 @@ export const updateButton = css`
 
 export const deleteButton = css`
   background: #583471;
+`;
+
+export const heightFixedButton = css`
+  height: 3.6rem;
 `;
 
 export const th = css`

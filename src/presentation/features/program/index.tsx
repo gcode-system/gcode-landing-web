@@ -50,6 +50,9 @@ export function Program({
         {data.length > 0 && (
           <div css={types}>
             {uniqueTypes.map((uniqueType) => {
+              const program = data.find((d) => d.type === uniqueType);
+              const title = program ? program.title : uniqueType;
+
               return (
                 <Link
                   href={`/program?type=${uniqueType}`}
@@ -59,7 +62,7 @@ export function Program({
                     ${activeTypes.includes(uniqueType) ? activeTypeButton : ''};
                   `}
                 >
-                  <span>{`${getTypeTitle(uniqueType)}`}</span>
+                  <span>{title}</span>
                 </Link>
               );
             })}

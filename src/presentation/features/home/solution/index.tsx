@@ -93,7 +93,11 @@ export function Solution({
         // onMouseOver={handleMouseOver}
       >
         {data.map((itemData) => (
-          <Link key={itemData.id} href={itemData.href} css={item}>
+          <Link
+            key={itemData.id}
+            href={itemData.href ? itemData.href : `/`}
+            css={item}
+          >
             <div>
               <span>{itemData.type}</span>
               <h1>{itemData.title}</h1>

@@ -3,7 +3,6 @@ export type FaqTypes = {
   type: string;
   answer: string;
   question: string;
-  keyword: string;
   order: number;
   createdAt: string;
   updatedAt: string;

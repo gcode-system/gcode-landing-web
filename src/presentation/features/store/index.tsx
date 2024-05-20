@@ -55,7 +55,7 @@ export function Store({
                 <Link key={data.id} href={`/story?id=${data.id}`} css={item}>
                   <img src={data.thumbnailUrl} alt="thumbnail" />
                   <div css={title}>
-                    <h1>{data.title}</h1>
+                    <h1>{data.name}</h1>
                   </div>
                 </Link>
               ))}

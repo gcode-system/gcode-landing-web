@@ -52,7 +52,7 @@ import {
 
 const itemsPerPage: number = 10;
 const headerTemplate =
-  '6rem minmax(16rem, 1fr) minmax(16rem, 1fr) minmax(16rem, 1fr) minmax(16rem, 1fr) 4rem auto';
+  '6rem minmax(16rem, 1fr) minmax(16rem, 1fr) minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
 const tableTemplate =
   '2.2rem 2.8rem 6rem minmax(16rem, 1fr) minmax(16rem, 1fr) minmax(16rem, 2fr) minmax(16rem, 1fr) 4rem';
 
@@ -411,7 +411,8 @@ export function AdminHomeSolution({
             />
 
             <input
-              {...register('order', { required: true })}
+              type="number"
+              {...register('order', { required: true, valueAsNumber: true })}
               placeholder="순서"
               css={alignCenterInput}
             />

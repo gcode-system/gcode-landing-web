@@ -9,11 +9,11 @@ export function Story({ data }: { data: StoreType }): JSX.Element {
     <div css={container}>
       <PrevButton />
 
-      <Title title_1={data.title} title_2={`이야기를 소개합니다.`} />
+      <Title title_1={data.name} title_2={`이야기를 소개합니다.`} />
 
       <FadeInContent>
         <div css={content}>
-          <img src={data.thumbnailUrl} alt="storyImage" />
+          <img src={data.imgUrl} alt="storyImage" />
         </div>
       </FadeInContent>
     </div>

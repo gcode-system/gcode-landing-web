@@ -66,6 +66,7 @@ export const activeItem = css`
 export const content = css`
   margin-left: ${sidebarWidth};
   flex: 1;
+  width: calc(100% - ${sidebarWidth});
   display: flex;
   flex-direction: column;
   background: #f7f7f7;
