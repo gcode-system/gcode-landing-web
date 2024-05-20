@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import { addDoc, collection } from 'firebase/firestore';
 import { firebaseDB } from 'initFirebase';
 import { isMobile } from 'react-device-detect';
+import emailjs from '@emailjs/browser';
 import { toast } from 'react-toastify';
 import { ContactType } from '@infrastructure/dtos/contact';
 import { CollectionEnum } from '@infrastructure/enums/collections';
@@ -23,7 +24,28 @@ export function Contact(): React.ReactNode {
     formState: { errors, isValid },
   } = useForm<ContactType>();
 
-  const onValid: SubmitHandler<ContactType> = async (data) => {
+  const emailSend = async (data: ContactType) => {
+    emailjs
+      .send(
+        'service_lgz6mgi',
+        'template_s4rie9o',
+        {
+          name: data.name,
+          location: data.location,
+          email: data.email,
+          tel: data.tel,
+          inquiry: data.inquiry,
+          date: dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss'),
+        },
+        'FNcREWm03chZLFYSA'
+      )
+      .then(
+        (_response) => {},
+        (_error) => {}
+      );
+  };
+
+  const onValid: SubmitHandler<ContactType> = async (data, event) => {
     if (isCreating) return;
 
     setIsCreating(true);
@@ -35,17 +57,20 @@ export function Contact(): React.ReactNode {
         name: data.name,
         location: data.location,
         email: data.email,
-        tel: data.email,
+        tel: data.tel,
         inquiry: data.inquiry,
         createdAt: now,
         updatedAt: now,
       };
       await addDoc(collection(firebaseDB, CollectionEnum.CONTACTS), newData);
 
-      // temp: 이메일 연동
+      await emailSend(data);
+
       // temp: 문자 메시지 연동
+
       toast.success(`상담 신청이 완료되었습니다.`);
       setFocus('name');
+
       reset();
     } catch (error) {
     } finally {

@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@emailjs/browser": "4.3.3",
     "@emotion/react": "11.11.3",
     "@floating-ui/react": "0.26.13",
     "@smakss/react-scroll-direction": "4.0.3",
