@@ -8,7 +8,41 @@ import {
   HomeStoreType,
   HomeReviewType,
   HomePartnerType,
+  HomeMessageType,
+  HomeMessageHeroType,
+  HomeHeroMessageType,
 } from '@infrastructure/dtos/home';
+
+export async function getHomeHeroMessagesData(): Promise<
+  HomeHeroMessageType[]
+> {
+  const dataRef = await firebaseAdminDB
+    .collection(CollectionEnum.HOME_HERO_MESSAGES)
+    .orderBy('order', 'asc')
+    .get();
+
+  return dataRef.docs.map((doc) => doc.data() as HomeHeroMessageType);
+}
+
+export async function getHomeMessagesHeroData(): Promise<
+  HomeMessageHeroType[]
+> {
+  const dataRef = await firebaseAdminDB
+    .collection(CollectionEnum.HOME_MESSAGES_HERO)
+    .orderBy('order', 'asc')
+    .get();
+
+  return dataRef.docs.map((doc) => doc.data() as HomeMessageHeroType);
+}
+
+export async function getHomeMessagesData(): Promise<HomeMessageType[]> {
+  const dataRef = await firebaseAdminDB
+    .collection(CollectionEnum.HOME_MESSAGES)
+    .orderBy('order', 'asc')
+    .get();
+
+  return dataRef.docs.map((doc) => doc.data() as HomeMessageType);
+}
 
 export async function getHomeSolutionsData(): Promise<HomeSolutionType[]> {
   const dataRef = await firebaseAdminDB

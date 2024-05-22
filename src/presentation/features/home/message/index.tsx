@@ -3,6 +3,10 @@ import { css } from '@emotion/react';
 import { useMedia } from 'react-use';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
+  HomeMessageHeroType,
+  HomeMessageType,
+} from '@infrastructure/dtos/home';
+import {
   blend,
   container,
   desc,
@@ -23,7 +27,13 @@ export type SpanData = {
   text: string;
 };
 
-export function Message(): React.ReactNode {
+export function Message({
+  heroData,
+  messageData,
+}: {
+  heroData: HomeMessageHeroType[];
+  messageData: HomeMessageType[];
+}): React.ReactNode {
   const [spanData, setSpanData] = useState<SpanData[]>([]);
   const [activeItem, setActiveItem] = useState<number | null>(null);
   const [isInRange, setIsInRange] = useState<boolean>(false);
@@ -128,10 +138,6 @@ export function Message(): React.ReactNode {
     messageContainerTranslateYStartPoint + globalDuration;
   const messageContainerTranslateYCenterBackPoint = endYRatio - globalDuration;
   const messageContainerTranslateYEndPoint = endYRatio + globalDuration;
-
-  const companyFoundationYear = 2001;
-  const getCurrentYear = () => new Date().getFullYear();
-  const careerYears = getCurrentYear() - companyFoundationYear;
 
   const messageY = useTransform(
     scrollYProgress,
@@ -419,26 +425,26 @@ export function Message(): React.ReactNode {
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
             <span ref={firstSpan} css={hiddenSpan}>
-              풍부한 업계 경력
+              {heroData[0].message_1}
             </span>
-            <span>을 기반으로</span>
+            <span>{heroData[0].message_2}</span>
           </motion.div>
         </motion.div>
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
-            <span>고성능 장비 및 </span>
+            <span>{heroData[1].message_1}</span>
             <span ref={secondSpan} css={hiddenSpan}>
-              최고의 서비스
+              {heroData[1].message_2}
             </span>
-            <span>를 더해,</span>
+            <span>{heroData[1].message_3}</span>
           </motion.div>
         </motion.div>
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
             <span ref={thirdSpan} css={hiddenSpan}>
-              평생의 파트너
+              {heroData[2].message_1}
             </span>
-            <span>가 되겠습니다.</span>
+            <span>{heroData[2].message_2}</span>
           </motion.div>
         </motion.div>
 
@@ -472,19 +478,19 @@ export function Message(): React.ReactNode {
 
         <div css={desc}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>
-            {`${careerYears}년 경력의 노하우를 아낌없이 전수하겠습니다.`}
+            {messageData[0].message}
           </motion.p>
         </div>
 
         <div css={desc}>
           <motion.p style={{ y: secondDescY, opacity: secondDescOpacity }}>
-            {`연중무휴 상담원 대기와 평생 A/S 제공을 약속합니다.`}
+            {messageData[1].message}
           </motion.p>
         </div>
 
         <div css={desc}>
           <motion.p style={{ y: thirdDescY, opacity: thirdDescOpacity }}>
-            {`변치않고 앞으로도 함께 걸어가겠습니다.`}
+            {messageData[2].message}
           </motion.p>
         </div>
       </div>
@@ -492,7 +498,7 @@ export function Message(): React.ReactNode {
       <div css={images}>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
+            src={messageData[0].imgUrl}
             style={{
               width: firstItemImgWidth,
               borderRadius: firstItemImgBorderRadius,
@@ -502,7 +508,7 @@ export function Message(): React.ReactNode {
         </div>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
+            src={messageData[1].imgUrl}
             style={{
               width: secondItemImgWidth,
               borderRadius: secondItemImgBorderRadius,
@@ -512,7 +518,7 @@ export function Message(): React.ReactNode {
         </div>
         <div css={image}>
           <motion.img
-            src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/homeSolutions%2F1715865489280.jpg?alt=media&token=d559d67a-d1e6-40c6-8d67-ea0c1a54f911"
+            src={messageData[2].imgUrl}
             style={{
               width: thirdItemImgWidth,
               borderRadius: thirdItemImgBorderRadius,

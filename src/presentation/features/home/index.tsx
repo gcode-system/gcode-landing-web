@@ -9,6 +9,9 @@ import {
   HomeStoreType,
   HomeReviewType,
   HomePartnerType,
+  HomeMessageType,
+  HomeMessageHeroType,
+  HomeHeroMessageType,
 } from '@infrastructure/dtos/home';
 import { Hero } from './hero';
 import { Message } from './message';
@@ -25,6 +28,9 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 export function Home({
+  homeHeroMessagesData,
+  homeMessagesHeroData,
+  homeMessagesData,
   homeSolutionsData,
   homeServicesData,
   homeMeritsData,
@@ -35,6 +41,9 @@ export function Home({
   isMobile,
   isSkipIntroMotion,
 }: {
+  homeHeroMessagesData: HomeHeroMessageType[];
+  homeMessagesHeroData: HomeMessageHeroType[];
+  homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
   homeServicesData: HomeServiceType[];
   homeMeritsData: HomeMeritType[];
@@ -53,8 +62,13 @@ export function Home({
 
   return (
     <>
-      <Hero />
-      <Message />
+      <Hero data={homeHeroMessagesData} />
+      {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
+        <Message
+          heroData={homeMessagesHeroData}
+          messageData={homeMessagesData}
+        />
+      )}
       {homeSolutionsData.length > 0 && <Solution data={homeSolutionsData} />}
       {homeServicesData.length > 0 && <Service data={homeServicesData} />}
       {homeMeritsData.length > 0 && <Merit data={homeMeritsData} />}

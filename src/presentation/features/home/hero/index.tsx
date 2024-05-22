@@ -5,6 +5,7 @@ import { isMobile } from 'react-device-detect';
 import { css } from '@emotion/react';
 import { useRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
+import { HomeHeroMessageType } from '@infrastructure/dtos/home';
 import { useDeviceSize } from '@presentation/utils/useDeviceSize';
 import {
   introMaskHeight,
@@ -44,7 +45,11 @@ const maskAnimation: Variants = {
   },
 };
 
-export function Hero(): React.ReactNode {
+export function Hero({
+  data,
+}: {
+  data: HomeHeroMessageType[];
+}): React.ReactNode {
   const [isParentAnimationComplete, setIsParentAnimationComplete] =
     useState(false);
   const [isEndedIntroMotion, setIsEndedIntroMotion] =
@@ -205,8 +210,8 @@ export function Hero(): React.ReactNode {
           <Inner>
             {isEndedIntroMotion ? (
               <SlideInUpText staggerChildren={0.7} delay={0.7}>
-                <span>맞춤형 솔루션 제공을 </span>
-                <span>약속합니다.</span>
+                <span>{data[0].message_1}</span>
+                <span>{data[0].message_2}</span>
               </SlideInUpText>
             ) : (
               <></>

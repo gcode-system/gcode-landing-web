@@ -1,3 +1,31 @@
+export type HomeHeroMessageType = {
+  id: string;
+  message_1: string;
+  message_2: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type HomeMessageHeroType = {
+  id: string;
+  message_1?: string;
+  message_2?: string;
+  message_3?: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type HomeMessageType = {
+  id: string;
+  imgUrl: string;
+  message: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type HomeSolutionType = {
   id: string;
   imgUrl: string;

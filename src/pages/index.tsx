@@ -8,6 +8,9 @@ import {
   getHomeStoresData,
   getHomeReviewsData,
   getHomePartnersData,
+  getHomeMessagesHeroData,
+  getHomeMessagesData,
+  getHomeHeroMessagesData,
 } from '@application/firebase/services/home';
 import {
   HomeServiceType,
@@ -17,11 +20,17 @@ import {
   HomeStoreType,
   HomeReviewType,
   HomePartnerType,
+  HomeMessageType,
+  HomeMessageHeroType,
+  HomeHeroMessageType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
+  homeHeroMessagesData,
+  homeMessagesHeroData,
+  homeMessagesData,
   homeSolutionsData,
   homeServicesData,
   homeMeritsData,
@@ -32,6 +41,9 @@ export default function HomePage({
   isMobile,
   isSkipIntroMotion,
 }: {
+  homeHeroMessagesData: HomeHeroMessageType[];
+  homeMessagesHeroData: HomeMessageHeroType[];
+  homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
   homeServicesData: HomeServiceType[];
   homeMeritsData: HomeMeritType[];
@@ -49,6 +61,9 @@ export default function HomePage({
       useLenis
     >
       <Home
+        homeHeroMessagesData={homeHeroMessagesData}
+        homeMessagesHeroData={homeMessagesHeroData}
+        homeMessagesData={homeMessagesData}
         homeSolutionsData={homeSolutionsData}
         homeServicesData={homeServicesData}
         homeMeritsData={homeMeritsData}
@@ -65,6 +80,9 @@ export default function HomePage({
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
+    homeHeroMessagesData,
+    homeMessagesHeroData,
+    homeMessagesData,
     homeSolutionsData,
     homeServicesData,
     homeMeritsData,
@@ -73,6 +91,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homeReviewsData,
     homePartnersData,
   ] = await Promise.all([
+    getHomeHeroMessagesData(),
+    getHomeMessagesHeroData(),
+    getHomeMessagesData(),
     getHomeSolutionsData(),
     getHomeServicesData(),
     getHomeMeritsData(),
@@ -89,6 +110,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   return {
     props: {
+      homeHeroMessagesData,
+      homeMessagesHeroData,
+      homeMessagesData,
       homeSolutionsData,
       homeServicesData,
       homeMeritsData,
