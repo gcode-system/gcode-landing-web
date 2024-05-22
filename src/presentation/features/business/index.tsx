@@ -16,7 +16,7 @@ export function Business(): React.ReactNode {
           <div css={item}>
             <h1>결제 서비스 관리</h1>
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/gcode-landing-web.appspot.com/o/business%2F01.png?alt=media&token=9159debf-2dcf-49d4-90cb-be9110539656"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/business%2F01.png?alt=media&token=9789f2aa-8adc-44db-a4f7-6247ea2e34e9"
               alt="image"
               css={backgroundImage}
             />
@@ -25,7 +25,7 @@ export function Business(): React.ReactNode {
           <div css={item}>
             <h1>유지보수 서비스</h1>
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/gcode-landing-web.appspot.com/o/business%2F02.png?alt=media&token=65dff118-851f-4e81-addd-92144e771d91"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/business%2F02.png?alt=media&token=101b7534-72fe-45a7-816d-e55994dcf56e"
               alt="image"
               css={backgroundImage}
             />
@@ -34,7 +34,7 @@ export function Business(): React.ReactNode {
           <div css={item}>
             <h1>VAN 서비스</h1>
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/gcode-landing-web.appspot.com/o/business%2F03.png?alt=media&token=d1912cbe-5f84-470f-89a1-694cc3bf18c5"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/business%2F03.png?alt=media&token=f59a6672-3678-4375-9765-95856b89aefc"
               alt="image"
               css={backgroundImage}
             />
@@ -43,7 +43,7 @@ export function Business(): React.ReactNode {
           <div css={item}>
             <h1>보안 관리 시스템</h1>
             <img
-              src="https://firebasestorage.googleapis.com/v0/b/gcode-landing-web.appspot.com/o/business%2F04.png?alt=media&token=8a721966-1a08-4da9-9436-bb7f565231da"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/business%2F04.png?alt=media&token=e52c8c0e-2071-46c5-8bb7-895b41fe3f21"
               alt="image"
               css={backgroundImage}
             />

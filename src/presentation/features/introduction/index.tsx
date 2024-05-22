@@ -37,7 +37,7 @@ export function Introduction(): React.ReactNode {
             </div>
 
             <img
-              src="https://vrthumb.imagetoday.co.kr/2020/04/01/twi001t3120916.jpg"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/introduction%2F01.png?alt=media&token=0e57fd03-175d-4518-af51-dc783ee73040"
               alt="image"
               css={backgroundImage}
             />
@@ -58,7 +58,7 @@ export function Introduction(): React.ReactNode {
             </div>
 
             <img
-              src="https://vrthumb.imagetoday.co.kr/2020/06/23/twi001t3220723.jpg"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/introduction%2F02.png?alt=media&token=fe4c37c4-7d1e-470b-93fb-2adf0a55ff55"
               alt="image"
               css={backgroundImage}
             />
@@ -82,7 +82,7 @@ export function Introduction(): React.ReactNode {
             </div>
 
             <img
-              src="https://vrthumb.imagetoday.co.kr/2017/03/28/tip014t012566.jpg"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/introduction%2F03.png?alt=media&token=a4478c8c-55d3-4b59-b1d0-b050a2be1e08"
               alt="image"
               css={backgroundImage}
             />
@@ -104,7 +104,7 @@ export function Introduction(): React.ReactNode {
             </div>
 
             <img
-              src="https://vrthumb.imagetoday.co.kr/2023/11/17/td0502t131342.jpg"
+              src="https://firebasestorage.googleapis.com/v0/b/gcode-system-web.appspot.com/o/introduction%2F04.png?alt=media&token=eaa55f14-ff62-40c4-af06-3c55f8eb1dc0"
               alt="image"
               css={backgroundImage}
             />
