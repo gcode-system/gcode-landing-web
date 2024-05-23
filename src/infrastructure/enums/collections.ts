@@ -1,4 +1,5 @@
 export enum CollectionEnum {
+  BUSINESSES = 'businesses',
   CONTACTS = 'contacts',
   FAQS = 'faqs',
   HOME_COMPARISONS = 'homeComparisons',
@@ -11,6 +12,7 @@ export enum CollectionEnum {
   HOME_SERVICES = 'homeServices',
   HOME_SOLUTIONS = 'homeSolutions',
   HOME_STORES = 'homeStores',
+  INTRODUCTIOS = 'introductions',
   PRODUCTS = 'products',
   PROGRAMS = 'programs',
   STORES = 'stores',

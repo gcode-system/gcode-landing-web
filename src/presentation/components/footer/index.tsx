@@ -33,8 +33,8 @@ export function Footer(): React.ReactNode {
 
       <ul css={info}>
         <li>
-          <span>사업자등록증:</span>
-          <span>000-00-00000</span>
+          <span>사업자등록번호:</span>
+          <span>606-07-52789</span>
         </li>
         <li>
           <span>대표자:</span>
