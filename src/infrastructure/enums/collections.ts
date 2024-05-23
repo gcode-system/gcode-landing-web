@@ -16,5 +16,6 @@ export enum CollectionEnum {
   PRODUCTS = 'products',
   PROGRAMS = 'programs',
   STORES = 'stores',
+  TITLES = 'titles',
   USERS = 'users',
 }

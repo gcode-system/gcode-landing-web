@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { css } from '@emotion/react';
+import { TitleType } from '@infrastructure/dtos/common';
 import { FaqTypes } from '@infrastructure/dtos/faq';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
@@ -20,9 +21,11 @@ interface UniqueType {
 
 export function FAQ({
   type,
+  title,
   data,
 }: {
   type: string;
+  title: TitleType;
   data: FaqTypes[];
 }): React.ReactNode {
   const router = useRouter();
@@ -44,11 +47,13 @@ export function FAQ({
 
   return (
     <div css={container}>
-      <Title
-        pageTitle="❣️ 자주묻는질문"
-        title_1={`궁금증이 해소되지 않으시다면`}
-        title_2={`1688-2283으로 문의 부탁드립니다.`}
-      />
+      {title && (
+        <Title
+          pageTitle={title.pageTitle}
+          title_1={title.title_1}
+          title_2={title.title_2}
+        />
+      )}
 
       <FadeInContent>
         {data.length > 0 ? (

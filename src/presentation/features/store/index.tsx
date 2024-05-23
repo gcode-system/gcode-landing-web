@@ -1,21 +1,24 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { TitleType } from '@infrastructure/dtos/common';
 import { StoreType } from '@infrastructure/dtos/store';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Empty } from '@presentation/components/empty';
 import Pagination from '@presentation/components/pagenation';
-import { container, content, item, items, title } from './styles';
+import { container, content, detail, item, items } from './styles';
 
 const ITEMS_PER_PAGE = 8;
 
 export function Store({
-  data,
   initialPage,
+  title,
+  data,
 }: {
-  data: StoreType[];
   initialPage: number;
+  title: TitleType;
+  data: StoreType[];
 }): JSX.Element {
   const [currentPage, setCurrentPage] = useState(initialPage);
   const router = useRouter();
@@ -41,11 +44,13 @@ export function Store({
 
   return (
     <div css={container}>
-      <Title
-        pageTitle="🙌 설치 가맹점"
-        title_1={`지코드와 함께 더 멀리 나아가는`}
-        title_2={`가맹점들을 소개합니다.`}
-      />
+      {title && (
+        <Title
+          pageTitle={title.pageTitle}
+          title_1={title.title_1}
+          title_2={title.title_2}
+        />
+      )}
 
       <FadeInContent>
         <div css={content}>
@@ -54,7 +59,7 @@ export function Store({
               {paginatedData.map((data) => (
                 <Link key={data.id} href={`/story?id=${data.id}`} css={item}>
                   <img src={data.thumbnailUrl} alt="thumbnail" />
-                  <div css={title}>
+                  <div css={detail}>
                     <h1>{data.name}</h1>
                   </div>
                 </Link>

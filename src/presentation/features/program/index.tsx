@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { css } from '@emotion/react';
+import { TitleType } from '@infrastructure/dtos/common';
 import { ProgramTypes } from '@infrastructure/dtos/program';
-import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Empty } from '@presentation/components/empty';
@@ -17,9 +17,11 @@ import { content } from './styles';
 
 export function Program({
   type,
+  title,
   data,
 }: {
   type: string;
+  title: TitleType;
   data: ProgramTypes[];
 }): React.ReactNode {
   const router = useRouter();
@@ -40,11 +42,13 @@ export function Program({
 
   return (
     <div css={container}>
-      <Title
-        pageTitle="⚙️ 프로그램소개"
-        title_1={`풍부한 경험을 바탕으로 차별화된`}
-        title_2={`기술력과 전문성을 제공하겠습니다.`}
-      />
+      {title && (
+        <Title
+          pageTitle={title.pageTitle}
+          title_1={title.title_1}
+          title_2={title.title_2}
+        />
+      )}
 
       <FadeInContent>
         {data.length > 0 && (

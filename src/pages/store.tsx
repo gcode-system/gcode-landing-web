@@ -3,12 +3,20 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
+import { getTitleData } from '@application/firebase/services/common';
 import { getStoresData } from '@application/firebase/services/store';
+import { TitleType } from '@infrastructure/dtos/common';
 import { StoreType } from '@infrastructure/dtos/store';
 import { BaseLayout } from '@presentation/layout/base';
 import { Store } from '@presentation/features/store';
 
-export default function StorePage({ storesData }: { storesData: StoreType[] }) {
+export default function StorePage({
+  titleData,
+  storesData,
+}: {
+  titleData: TitleType;
+  storesData: StoreType[];
+}) {
   const router = useRouter();
   const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
 
@@ -22,16 +30,20 @@ export default function StorePage({ storesData }: { storesData: StoreType[] }) {
 
   return (
     <BaseLayout usePaddingVertical={true}>
-      <Store data={storesData} initialPage={page} />
+      <Store initialPage={page} title={titleData} data={storesData} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [storesData] = await Promise.all([getStoresData()]);
+  const [titleData, storesData] = await Promise.all([
+    getTitleData('store'),
+    getStoresData(),
+  ]);
 
   return {
     props: {
+      titleData,
       storesData,
     },
   };

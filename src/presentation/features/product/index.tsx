@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { css } from '@emotion/react';
+import { TitleType } from '@infrastructure/dtos/common';
 import { ProductType } from '@infrastructure/dtos/product';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
@@ -25,9 +26,11 @@ import {
 
 export function Product({
   type,
+  title,
   data,
 }: {
   type: string;
+  title: TitleType;
   data: ProductType[];
 }): React.ReactNode {
   const router = useRouter();
@@ -82,11 +85,13 @@ export function Product({
   return (
     <>
       <div css={container}>
-        <Title
-          pageTitle="💡 제품소개"
-          title_1={`풍부한 경험을 바탕으로 차별화된`}
-          title_2={`기술력과 전문성을 제공하겠습니다.`}
-        />
+        {title && (
+          <Title
+            pageTitle={title.pageTitle}
+            title_1={title.title_1}
+            title_2={title.title_2}
+          />
+        )}
 
         <FadeInContent>
           {data.length > 0 && (

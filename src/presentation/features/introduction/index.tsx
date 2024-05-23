@@ -1,20 +1,25 @@
 import { Title } from '@presentation/components/title';
+import { TitleType } from '@infrastructure/dtos/common';
 import { IntroductionType } from '@infrastructure/dtos/introduction';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { backgroundImage, container, desc, item, items, sub } from './styles';
 
 export function Introduction({
+  title,
   data,
 }: {
+  title: TitleType;
   data: IntroductionType[];
 }): React.ReactNode {
   return (
     <div css={container}>
-      <Title
-        pageTitle="👋 지코드소개"
-        title_1={`여러분의 성공 파트너!`}
-        title_2={`지코드시스템을 소개합니다.`}
-      />
+      {title && (
+        <Title
+          pageTitle={title.pageTitle}
+          title_1={title.title_1}
+          title_2={title.title_2}
+        />
+      )}
 
       <FadeInContent>
         <div css={items}>

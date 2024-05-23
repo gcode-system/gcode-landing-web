@@ -56,7 +56,7 @@ export const item = css`
   }
 `;
 
-export const title = css`
+export const detail = css`
   padding: 2.3vw 2.3vw 3.2vw;
   width: 100%;
   height: 100%;

@@ -1,16 +1,25 @@
+import { TitleType } from '@infrastructure/dtos/common';
 import { BusinessType } from '@infrastructure/dtos/business';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
 import { backgroundImage, container, item, items } from './styles';
 
-export function Business({ data }: { data: BusinessType[] }): React.ReactNode {
+export function Business({
+  title,
+  data,
+}: {
+  title: TitleType;
+  data: BusinessType[];
+}): React.ReactNode {
   return (
     <div css={container}>
-      <Title
-        pageTitle="💼 사업소개"
-        title_1={`최신 기술과 전문 지식을 바탕으로`}
-        title_2={`업종별 맞춤형 솔루션을 제공합니다.`}
-      />
+      {title && (
+        <Title
+          pageTitle={title.pageTitle}
+          title_1={title.title_1}
+          title_2={title.title_2}
+        />
+      )}
 
       <FadeInContent>
         <div css={items}>
