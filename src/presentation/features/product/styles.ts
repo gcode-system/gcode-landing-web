@@ -184,6 +184,7 @@ export const modalContent = css`
 export const modalButtons = css`
   position: relative;
   display: flex;
+  border-top: 0.1rem solid #eeeeee;
 
   &::before {
     content: '';

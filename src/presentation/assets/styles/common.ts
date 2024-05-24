@@ -19,6 +19,10 @@ export const header = css`
   justify-content: space-between;
   gap: 2rem;
   overflow-x: scroll;
+
+  ::-webkit-scrollbar {
+    display: block;
+  }
 `;
 
 export const justifyContentRightHeader = css`

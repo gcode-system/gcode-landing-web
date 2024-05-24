@@ -45,9 +45,9 @@ import {
 
 const itemsPerPage: number = 10;
 const headerTemplate =
-  '9.2rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
+  '10rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
 const tableTemplate =
-  '2.2rem 2.8rem 9.2rem minmax(16rem, 1fr) minmax(16rem, 4fr) 4rem';
+  '2.2rem 2.8rem 10rem minmax(16rem, 1fr) minmax(16rem, 4fr) 4rem';
 
 export function AdminHomeReview({
   initialData,
