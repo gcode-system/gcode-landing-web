@@ -6,6 +6,11 @@ export const adminPages: AdminPageTypes[] = [
     title: '메인페이지',
     children: [
       {
+        id: 'homeBanners',
+        url: '/admin/home/banner',
+        title: '🔖 팝업 배너',
+      },
+      {
         id: 'homeSolutions',
         url: '/admin/home/solution',
         title: '📦 지코드 제품',

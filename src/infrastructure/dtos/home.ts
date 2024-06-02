@@ -1,3 +1,13 @@
+export type HomeBannerType = {
+  id: string;
+  name: string;
+  imgUrl: string;
+  order: number;
+  isVisible: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type HomeHeroMessageType = {
   id: string;
   message_1: string;

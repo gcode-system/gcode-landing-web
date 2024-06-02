@@ -12,7 +12,9 @@ import {
   HomeMessageType,
   HomeMessageHeroType,
   HomeHeroMessageType,
+  HomeBannerType,
 } from '@infrastructure/dtos/home';
+import { Banner } from './banner';
 import { Hero } from './hero';
 import { Message } from './message';
 import { Solution } from './solution';
@@ -28,6 +30,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 export function Home({
+  homeBannersData,
   homeHeroMessagesData,
   homeMessagesHeroData,
   homeMessagesData,
@@ -41,6 +44,7 @@ export function Home({
   isMobile,
   isSkipIntroMotion,
 }: {
+  homeBannersData: HomeBannerType[];
   homeHeroMessagesData: HomeHeroMessageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
@@ -79,6 +83,8 @@ export function Home({
       {homeReviewsData.length > 0 && <Review data={homeReviewsData} />}
       {homePartnersData.length > 0 && <Partner data={homePartnersData} />}
       <Map />
+
+      {homeBannersData.length > 0 && <Banner data={homeBannersData} />}
     </>
   );
 }

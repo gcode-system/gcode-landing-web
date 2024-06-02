@@ -11,7 +11,19 @@ import {
   HomeMessageType,
   HomeMessageHeroType,
   HomeHeroMessageType,
+  HomeBannerType,
 } from '@infrastructure/dtos/home';
+
+export async function getHomeBannersData(): Promise<HomeBannerType[]> {
+  const dataRef = await firebaseAdminDB
+    .collection(CollectionEnum.HOME_BANNERS)
+    .where('isVisible', '==', true)
+    .orderBy('order', 'asc')
+    .limit(3)
+    .get();
+
+  return dataRef.docs.map((doc) => doc.data() as HomeBannerType);
+}
 
 export async function getHomeHeroMessagesData(): Promise<
   HomeHeroMessageType[]

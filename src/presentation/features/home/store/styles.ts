@@ -21,7 +21,7 @@ export const slide = css`
     left: 0;
     right: 0;
     bottom: 0;
-    height: 50%;
+    height: 60%;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
   }
 
@@ -32,7 +32,7 @@ export const slide = css`
 
   @media ${breakPoints.lgDown} {
     &::before {
-      height: 60%;
+      height: 70%;
     }
   }
 `;
@@ -45,6 +45,7 @@ export const image = css`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* filter: brightness(0.9); */
   }
 `;
 
@@ -54,23 +55,23 @@ export const content = css`
   left: 1.4vw;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 1.6rem;
   z-index: 1;
 
   span {
-    font-size: max(1.3rem, 0.6vw);
+    font-size: max(1.25rem, 0.65vw);
     color: #ffffff;
   }
 
   h1 {
     font-weight: 500;
-    font-size: max(1.6rem, 0.75vw);
+    font-size: max(1.62rem, 0.85vw);
     color: #ffffff;
   }
 
   @media ${breakPoints.lgDown} {
     bottom: 1.6rem;
     left: 1.6rem;
-    gap: 0.7rem;
+    gap: 0.8rem;
   }
 `;

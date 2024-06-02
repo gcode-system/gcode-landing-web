@@ -64,7 +64,7 @@ export const globalStyles = () => css`
     white-space: pre-line;
     line-height: 1.35;
     font-family: 'SCoreDream';
-    font-size: max(1.6rem, 0.9vw);
+    font-size: 1.5rem;
   }
 
   .Toastify__toast-body {

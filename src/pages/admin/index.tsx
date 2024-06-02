@@ -29,7 +29,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   if (context.resolvedUrl === '/admin') {
     return {
       redirect: {
-        destination: '/admin/home/solution',
+        destination: '/admin/home/banner',
         permanent: false,
       },
     };

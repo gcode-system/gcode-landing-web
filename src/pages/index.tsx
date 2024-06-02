@@ -11,6 +11,7 @@ import {
   getHomeMessagesHeroData,
   getHomeMessagesData,
   getHomeHeroMessagesData,
+  getHomeBannersData,
 } from '@application/firebase/services/home';
 import {
   HomeServiceType,
@@ -23,11 +24,13 @@ import {
   HomeMessageType,
   HomeMessageHeroType,
   HomeHeroMessageType,
+  HomeBannerType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
+  homeBannersData,
   homeHeroMessagesData,
   homeMessagesHeroData,
   homeMessagesData,
@@ -41,6 +44,7 @@ export default function HomePage({
   isMobile,
   isSkipIntroMotion,
 }: {
+  homeBannersData: HomeBannerType[];
   homeHeroMessagesData: HomeHeroMessageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
@@ -61,6 +65,7 @@ export default function HomePage({
       useLenis
     >
       <Home
+        homeBannersData={homeBannersData}
         homeHeroMessagesData={homeHeroMessagesData}
         homeMessagesHeroData={homeMessagesHeroData}
         homeMessagesData={homeMessagesData}
@@ -80,6 +85,7 @@ export default function HomePage({
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
+    homeBannersData,
     homeHeroMessagesData,
     homeMessagesHeroData,
     homeMessagesData,
@@ -91,6 +97,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homeReviewsData,
     homePartnersData,
   ] = await Promise.all([
+    getHomeBannersData(),
     getHomeHeroMessagesData(),
     getHomeMessagesHeroData(),
     getHomeMessagesData(),
@@ -110,6 +117,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   return {
     props: {
+      homeBannersData,
       homeHeroMessagesData,
       homeMessagesHeroData,
       homeMessagesData,
