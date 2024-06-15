@@ -60,19 +60,19 @@ export function Footer(): React.ReactNode {
             </span>
           </li>
           <li>
-            <span>부산광역시 부산진구 백양대로 34번길 18-5</span>
+            <span>부산진구 백양대로 34번길 18-5 지안 B/O 1,2F</span>
           </li>
           <li>
-            <span>경남 창원시 성산구 상남동 070-8195-8969</span>
+            <span>경남 창원시 성산구 상남동</span>
           </li>
           <li>
-            <span>경남 양산시 양주동 070-8195-3691</span>
+            <span>경남 양산시 양주동</span>
           </li>
           <li>
-            <span>울산 남구 삼산동 070-8195-3335</span>
+            <span>울산 남구 삼산동</span>
           </li>
           <li>
-            <span>경남 김해시 장유동 070-8195-9118</span>
+            <span>경남 김해시 장유동</span>
           </li>
         </ul>
       </div>

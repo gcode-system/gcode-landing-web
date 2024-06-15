@@ -80,9 +80,8 @@ export function Solution({
     <div css={container}>
       <SectionTitle
         title="지코드시스템 소개"
-        desc_1="시작을 위한 탁월한 선택!"
-        desc_2="고객과 함께 꾸준히 성장해온"
-        desc_3="지코드시스템의 서비스를 소개합니다."
+        desc_1="매년 오르는 인건비와 운영비를"
+        desc_2="절감하는 제품의 탁월한 선택은 바로 여기"
         href="/introduction"
       />
 

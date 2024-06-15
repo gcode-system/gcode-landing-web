@@ -59,7 +59,7 @@ export const desc = css`
     line-height: 1.4;
 
     @media ${breakPoints.lgDown} {
-      font-size: 5.25vw;
+      font-size: 4.95vw;
     }
   }
 `;

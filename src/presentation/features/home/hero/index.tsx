@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
-import { isMobile } from 'react-device-detect';
 import { css } from '@emotion/react';
 import { useRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
@@ -21,6 +20,7 @@ import {
   fluidMessage,
   group,
   intro,
+  loader,
   maskSvg,
   message,
   messages,
@@ -29,27 +29,19 @@ import {
   zIndexMaxContainer,
 } from './styles';
 
-const maskAnimationWidth = isMobile ? 80 : 200;
-const maskTransition = [0.645, 0.045, 0.355, 1];
-
-const maskAnimation: Variants = {
-  initial: { width: 0, height: '100%' },
-  animate: {
-    width: maskAnimationWidth,
-    height: '100%',
-    transition: {
-      delay: 0.75,
-      duration: 1,
-      ease: maskTransition,
-    },
-  },
-};
-
 export function Hero({
+  isMobile,
   data,
 }: {
+  isMobile: boolean;
   data: HomeHeroMessageType[];
 }): React.ReactNode {
+  const [isClient, setIsClient] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const [isParentAnimationComplete, setIsParentAnimationComplete] =
     useState(false);
   const [isEndedIntroMotion, setIsEndedIntroMotion] =
@@ -59,6 +51,22 @@ export function Hero({
   const maskMessageHeight = isMobile
     ? `${(introMaskHeight * mobileIntroScaleUpSize * deviceWidth) / 1000}rem`
     : `${(introMaskHeight * deviceWidth) / 1000}rem`;
+
+  const maskAnimationWidth = isMobile ? 72 : 200;
+  const maskTransition = [0.645, 0.045, 0.355, 1];
+
+  const maskAnimation: Variants = {
+    initial: { width: 0, height: '100%' },
+    animate: {
+      width: maskAnimationWidth,
+      height: '100%',
+      transition: {
+        delay: 0.75,
+        duration: 1,
+        ease: maskTransition,
+      },
+    },
+  };
 
   const lenis = useLenis();
 
@@ -129,7 +137,7 @@ export function Hero({
 
       if (!isEndedIntroMotion && isParentAnimationComplete && mounted.current) {
         controls.start('animate').then(() => {
-          if (mounted.current) {
+          if (isClient && mounted.current) {
             controls
               .start({
                 width: window.innerWidth * 2,
@@ -152,7 +160,7 @@ export function Hero({
       return () => {
         mounted.current = false;
       };
-    }, [controls, isEndedIntroMotion, isParentAnimationComplete]);
+    }, [isClient, controls, isEndedIntroMotion, isParentAnimationComplete]);
 
     return (
       <motion.rect
@@ -192,6 +200,10 @@ export function Hero({
       lenis?.start();
     }
   }, [isEndedIntroMotion, lenis]);
+
+  if (!isClient) {
+    return <div css={loader}></div>;
+  }
 
   return (
     <div
@@ -251,14 +263,14 @@ export function Hero({
             >
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`신속한 고객 `}</span>
-                  <span>{`응대와 서비스로`}</span>
+                  <span>{`비지니스 파트너의 `}</span>
+                  <span>{`확실한 선택,`}</span>
                 </motion.div>
               </li>
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
                   <span>
-                    <b>{`지코드시스템`}</b>은
+                    <b>{`지코드`}</b>는
                   </span>
 
                   <div css={fluidMessage}>
@@ -270,13 +282,13 @@ export function Hero({
                     >
                       <span />
                     </motion.div>
-                    <span>{`사장님들의`}</span>
+                    <span>{`지불, 결제 시스템의`}</span>
                   </div>
                 </motion.div>
               </li>
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`든든한 사업 파트너가 `}</span>
+                  <span>{`든든한 파트너가 `}</span>
                   <span>{`되겠습니다.`}</span>
                 </motion.div>
               </li>

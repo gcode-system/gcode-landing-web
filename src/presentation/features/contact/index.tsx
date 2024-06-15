@@ -73,9 +73,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         },
         body: JSON.stringify(messageData),
       });
-    } catch (error) {
-      console.error('Fetch Error:', error);
-    }
+    } catch (_error) {}
   };
 
   const onValid: SubmitHandler<ContactType> = async (data, event) => {

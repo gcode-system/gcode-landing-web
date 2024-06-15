@@ -30,6 +30,7 @@ export type HomeMessageHeroType = {
 export type HomeMessageType = {
   id: string;
   imgUrl: string;
+  title: string;
   message: string;
   order: number;
   createdAt: string;

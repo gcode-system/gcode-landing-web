@@ -57,20 +57,34 @@ export const item = css`
 `;
 
 export const detail = css`
-  padding: 2.3vw 2.3vw 3.2vw;
+  position: relative;
+  padding: 2vw;
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column-reverse;
   align-items: flex-start;
 
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  }
+
   h1 {
+    position: relative;
+    line-height: 150%;
+    word-break: keep-all;
     font-weight: 600;
-    font-size: max(2rem, 1.5vw);
+    font-size: max(1.5rem, 1.45vw);
     color: #ffffff;
   }
 
   @media ${breakPoints.lgDown} {
-    padding: 6vw;
+    padding: 3.6vw;
   }
 `;

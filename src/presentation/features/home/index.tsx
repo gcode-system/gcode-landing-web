@@ -66,7 +66,7 @@ export function Home({
 
   return (
     <>
-      <Hero data={homeHeroMessagesData} />
+      <Hero isMobile={isMobile} data={homeHeroMessagesData} />
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
         <Message
           heroData={homeMessagesHeroData}

@@ -63,37 +63,45 @@ export const group = css`
   align-items: center;
 `;
 
-export const hiddenSpan = css`
-  opacity: 0;
-`;
-
-export const messages = css`
+export const title = css`
   position: absolute;
-  width: 100%;
-  height: 100%;
-  height: calc(var(--vh, 1vh) * 100);
-  will-change: transform;
-`;
+  left: 120px;
+  top: 20%;
+  overflow: hidden;
 
-export const opacityMessage = css`
-  opacity: 0.5;
-`;
+  p {
+    position: relative;
+    padding-bottom: 1rem;
+    line-height: 150%;
+    white-space: break-spaces;
+    font-weight: 500;
+    font-size: 3vw;
+    color: #ffffff;
 
-export const focusMessage = css`
-  position: relative;
-  opacity: 1;
-
-  span {
     &::before {
       content: '';
       position: absolute;
-      bottom: 0;
-      left: 0;
+      bottom: 0px;
+      left: 0px;
+      width: 100%;
       height: 0.4rem;
-      background: #ffffff;
-      animation: ${borderBottomExpand} 0.5s ease forwards;
+      background: rgb(255, 255, 255);
+    }
+  }
 
-      @media ${breakPoints.lgDown} {
+  @media ${breakPoints.lgDown} {
+    right: unset;
+    bottom: unset;
+    left: 20px;
+    top: 20vh;
+    width: calc(100vw - 40px);
+
+    p {
+      padding-bottom: 0.72rem;
+      display: inline-block;
+      font-size: 5.33vw;
+
+      &::before {
         height: 0.2rem;
       }
     }
@@ -110,7 +118,7 @@ export const desc = css`
     right: unset;
     bottom: unset;
     left: 20px;
-    top: 36vh;
+    top: 27vh;
     width: calc(100vw - 40px);
   }
 

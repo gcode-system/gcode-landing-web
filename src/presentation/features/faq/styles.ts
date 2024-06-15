@@ -42,7 +42,7 @@ export const item = css`
     position: relative;
     list-style: none;
     outline: unset;
-    padding: 2rem 2.4rem;
+    padding: 2.4rem 2.8rem;
     display: flex;
     justify-content: space-between;
     align-items: center;

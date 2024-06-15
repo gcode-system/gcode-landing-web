@@ -1,18 +1,46 @@
 import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import {
+  desktopPaddingHorizontal,
+  mobilePaddingHorizontal,
+} from '@presentation/assets/styles/variables';
 
 export const container = css`
   position: relative;
-  padding: 14rem 0 8rem;
+  padding: 18rem 0 10.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rem;
+
+  @media ${breakPoints.lgDown} {
+    padding: 12rem 0 6.8rem;
+    gap: 4rem;
+  }
+`;
+
+export const title = css`
+  padding: 0 ${desktopPaddingHorizontal};
+  padding: 0 2rem;
+  text-align: center;
+  word-break: keep-all;
+  line-height: 1.5;
+  font-weight: 600;
+  font-size: max(2.5rem, 2.2vw);
+
+  @media ${breakPoints.lgDown} {
+    padding: 0 ${mobilePaddingHorizontal};
+  }
+`;
+
+export const items = css`
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 2.4rem;
   background: #ffffff;
   z-index: 1;
-
-  @media ${breakPoints.lgDown} {
-    padding: 8rem 0 6.4rem;
-  }
 `;
 
 export const marqueeItem = css`

@@ -145,21 +145,21 @@ export const blend = css`
 export const slogan = css`
   position: absolute;
   left: 0;
-  bottom: 15.6rem;
+  bottom: 10vw;
 
   @media ${breakPoints.lgDown} {
-    bottom: 10rem;
+    bottom: 33.3vw;
   }
 
   span {
-    font-size: max(4.2rem, 2.72vw);
+    font-size: max(3.2rem, 2.8vw);
     font-weight: 500;
     color: #ffffff;
 
     @media ${breakPoints.lgDown} {
       line-height: 145%;
       word-break: keep-all;
-      font-size: min(max(1.6rem, 7.6vw), 5.2rem);
+      font-size: min(max(1.6rem, 6vw), 3.2rem);
     }
   }
 `;
@@ -182,4 +182,10 @@ export const chevron = css`
     animation: ${chevronUpDown} 2s infinite;
     will-change: transform;
   }
+`;
+
+export const loader = css`
+  width: 100vw;
+  height: 100vh;
+  background: ${palette.white};
 `;

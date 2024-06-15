@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { css } from '@emotion/react';
 import { useMedia } from 'react-use';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
@@ -10,22 +9,13 @@ import {
   blend,
   container,
   desc,
-  focusMessage,
   group,
-  hiddenSpan,
   image,
   images,
   message,
-  messages,
-  opacityMessage,
   row,
+  title,
 } from './styles';
-
-export type SpanData = {
-  x: number;
-  y: number;
-  text: string;
-};
 
 export function Message({
   heroData,
@@ -34,16 +24,10 @@ export function Message({
   heroData: HomeMessageHeroType[];
   messageData: HomeMessageType[];
 }): React.ReactNode {
-  const [spanData, setSpanData] = useState<SpanData[]>([]);
-  const [activeItem, setActiveItem] = useState<number | null>(null);
-  const [isInRange, setIsInRange] = useState<boolean>(false);
   const [startYRatio, setStartYRatio] = useState<number>(0);
   const [endYRatio, setEndYRatio] = useState<number>(0);
   const [heightRatio, setHeightRatio] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const firstSpan = useRef<HTMLSpanElement | null>(null);
-  const secondSpan = useRef<HTMLSpanElement | null>(null);
-  const thirdSpan = useRef<HTMLSpanElement | null>(null);
   const messageRef = useRef<HTMLDivElement | null>(null);
 
   const isMobile = useMedia('(max-width: 991px)', false);
@@ -141,42 +125,22 @@ export function Message({
 
   const messageY = useTransform(
     scrollYProgress,
-    [slideInUpStartPoint, slideInUpEndPoint],
-    ['110%', '0%']
+    [
+      slideInUpStartPoint,
+      slideInUpEndPoint,
+      firstMessageItemWidthStartPoint - globalDuration,
+      firstMessageItemWidthStartPoint,
+    ],
+    ['110%', '0%', '0%', '-110%']
   );
   const opacity = useTransform(
     scrollYProgress,
-    [messageOpacityStartPoint, messageOpacityEndPoint],
+    [
+      firstMessageItemWidthStartPoint - globalDuration,
+      firstMessageItemWidthStartPoint,
+    ],
     [1, 0]
   );
-  const firstSpanX = useTransform(
-    scrollYProgress,
-    [messageTranslateXStartPoint, messageTranslateXEndPoint],
-    spanData.length > 0 ? [spanData[0].x, isMobile ? 20 : 120] : [0, 0]
-  );
-  const secondSpanX = useTransform(
-    scrollYProgress,
-    [messageTranslateXStartPoint, messageTranslateXEndPoint],
-    spanData.length > 1 ? [spanData[1].x, isMobile ? 20 : 120] : [0, 0]
-  );
-  const thirdSpanX = useTransform(
-    scrollYProgress,
-    [messageTranslateXStartPoint, messageTranslateXEndPoint],
-    spanData.length > 2 ? [spanData[2].x, isMobile ? 20 : 120] : [0, 0]
-  );
-
-  const getLeftPosition = (index: number) => {
-    switch (index) {
-      case 0:
-        return firstSpanX;
-      case 1:
-        return secondSpanX;
-      case 2:
-        return thirdSpanX;
-      default:
-        return '0%';
-    }
-  };
 
   const messagesY = useTransform(
     scrollYProgress,
@@ -307,92 +271,6 @@ export function Message({
     [1, 0]
   );
 
-  useEffect(() => {
-    const computeRelativePosition = (
-      element: HTMLElement,
-      messageContainer: HTMLElement
-    ) => {
-      const elementRect = element.getBoundingClientRect();
-      const messageRect = messageContainer.getBoundingClientRect();
-      return {
-        x: Math.round(elementRect.left - messageRect.left),
-        y: Math.round(
-          elementRect.top -
-            messageRect.top -
-            elementRect.height -
-            elementRect.height / 10
-        ),
-      };
-    };
-
-    if (messageRef.current) {
-      setSpanData(
-        [
-          { ref: firstSpan, text: firstSpan.current?.textContent ?? '' },
-          { ref: secondSpan, text: secondSpan.current?.textContent ?? '' },
-          { ref: thirdSpan, text: thirdSpan.current?.textContent ?? '' },
-        ]
-          .filter((data) => data.ref.current)
-          .map((data) => ({
-            ...computeRelativePosition(data.ref.current!, messageRef.current!),
-            text: data.text,
-          }))
-      );
-    }
-  }, []);
-
-  useEffect(() => {
-    const checkRange = (value: number) => {
-      if (value < startYRatio || value > endYRatio + 0.1) {
-        return -1;
-      } else if (
-        value >= firstMessageItemWidthStartPoint &&
-        value < secondMessageItemWidthStartPoint
-      ) {
-        return 0;
-      } else if (
-        value >= secondMessageItemWidthStartPoint &&
-        value < thirdMessageItemWidthStartPoint
-      ) {
-        return 1;
-      } else if (value >= thirdMessageItemWidthStartPoint) {
-        return 2;
-      } else {
-        return -1;
-      }
-    };
-
-    const handleScrollChange = (value: number) => {
-      const isInRange = value > startYRatio && value < endYRatio + 0.1;
-      setIsInRange(isInRange);
-
-      const range = checkRange(value);
-      switch (range) {
-        case 0:
-          setActiveItem(0);
-          break;
-        case 1:
-          setActiveItem(1);
-          break;
-        case 2:
-          setActiveItem(2);
-          break;
-        default:
-          setActiveItem(null);
-      }
-    };
-
-    const unsubscribe = scrollYProgress.on('change', handleScrollChange);
-
-    return () => unsubscribe();
-  }, [
-    startYRatio,
-    endYRatio,
-    firstMessageItemWidthStartPoint,
-    secondMessageItemWidthStartPoint,
-    thirdMessageItemWidthStartPoint,
-  ]);
-
   const updatePosition = () => {
     const docHeight = document.documentElement.scrollHeight;
     if (containerRef.current) {
@@ -424,57 +302,46 @@ export function Message({
       <div css={message} ref={messageRef}>
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
-            <span ref={firstSpan} css={hiddenSpan}>
+            <span>
               {heroData[0].message_1}
+              <b>{heroData[0].message_2}</b>
             </span>
-            <span>{heroData[0].message_2}</span>
           </motion.div>
         </motion.div>
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
-            <span>{heroData[1].message_1}</span>
-            <span ref={secondSpan} css={hiddenSpan}>
+            <span>
+              <b>{heroData[1].message_1}</b>
               {heroData[1].message_2}
             </span>
-            <span>{heroData[1].message_3}</span>
           </motion.div>
         </motion.div>
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
-            <span ref={thirdSpan} css={hiddenSpan}>
-              {heroData[2].message_1}
+            <span>
+              <b>{heroData[2].message_1}</b>
+              {heroData[2].message_2}
             </span>
-            <span>{heroData[2].message_2}</span>
           </motion.div>
         </motion.div>
 
-        <motion.div css={messages} style={{ y: messagesY }}>
-          {spanData.map((data, index) => (
-            <motion.div
-              key={index}
-              css={css`
-                ${row};
-                ${activeItem === index
-                  ? focusMessage
-                  : isInRange &&
-                    scrollYProgress.get() >= firstMessageItemWidthStartPoint
-                  ? opacityMessage
-                  : ''};
-              `}
-              style={{
-                position: 'absolute',
-                left: getLeftPosition(index),
-                top: data.y,
-              }}
-            >
-              <motion.div css={group} style={{ y: messageY }}>
-                <span>
-                  <b>{data.text}</b>
-                </span>
-              </motion.div>
-            </motion.div>
-          ))}
-        </motion.div>
+        <div css={title}>
+          <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>
+            {messageData[0].title}
+          </motion.p>
+        </div>
+
+        <div css={title}>
+          <motion.p style={{ y: secondDescY, opacity: secondDescOpacity }}>
+            {messageData[1].title}
+          </motion.p>
+        </div>
+
+        <div css={title}>
+          <motion.p style={{ y: thirdDescY, opacity: thirdDescOpacity }}>
+            {messageData[2].title}
+          </motion.p>
+        </div>
 
         <div css={desc}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>

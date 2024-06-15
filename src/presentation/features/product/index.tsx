@@ -50,14 +50,6 @@ export function Product({
 
   const uniqueTypes = Array.from(new Set(sortedData.map((d) => d.type)));
 
-  const toggleActiveType = (uniqueType: string) => {
-    setActiveTypes((prevActiveTypes) =>
-      prevActiveTypes.includes(uniqueType)
-        ? prevActiveTypes.filter((t) => t !== uniqueType)
-        : [...prevActiveTypes, uniqueType]
-    );
-  };
-
   const filteredData = sortedData.filter((d) => activeTypes.includes(d.type));
 
   const handleModalClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -101,7 +93,8 @@ export function Product({
                   (d) => d.type === uniqueType
                 ).length;
                 return (
-                  <button
+                  <Link
+                    href={`/product?type=${uniqueType}`}
                     key={uniqueType}
                     css={css`
                       ${typeButton};
@@ -109,10 +102,9 @@ export function Product({
                         ? activeTypeButton
                         : ''};
                     `}
-                    onClick={() => toggleActiveType(uniqueType)}
                   >
                     <span>{`${getTypeTitle(uniqueType)} (${itemCount})`}</span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>

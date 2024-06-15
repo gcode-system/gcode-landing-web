@@ -50,7 +50,7 @@ export const userPages: UserPageTypes[] = [
     link: '/store',
     items: [
       {
-        title: '설치 가맹점',
+        title: '설치 매장',
         link: '/store',
       },
       {
@@ -74,6 +74,10 @@ export const userPages: UserPageTypes[] = [
       {
         title: '쇼핑몰',
         link: 'https://smartstore.naver.com/busanpos',
+      },
+      {
+        title: '테이블팟',
+        link: 'https://tablepot.com',
       },
     ],
   },

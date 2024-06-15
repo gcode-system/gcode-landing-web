@@ -1,6 +1,6 @@
 import Marquee from 'react-fast-marquee';
 import { HomePartnerType } from '@infrastructure/dtos/home';
-import { container, marqueeItem } from './styles';
+import { container, items, marqueeItem, title } from './styles';
 
 export function Partner({
   data,
@@ -30,5 +30,12 @@ export function Partner({
     );
   });
 
-  return <div css={container}>{rows}</div>;
+  return (
+    <div css={container}>
+      <h1 css={title}>
+        대형 매장부터 소형 매장까지 지코드를 믿고 함께하는 브랜드
+      </h1>
+      <div css={items}>{rows}</div>
+    </div>
+  );
 }

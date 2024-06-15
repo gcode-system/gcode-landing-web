@@ -112,6 +112,7 @@ export const address = css`
 
   span {
     font-size: max(1.6rem, 1vw);
+    word-break: keep-all;
     line-height: 1.6;
   }
 
