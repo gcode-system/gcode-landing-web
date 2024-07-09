@@ -91,15 +91,8 @@ export const item = css`
     object-fit: contain;
   }
 
-  span {
-    margin-top: 3vw;
-    font-weight: 500;
-    font-size: max(1.5rem, 0.8vw);
-    color: #2d5af0;
-  }
-
   h1 {
-    margin-top: 0.55vw;
+    margin-top: 3vw;
     text-align: left;
     font-weight: 600;
     font-size: max(2.2rem, 1.5vw);
@@ -120,12 +113,8 @@ export const item = css`
       opacity: unset;
     }
 
-    span {
-      margin-top: 6vw;
-    }
-
     h1 {
-      margin-top: 1.55vw;
+      margin-top: 6vw;
     }
 
     p {

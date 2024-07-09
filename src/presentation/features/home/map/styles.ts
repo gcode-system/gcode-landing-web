@@ -84,39 +84,6 @@ export const desc = css`
   }
 `;
 
-export const address = css`
-  margin-top: 3.6vw;
-  display: flex;
-  flex-direction: column;
-
-  h2 {
-    margin-bottom: 0.6vw;
-    font-weight: 600;
-    font-size: 1.12vw;
-  }
-
-  p {
-    line-height: 160%;
-    word-break: keep-all;
-    font-size: 1.12vw;
-  }
-
-  @media ${breakPoints.lgDown} {
-    margin-top: 10vw;
-    align-items: center;
-
-    h2 {
-      margin-bottom: 2vw;
-      font-size: 4.2vw;
-    }
-
-    p {
-      text-align: center;
-      font-size: 4.2vw;
-    }
-  }
-`;
-
 export const map = css`
   position: absolute;
   top: 50%;

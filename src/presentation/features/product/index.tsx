@@ -119,7 +119,6 @@ export function Product({
                   onClick={() => modalOpen(d.imgUrl)}
                 >
                   <img src={d.thumbnailUrl} alt={d.name} />
-                  <span>{getTypeTitle(d.type)}</span>
                   <h1>{d.name}</h1>
                   <p>{d.desc}</p>
                 </button>

@@ -41,10 +41,6 @@ export function Footer(): React.ReactNode {
           <span>고태준</span>
         </li>
         <li>
-          <span>팩스:</span>
-          <span>051-315-4606</span>
-        </li>
-        <li>
           <span>이메일:</span>
           <span>cardpos@naver.com</span>
         </li>
