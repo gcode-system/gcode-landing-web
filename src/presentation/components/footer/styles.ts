@@ -36,6 +36,12 @@ export const hiddenContainer = css`
   animation-name: ${translateXByMobileNavsWidth};
 `;
 
+export const company = css`
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+`;
+
 export const logo = css`
   position: relative;
   width: max(12.8rem, 9.2vw);
@@ -50,20 +56,14 @@ export const logo = css`
 `;
 
 export const tel = css`
-  margin-top: 3.2rem;
-
   a {
     font-weight: 600;
-    font-size: max(2.4rem, 2vw);
-  }
-
-  @media ${breakPoints.lgDown} {
-    margin-top: 2.4rem;
+    font-size: max(2.6rem, 2vw);
   }
 `;
 
 export const info = css`
-  margin-top: 3.2rem;
+  margin-top: 4rem;
   display: flex;
 
   li {
@@ -84,7 +84,7 @@ export const info = css`
   }
 
   @media ${breakPoints.lgDown} {
-    margin-top: 2.4rem;
+    margin-top: 2.8rem;
 
     flex-direction: column;
     gap: 0.4rem;

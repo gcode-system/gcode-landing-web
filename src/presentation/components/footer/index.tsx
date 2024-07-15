@@ -4,6 +4,7 @@ import { useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import {
   address,
+  company,
   container,
   copyright,
   hiddenContainer,
@@ -23,12 +24,14 @@ export function Footer(): React.ReactNode {
         ${isHamburgerOpen ? hiddenContainer : ''};
       `}
     >
-      <div css={logo}>
-        <img src={'/logo.svg'} />
-      </div>
+      <div css={company}>
+        <div css={logo}>
+          <img src={'/logo.svg'} />
+        </div>
 
-      <div css={tel}>
-        <a href="tel:1688-2283">1688-2283</a>
+        <div css={tel}>
+          <a href="tel:1688-2283">1688-2283</a>
+        </div>
       </div>
 
       <ul css={info}>
@@ -50,13 +53,10 @@ export function Footer(): React.ReactNode {
         <span>주소:</span>
         <ul>
           <li>
-            <span>
-              서울 강남구 광평로 295, 동관동 15층 1518호(수서동, 사이룩스
-              오피스텔)
-            </span>
+            <span>서울시 강남구 광평로 295, 동관동 1518호 (사이룩스 O/T)</span>
           </li>
           <li>
-            <span>부산진구 백양대로 34번길 18-5 지안 B/O 1,2F</span>
+            <span>부산시 부산진구 백양대로 34번길 18-5 지안 B/D 1,2F</span>
           </li>
           <li>
             <span>경남 창원시 성산구 상남동</span>

@@ -23,10 +23,11 @@ export const title = css`
   padding: 0 ${desktopPaddingHorizontal};
   padding: 0 2rem;
   text-align: center;
+  white-space: break-spaces;
   word-break: keep-all;
   line-height: 1.5;
   font-weight: 600;
-  font-size: max(2.5rem, 2.2vw);
+  font-size: max(2.2rem, 2.2vw);
 
   @media ${breakPoints.lgDown} {
     padding: 0 ${mobilePaddingHorizontal};
