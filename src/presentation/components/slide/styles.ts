@@ -15,10 +15,10 @@ export const container = css`
   }
 
   @media ${breakPoints.lgDown} {
-    padding: 8.8rem ${mobilePaddingHorizontal} 0;
+    padding: 9.6rem ${mobilePaddingHorizontal} 0;
 
     .swiper {
-      margin-top: 1.4rem;
+      margin-top: 1.6rem;
     }
   }
 `;
@@ -129,4 +129,11 @@ export const more = css`
 
   @media ${breakPoints.lgDown} {
   }
+`;
+
+export const listItems = css`
+  margin-top: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 `;

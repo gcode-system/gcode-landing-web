@@ -5,11 +5,12 @@ import { Slide } from '@presentation/components/slide';
 import { container, image, slide } from './styles';
 
 export function Service({
+  isMobile,
   data,
 }: {
+  isMobile: boolean;
   data: HomeServiceType[];
 }): React.ReactNode {
-  const isMobile = useMedia('(max-width: 991px)', false);
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',
     false
@@ -21,8 +22,9 @@ export function Service({
       <Slide
         title="🙌 지코드의 서비스"
         dataLength={data.length}
+        useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}
-        useNavigation={data.length > slidesPerView}
+        useNavigation={!isMobile && data.length > slidesPerView}
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>

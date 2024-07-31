@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useMedia } from 'react-use';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   HomeMessageHeroType,
@@ -18,9 +17,11 @@ import {
 } from './styles';
 
 export function Message({
+  isMobile,
   heroData,
   messageData,
 }: {
+  isMobile: boolean;
   heroData: HomeMessageHeroType[];
   messageData: HomeMessageType[];
 }): React.ReactNode {
@@ -29,8 +30,6 @@ export function Message({
   const [heightRatio, setHeightRatio] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const messageRef = useRef<HTMLDivElement | null>(null);
-
-  const isMobile = useMedia('(max-width: 991px)', false);
 
   const { scrollYProgress } = useScroll();
 
@@ -231,10 +230,7 @@ export function Message({
 
   const firstDescY = useTransform(
     scrollYProgress,
-    [
-      isMobile ? firstDescYStartPoint + globalDuration : firstDescYStartPoint,
-      isMobile ? firstDescYEndPoint + globalDuration : firstDescYEndPoint,
-    ],
+    [firstDescYStartPoint, firstDescYEndPoint],
     ['110%', '0%']
   );
   const secondDescY = useTransform(

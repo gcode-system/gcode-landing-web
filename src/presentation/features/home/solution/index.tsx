@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useScroll } from 'framer-motion';
-import { isMobile } from 'react-device-detect';
 import { css } from '@emotion/react';
 // import { useLenis } from '@studio-freight/react-lenis';
 import { HomeSolutionType } from '@infrastructure/dtos/home';
@@ -9,8 +8,10 @@ import { SectionTitle } from '@presentation/components/sectionTitle';
 import { container, content, item } from './styles';
 
 export function Solution({
+  isMobile,
   data,
 }: {
+  isMobile: boolean;
   data: HomeSolutionType[];
 }): React.ReactNode {
   const [isActive, setIsActive] = useState<boolean>(false);

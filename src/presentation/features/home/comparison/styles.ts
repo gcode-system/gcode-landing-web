@@ -26,6 +26,10 @@ export const title = css`
     line-height: 1.5;
     word-break: keep-all;
   }
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 1.6rem;
+  }
 `;
 
 export const detail = css`

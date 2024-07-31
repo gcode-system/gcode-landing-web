@@ -2,19 +2,21 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { isMobile } from 'react-device-detect';
 import { Swiper, SwiperClass } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, Grid } from 'swiper/modules';
 import { SlideProps } from './types';
-import { container, header, more, navigation } from './styles';
+import { container, header, listItems, more, navigation } from './styles';
 
 export function Slide(props: SlideProps): React.ReactNode {
   const {
     title,
     dataLength = 0,
+    useMobileCarousel = true,
     slidesPerView,
     useAutoplay = false,
     delay = 2500,
     useLoop = false,
     useNavigation = false,
+    useGridLayout = false,
     moreButtonUrl,
     children,
   } = props;
@@ -31,7 +33,7 @@ export function Slide(props: SlideProps): React.ReactNode {
   const handleSwiperUpdate = () => {
     if (swiperRef.current) {
       setIsBeginning(swiperRef.current.isBeginning);
-      setIsEnd(swiperRef.current.activeIndex + 1 === dataLength);
+      setIsEnd(swiperRef.current.isEnd);
     }
   };
 
@@ -75,20 +77,25 @@ export function Slide(props: SlideProps): React.ReactNode {
         )}
       </div>
 
-      <Swiper
-        onInit={(swiper) => {
-          swiperRef.current = swiper;
-          handleSwiperUpdate();
-        }}
-        onSlideChange={handleSwiperUpdate}
-        spaceBetween={isMobile ? 30 : 60}
-        slidesPerView={slidesPerView}
-        modules={[Autoplay]}
-        autoplay={useAutoplay ? autoplayOptions : false}
-        loop={useLoop}
-      >
-        {children}
-      </Swiper>
+      {useMobileCarousel ? (
+        <Swiper
+          onInit={(swiper) => {
+            swiperRef.current = swiper;
+            handleSwiperUpdate();
+          }}
+          onSlideChange={handleSwiperUpdate}
+          spaceBetween={isMobile ? 30 : 60}
+          slidesPerView={useGridLayout ? 2 : slidesPerView}
+          modules={useGridLayout ? [Grid, Autoplay] : [Autoplay]}
+          autoplay={useAutoplay ? autoplayOptions : false}
+          loop={useLoop}
+          grid={useGridLayout ? { rows: 2, fill: 'row' } : undefined}
+        >
+          {children}
+        </Swiper>
+      ) : (
+        <div css={listItems}>{children}</div>
+      )}
     </div>
   );
 }

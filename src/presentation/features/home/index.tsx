@@ -26,6 +26,7 @@ import { Review } from './review';
 import { Partner } from './partner';
 import { Map } from './map';
 import 'swiper/css';
+import 'swiper/css/grid';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
@@ -67,24 +68,49 @@ export function Home({
   return (
     <>
       <Hero isMobile={isMobile} data={homeHeroMessagesData} />
+
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
         <Message
+          isMobile={isMobile}
           heroData={homeMessagesHeroData}
           messageData={homeMessagesData}
         />
       )}
-      {homeSolutionsData.length > 0 && <Solution data={homeSolutionsData} />}
-      {homeServicesData.length > 0 && <Service data={homeServicesData} />}
-      {homeMeritsData.length > 0 && <Merit data={homeMeritsData} />}
-      {homeComparisonsData.length > 0 && (
-        <Comparison data={homeComparisonsData.slice(0, 2)} />
+
+      {homeSolutionsData.length > 0 && (
+        <Solution isMobile={isMobile} data={homeSolutionsData} />
       )}
-      {homeStoresData.length > 0 && <Store data={homeStoresData} />}
-      {homeReviewsData.length > 0 && <Review data={homeReviewsData} />}
+
+      {homeServicesData.length > 0 && (
+        <Service isMobile={isMobile} data={homeServicesData} />
+      )}
+
+      {homeMeritsData.length > 0 && (
+        <Merit isMobile={isMobile} data={homeMeritsData} />
+      )}
+
+      {homeComparisonsData.length > 0 && (
+        <Comparison
+          isMobile={isMobile}
+          data={homeComparisonsData.slice(0, 2)}
+        />
+      )}
+
+      {homeStoresData.length > 0 && (
+        <Store isMobile={isMobile} data={homeStoresData} />
+      )}
+
+      {homeReviewsData.length > 0 && (
+        <Review isMobile={isMobile} data={homeReviewsData} />
+      )}
+
       {homePartnersData.length > 0 && <Partner data={homePartnersData} />}
+
       <Map />
 
-      {homeBannersData.length > 0 && <Banner data={homeBannersData} />}
+      {homeBannersData.length > 0 && (
+        <Banner isMobile={isMobile} data={homeBannersData} />
+      )}
     </>
   );
 }

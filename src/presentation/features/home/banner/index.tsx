@@ -3,7 +3,6 @@ import localforage from 'localforage';
 import dayjs from 'dayjs';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
-import { useMedia } from 'react-use';
 import { HomeBannerType } from '@infrastructure/dtos/home';
 import {
   container,
@@ -17,8 +16,13 @@ import {
   mobileBanners,
 } from './styles';
 
-export function Banner({ data }: { data: HomeBannerType[] }): React.ReactNode {
-  const isMobile = useMedia('(max-width: 991px)', false);
+export function Banner({
+  isMobile,
+  data,
+}: {
+  isMobile: boolean;
+  data: HomeBannerType[];
+}): React.ReactNode {
   const [visibleBanners, setVisibleBanners] = useState<HomeBannerType[]>([]);
   const [isClient, setIsClient] = useState<boolean>(false);
 

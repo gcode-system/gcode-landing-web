@@ -5,8 +5,13 @@ import { HomeStoreType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, content, image, slide } from './styles';
 
-export function Store({ data }: { data: HomeStoreType[] }): React.ReactNode {
-  const isMobile = useMedia('(max-width: 991px)', false);
+export function Store({
+  isMobile,
+  data,
+}: {
+  isMobile: boolean;
+  data: HomeStoreType[];
+}): React.ReactNode {
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',
     false
@@ -21,8 +26,9 @@ export function Store({ data }: { data: HomeStoreType[] }): React.ReactNode {
         dataLength={data.length}
         slidesPerView={slidesPerView}
         useAutoplay
-        useLoop
+        useLoop={!isMobile}
         useNavigation={false}
+        useGridLayout={isMobile}
         moreButtonUrl="https://blog.naver.com/gcodenet"
       >
         {data.map((item) => (

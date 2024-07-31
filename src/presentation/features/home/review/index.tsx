@@ -1,11 +1,17 @@
 import { useRef } from 'react';
-import { isMobile, isTablet } from 'react-device-detect';
+import { isTablet } from 'react-device-detect';
 import { SwiperSlide } from 'swiper/react';
 import { HomeReviewType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { container, rating, slide } from './styles';
 
-export function Review({ data }: { data: HomeReviewType[] }): React.ReactNode {
+export function Review({
+  isMobile,
+  data,
+}: {
+  isMobile: boolean;
+  data: HomeReviewType[];
+}): React.ReactNode {
   const slidesPerView = isMobile ? 1.25 : isTablet ? 3 : 4;
   const swiperRef = useRef<HTMLDivElement | null>(null);
 
