@@ -113,6 +113,34 @@ export const content = css`
   align-items: center;
   background: #000000;
   z-index: 2;
+
+  .swiper {
+    width: 100vw;
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .desktopImage {
+    display: block;
+  }
+  .mobileImage {
+    display: none;
+  }
+
+  @media ${breakPoints.lgDown} {
+    .desktopImage {
+      display: none;
+    }
+    .mobileImage {
+      display: block;
+    }
+  }
 `;
 
 export const videoBackground = css`
@@ -146,6 +174,7 @@ export const slogan = css`
   position: absolute;
   left: 0;
   bottom: 10vw;
+  z-index: 3;
 
   @media ${breakPoints.lgDown} {
     bottom: 33.3vw;
@@ -169,6 +198,7 @@ export const chevron = css`
   bottom: 6rem;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
 
   @media ${breakPoints.lgDown} {
     bottom: 4.4rem;

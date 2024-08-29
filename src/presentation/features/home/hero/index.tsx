@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay } from 'swiper/modules';
 import { css } from '@emotion/react';
 import { useRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { HomeHeroMessageType } from '@infrastructure/dtos/home';
 import { useDeviceSize } from '@presentation/utils/useDeviceSize';
 import {
   introMaskHeight,
@@ -29,13 +30,7 @@ import {
   zIndexMaxContainer,
 } from './styles';
 
-export function Hero({
-  isMobile,
-  data,
-}: {
-  isMobile: boolean;
-  data: HomeHeroMessageType[];
-}): React.ReactNode {
+export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
   const [isClient, setIsClient] = useState<boolean>(false);
 
   useEffect(() => {
@@ -213,23 +208,85 @@ export function Hero({
       `}
     >
       <div css={content} style={{ clipPath: 'url(#contentMask)' }}>
+        <Swiper
+          pagination={true}
+          autoplay={{
+            delay: 4000,
+            disableOnInteraction: false,
+          }}
+          modules={[Autoplay]}
+          className="swiper"
+        >
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/01.png"
+              alt="desktop_01"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/01.png"
+              alt="mobile_01"
+              className="mobileImage"
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/02.png"
+              alt="desktop_02"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/02.png"
+              alt="mobile_02"
+              className="mobileImage"
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/03.png"
+              alt="desktop_03"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/03.png"
+              alt="mobile_03"
+              className="mobileImage"
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/04.png"
+              alt="desktop_04"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/04.png"
+              alt="mobile_04"
+              className="mobileImage"
+            />
+          </SwiperSlide>
+        </Swiper>
+        {/* 
         <video css={videoBackground} autoPlay muted loop>
           <source src="/videos/main/hero/video.mp4"></source>
         </video>
         <div css={blend} />
+        */}
 
+        {/* 
         <div css={slogan}>
           <Inner>
             {isEndedIntroMotion ? (
               <SlideInUpText staggerChildren={0.7} delay={0.7}>
-                <span>{data[0].message_1}</span>
-                <span>{data[0].message_2}</span>
+                <span>{`외식, 서비스, 유통 모든 업종에 `}</span>
+                <span>{`맞춤형 솔루션을 제공합니다.`}</span>
               </SlideInUpText>
             ) : (
               <></>
             )}
           </Inner>
         </div>
+        */}
 
         <div css={chevron}>
           <svg viewBox="0 0 32 32">

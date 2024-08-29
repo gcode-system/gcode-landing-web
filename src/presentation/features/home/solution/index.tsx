@@ -92,24 +92,28 @@ export function Solution({
         className={isActive ? `active` : ``}
         // onMouseOver={handleMouseOver}
       >
-        {data.map((itemData) => (
-          <Link
-            key={itemData.id}
-            href={itemData.href ? itemData.href : `/`}
-            css={item}
-          >
-            <div>
-              <span>{itemData.type}</span>
-              <h1>{itemData.title}</h1>
-              <ul>
-                <li>
-                  <p>{itemData.desc}</p>
-                </li>
-              </ul>
-            </div>
-            <img src={itemData.imgUrl} alt={itemData.title} />
-          </Link>
-        ))}
+        {data.map((itemData) => {
+          if (itemData.title === '서빙로봇') return null;
+
+          return (
+            <Link
+              key={itemData.id}
+              href={itemData.href ? itemData.href : `/`}
+              css={item}
+            >
+              <div>
+                <span>{itemData.type}</span>
+                <h1>{itemData.title}</h1>
+                <ul>
+                  <li>
+                    <p>{itemData.desc}</p>
+                  </li>
+                </ul>
+              </div>
+              <img src={itemData.imgUrl} alt={itemData.title} />
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

@@ -18,6 +18,10 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=table',
       },
       {
+        title: 'QR오더',
+        link: '/product?type=qr',
+      },
+      {
         title: '키오스크',
         link: '/product?type=kiosk',
       },

@@ -71,7 +71,7 @@ export const sub = css``;
 
 export const subItems = css`
   position: relative;
-  padding: 1.2em 0 2.4rem;
+  padding: 1.2em 0 1.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -99,7 +99,7 @@ export const subItem = css`
 
 export const subItemLink = css`
   width: 100%;
-  padding: 1.6rem 1.2rem;
+  padding: 1.2rem 1.2rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;

@@ -45,9 +45,16 @@ export const content = css`
   &.active a:nth-of-type(4) {
     animation-delay: ${animationDealy * 3}s;
   }
+  &.active a:nth-of-type(5) {
+    animation-delay: ${animationDealy * 4}s;
+  }
+  &.active a:nth-of-type(6) {
+    animation-delay: ${animationDealy * 5}s;
+  }
 
   @media ${breakPoints.lgDown} {
     flex-direction: column;
+    height: auto;
   }
 `;
 
@@ -68,7 +75,10 @@ export const item = css`
     z-index: 1;
 
     @media ${breakPoints.lgDown} {
-      padding: 3.6rem 2.2rem;
+      height: 24rem;
+      padding: 3.4rem 5.1282vw;
+      display: flex;
+      align-items: flex-end;
     }
   }
 

@@ -4,7 +4,6 @@ export enum CollectionEnum {
   FAQS = 'faqs',
   HOME_BANNERS = 'homeBanners',
   HOME_COMPARISONS = 'homeComparisons',
-  HOME_HERO_MESSAGES = 'homeHeroMessages',
   HOME_MERITS = 'homeMerits',
   HOME_MESSAGES = 'homeMessages',
   HOME_MESSAGES_HERO = 'homeMessagesHero',

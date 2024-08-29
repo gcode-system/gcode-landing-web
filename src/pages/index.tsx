@@ -10,7 +10,6 @@ import {
   getHomePartnersData,
   getHomeMessagesHeroData,
   getHomeMessagesData,
-  getHomeHeroMessagesData,
   getHomeBannersData,
 } from '@application/firebase/services/home';
 import {
@@ -23,7 +22,6 @@ import {
   HomePartnerType,
   HomeMessageType,
   HomeMessageHeroType,
-  HomeHeroMessageType,
   HomeBannerType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
@@ -31,7 +29,6 @@ import { Home } from '@presentation/features/home';
 
 export default function HomePage({
   homeBannersData,
-  homeHeroMessagesData,
   homeMessagesHeroData,
   homeMessagesData,
   homeSolutionsData,
@@ -45,7 +42,6 @@ export default function HomePage({
   isSkipIntroMotion,
 }: {
   homeBannersData: HomeBannerType[];
-  homeHeroMessagesData: HomeHeroMessageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -66,7 +62,6 @@ export default function HomePage({
     >
       <Home
         homeBannersData={homeBannersData}
-        homeHeroMessagesData={homeHeroMessagesData}
         homeMessagesHeroData={homeMessagesHeroData}
         homeMessagesData={homeMessagesData}
         homeSolutionsData={homeSolutionsData}
@@ -86,7 +81,6 @@ export default function HomePage({
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
     homeBannersData,
-    homeHeroMessagesData,
     homeMessagesHeroData,
     homeMessagesData,
     homeSolutionsData,
@@ -98,7 +92,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homePartnersData,
   ] = await Promise.all([
     getHomeBannersData(),
-    getHomeHeroMessagesData(),
     getHomeMessagesHeroData(),
     getHomeMessagesData(),
     getHomeSolutionsData(),
@@ -118,7 +111,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   return {
     props: {
       homeBannersData,
-      homeHeroMessagesData,
       homeMessagesHeroData,
       homeMessagesData,
       homeSolutionsData,

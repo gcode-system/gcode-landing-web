@@ -11,7 +11,6 @@ import {
   HomePartnerType,
   HomeMessageType,
   HomeMessageHeroType,
-  HomeHeroMessageType,
   HomeBannerType,
 } from '@infrastructure/dtos/home';
 import { Banner } from './banner';
@@ -32,7 +31,6 @@ import 'swiper/css/navigation';
 
 export function Home({
   homeBannersData,
-  homeHeroMessagesData,
   homeMessagesHeroData,
   homeMessagesData,
   homeSolutionsData,
@@ -46,7 +44,6 @@ export function Home({
   isSkipIntroMotion,
 }: {
   homeBannersData: HomeBannerType[];
-  homeHeroMessagesData: HomeHeroMessageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -67,7 +64,7 @@ export function Home({
 
   return (
     <>
-      <Hero isMobile={isMobile} data={homeHeroMessagesData} />
+      <Hero isMobile={isMobile} />
 
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
         <Message

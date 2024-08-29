@@ -5,7 +5,7 @@ export const commonFloatingMenuSize = 'max(6rem, 3.8vw)';
 
 // desktop
 export const desktopPaddingHorizontal = 'max(4.8rem, 4.1667vw)';
-export const desktopHeaderHeight = '9.4rem';
+export const desktopHeaderHeight = '9rem';
 export const desktopInnerMaxWidth = '171.2rem';
 export const introMaskHeight = 3;
 
