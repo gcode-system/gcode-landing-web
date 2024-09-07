@@ -26,8 +26,8 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=kiosk',
       },
       {
-        title: '서빙로봇',
-        link: '/product?type=robot',
+        title: '스탬프/포인트적립',
+        link: '/product?type=point',
       },
     ],
   },

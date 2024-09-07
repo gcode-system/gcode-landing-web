@@ -93,7 +93,7 @@ export function Solution({
         // onMouseOver={handleMouseOver}
       >
         {data.map((itemData) => {
-          if (itemData.title === '서빙로봇') return null;
+          if (itemData.title === '스탬프/포인트적립') return null;
 
           return (
             <Link
