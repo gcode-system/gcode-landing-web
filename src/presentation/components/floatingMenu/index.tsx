@@ -38,6 +38,7 @@ export function FloatingMenu(): React.ReactNode {
             </motion.button>
           </div>
 
+          {/* 
           <Link href={`https://smartstore.naver.com/busanpos`} target="_blank">
             <motion.button
               key="item-1"
@@ -50,6 +51,7 @@ export function FloatingMenu(): React.ReactNode {
               <span css={title}>쇼핑하기</span>
             </motion.button>
           </Link>
+          */}
 
           <Link href={`https://pf.kakao.com/_PrauK/chat`} target="_blank">
             <motion.button

@@ -75,10 +75,12 @@ export const userPages: UserPageTypes[] = [
         title: '사업소개',
         link: '/business',
       },
+      /* 
       {
         title: '쇼핑몰',
         link: 'https://smartstore.naver.com/busanpos',
       },
+      */
       {
         title: '테이블팟',
         link: 'https://tablepot.com',
