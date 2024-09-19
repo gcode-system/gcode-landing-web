@@ -77,7 +77,7 @@ export const userPages: UserPageTypes[] = [
       },
       /* 
       {
-        title: '쇼핑몰',
+        title: '쇼핑몰.',
         link: 'https://smartstore.naver.com/busanpos',
       },
       */
