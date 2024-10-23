@@ -45,6 +45,11 @@ export const adminPages: AdminPageTypes[] = [
         url: '/admin/home/partner',
         title: '⭐️ 지코드 파트너',
       },
+      {
+        id: 'homeVendors',
+        url: '/admin/home/vendor',
+        title: '📌 지코드 벤사',
+      },
     ],
   },
   {

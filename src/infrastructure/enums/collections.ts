@@ -8,6 +8,7 @@ export enum CollectionEnum {
   HOME_MESSAGES = 'homeMessages',
   HOME_MESSAGES_HERO = 'homeMessagesHero',
   HOME_PARTNERS = 'homePartners',
+  HOME_VENDORS = 'homeVendors',
   HOME_REVIEWS = 'homeReviews',
   HOME_SERVICES = 'homeServices',
   HOME_SOLUTIONS = 'homeSolutions',

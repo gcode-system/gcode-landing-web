@@ -12,6 +12,7 @@ import {
   HomeMessageType,
   HomeMessageHeroType,
   HomeBannerType,
+  HomeVendorType,
 } from '@infrastructure/dtos/home';
 import { Banner } from './banner';
 import { Hero } from './hero';
@@ -23,6 +24,7 @@ import { Comparison } from './comparison';
 import { Store } from './store';
 import { Review } from './review';
 import { Partner } from './partner';
+import { Vendor } from './vendor';
 import { Map } from './map';
 import 'swiper/css';
 import 'swiper/css/grid';
@@ -40,6 +42,7 @@ export function Home({
   homeStoresData,
   homeReviewsData,
   homePartnersData,
+  homeVendorsData,
   isMobile,
   isSkipIntroMotion,
 }: {
@@ -53,6 +56,7 @@ export function Home({
   homeStoresData: HomeStoreType[];
   homeReviewsData: HomeReviewType[];
   homePartnersData: HomePartnerType[];
+  homeVendorsData: HomeVendorType[];
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }): React.ReactNode {
@@ -102,6 +106,8 @@ export function Home({
       )}
 
       {homePartnersData.length > 0 && <Partner data={homePartnersData} />}
+
+      {homeVendorsData.length > 0 && <Vendor data={homeVendorsData} />}
 
       <Map />
 

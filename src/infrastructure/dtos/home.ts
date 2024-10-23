@@ -106,3 +106,12 @@ export type HomePartnerType = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type HomeVendorType = {
+  id: string;
+  name: string;
+  imgUrl: string;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};

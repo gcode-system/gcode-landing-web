@@ -11,6 +11,7 @@ import {
   getHomeMessagesHeroData,
   getHomeMessagesData,
   getHomeBannersData,
+  getHomeVendorsData,
 } from '@application/firebase/services/home';
 import {
   HomeServiceType,
@@ -23,6 +24,7 @@ import {
   HomeMessageType,
   HomeMessageHeroType,
   HomeBannerType,
+  HomeVendorType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
@@ -38,6 +40,7 @@ export default function HomePage({
   homeStoresData,
   homeReviewsData,
   homePartnersData,
+  homeVendorsData,
   isMobile,
   isSkipIntroMotion,
 }: {
@@ -51,6 +54,7 @@ export default function HomePage({
   homeStoresData: HomeStoreType[];
   homeReviewsData: HomeReviewType[];
   homePartnersData: HomePartnerType[];
+  homeVendorsData: HomeVendorType[];
   isMobile: boolean;
   isSkipIntroMotion: boolean;
 }) {
@@ -71,6 +75,7 @@ export default function HomePage({
         homeStoresData={homeStoresData}
         homeReviewsData={homeReviewsData}
         homePartnersData={homePartnersData}
+        homeVendorsData={homeVendorsData}
         isMobile={isMobile}
         isSkipIntroMotion={isSkipIntroMotion}
       />
@@ -90,6 +95,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homeStoresData,
     homeReviewsData,
     homePartnersData,
+    homeVendorsData,
   ] = await Promise.all([
     getHomeBannersData(),
     getHomeMessagesHeroData(),
@@ -101,6 +107,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     getHomeStoresData(),
     getHomeReviewsData(),
     getHomePartnersData(),
+    getHomeVendorsData(),
   ]);
 
   const userAgent = context.req.headers['user-agent'] || '';
@@ -120,6 +127,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       homeStoresData,
       homeReviewsData,
       homePartnersData,
+      homeVendorsData,
       isMobile,
       isSkipIntroMotion,
     },
