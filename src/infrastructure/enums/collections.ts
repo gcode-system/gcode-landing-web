@@ -13,6 +13,7 @@ export enum CollectionEnum {
   HOME_SERVICES = 'homeServices',
   HOME_SOLUTIONS = 'homeSolutions',
   HOME_STORES = 'homeStores',
+  POS_COVERS = 'posCovers',
   INTRODUCTIOS = 'introductions',
   PRODUCTS = 'products',
   PROGRAMS = 'programs',

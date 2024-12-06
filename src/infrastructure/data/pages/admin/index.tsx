@@ -78,4 +78,15 @@ export const adminPages: AdminPageTypes[] = [
       },
     ],
   },
+  {
+    id: 'pos',
+    title: '포스기',
+    children: [
+      {
+        id: 'posCovers',
+        url: '/admin/pos/cover',
+        title: '🖼 커버 페이지',
+      },
+    ],
+  },
 ];
