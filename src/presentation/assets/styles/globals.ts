@@ -6,10 +6,6 @@ export const globalStyles = () => css`
    * Updated: 2023-09-05
    */
 
-  ::-webkit-scrollbar {
-    display: none;
-  }
-
   * {
     margin: 0;
     padding: 0;
