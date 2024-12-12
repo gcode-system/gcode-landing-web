@@ -73,6 +73,38 @@ export const heightFixedButton = css`
   height: 3.6rem;
 `;
 
+export const callout = css`
+  margin-top: 1rem;
+  margin-bottom: -1rem;
+  padding: 2rem;
+  background: ${palette.gray};
+
+  p {
+    line-height: 2rem;
+  }
+
+  h1 {
+    margin-top: 1.2rem;
+    font-weight: bold;
+  }
+
+  div {
+    margin-top: 2.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  span {
+    color: #777777;
+  }
+
+  b {
+    font-weight: 700;
+    color: #000000;
+  }
+`;
+
 export const th = css`
   font-weight: bold;
   text-align: center;

@@ -45,6 +45,35 @@ export function BaseLayout(props: BaseLayoutProps) {
     document.body.style.overflow = '';
   }, [isEndedIntroMotion]);
 
+  // custom scrollbar style
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const isCustomScrollbar = searchParams.get('scrollbar') === 'custom';
+
+    if (isCustomScrollbar) {
+      const scrollbarStyle = `
+        ::-webkit-scrollbar {
+          width: 2rem;
+        }
+        ::-webkit-scrollbar-track {
+          background: rgba(45, 90, 240, .1);
+        }
+        ::-webkit-scrollbar-thumb {
+          border-radius: 2rem;
+          background: #2d5af0;
+        }
+      `;
+
+      const styleSheet = document.createElement('style');
+      styleSheet.innerText = scrollbarStyle;
+      document.head.appendChild(styleSheet);
+
+      return () => {
+        document.head.removeChild(styleSheet);
+      };
+    }
+  }, []);
+
   const content = (
     <div css={container}>
       {useHeader && <Header />}

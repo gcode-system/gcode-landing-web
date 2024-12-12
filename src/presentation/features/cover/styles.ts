@@ -8,17 +8,26 @@ export const swiper = css`
   width: 100vw;
   height: 100vh;
 
+  .swiper-slide {
+    cursor: pointer;
+  }
+
   .swiper-button-prev,
   .swiper-button-next {
+    margin-top: 0;
+    transform: translateY(-50%);
+    width: 10vw;
+    height: auto;
+    aspect-ratio: 1 / 1;
     color: #ffffff;
   }
 
   .swiper-button-prev {
-    left: 3vw;
+    left: 0;
   }
 
   .swiper-button-next {
-    right: 3vw;
+    right: 0;
   }
 
   .swiper-pagination-bullets {

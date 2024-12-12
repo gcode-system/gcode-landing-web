@@ -35,6 +35,7 @@ import {
   alignLeftLabel,
   button,
   buttons,
+  callout,
   checkbox,
   container,
   createButton,
@@ -466,6 +467,24 @@ export function AdminPosCover({
               <span>삭제</span>
             )}
           </button>
+        </div>
+      </div>
+
+      <div css={callout}>
+        <p>
+          ❗️ 불러오는 페이지에서 스크롤바를 크게 보이게 하려면{' '}
+          <b>링크 입력 후 아래의 문구를 추가</b>해주세요.
+        </p>
+
+        <h1>&scrollbar=custom</h1>
+
+        <div>
+          <span>{`예시)`}</span>
+          <span>❌ https://www.16882283.com/product?type=table</span>
+          <span>
+            ⭕️ https://www.16882283.com/product?type=table
+            <b>&scrollbar=custom</b>
+          </span>
         </div>
       </div>
 
