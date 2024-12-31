@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import Head from 'next/head';
 
 import { Swiper, SwiperClass, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
@@ -25,46 +26,51 @@ export function Cover({ data }: { data: PosCoverType[] }): React.ReactNode {
   };
 
   return (
-    <div css={container}>
-      <Swiper
-        onSwiper={(swiper) => (swiperRef.current = swiper)}
-        onSlideChange={handleSlideChange}
-        centeredSlides={true}
-        autoplay={{
-          disableOnInteraction: false,
-        }}
-        pagination={{
-          dynamicBullets: true,
-        }}
-        navigation={true}
-        loop={true}
-        modules={[Autoplay, Pagination, Navigation]}
-        css={swiper}
-      >
-        {data.map((item: PosCoverType) => (
-          <SwiperSlide key={item.id}>
-            <div
-              css={slide}
-              onClick={() => {
-                const screenWidth = window.innerWidth;
-                const screenHeight = window.innerHeight;
+    <>
+      <Head>
+        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+      </Head>
 
-                const aspectRatio = screenWidth / screenHeight;
+      <div css={container}>
+        <Swiper
+          onSwiper={(swiper) => (swiperRef.current = swiper)}
+          onSlideChange={handleSlideChange}
+          centeredSlides={true}
+          autoplay={{
+            disableOnInteraction: false,
+          }}
+          pagination={{
+            dynamicBullets: true,
+          }}
+          navigation={true}
+          loop={true}
+          modules={[Autoplay, Pagination, Navigation]}
+          css={swiper}
+        >
+          {data.map((item: PosCoverType) => (
+            <SwiperSlide key={item.id}>
+              <div
+                css={slide}
+                onClick={() => {
+                  const screenWidth = window.innerWidth;
+                  const screenHeight = window.innerHeight;
 
-                const width = screenWidth * 0.85;
-                const height = width / aspectRatio;
+                  const aspectRatio = screenWidth / screenHeight;
 
-                const left = window.screenX + (screenWidth - width) / 2;
-                const top = window.screenY + (screenHeight - height) / 2;
+                  const width = screenWidth * 0.85;
+                  const height = width / aspectRatio;
 
-                const newWindow = window.open(
-                  '',
-                  '_blank',
-                  `width=${width},height=${height},left=${left},top=${top}`
-                );
+                  const left = window.screenX + (screenWidth - width) / 2;
+                  const top = window.screenY + (screenHeight - height) / 2;
 
-                if (newWindow) {
-                  newWindow.document.write(`
+                  const newWindow = window.open(
+                    '',
+                    '_blank',
+                    `width=${width},height=${height},left=${left},top=${top}`
+                  );
+
+                  if (newWindow) {
+                    newWindow.document.write(`
                     <!DOCTYPE html>
                     <html lang="ko">
                     <head>
@@ -81,15 +87,16 @@ export function Cover({ data }: { data: PosCoverType[] }): React.ReactNode {
                     </html>
                   `);
 
-                  newWindow.document.close();
-                }
-              }}
-            >
-              <img src={item.imgUrl} alt={item.title} css={image} />
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
+                    newWindow.document.close();
+                  }
+                }}
+              >
+                <img src={item.imgUrl} alt={item.title} css={image} />
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </>
   );
 }
