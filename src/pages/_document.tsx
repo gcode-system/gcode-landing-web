@@ -11,6 +11,14 @@ export default function Document() {
         />
         <meta property="og:image" content="/ogImage.png" />
         <meta property="og:type" content="website" />
+
+        {/* Facebook Domain Verification */}
+        <meta
+          name="facebook-domain-verification"
+          content="i012cfes80g1i15leudr1eqmv3tkdj"
+        />
+        {/* End Facebook Domain Verification */}
+
         {/* Meta Pixel Code */}
         <script
           dangerouslySetInnerHTML={{
