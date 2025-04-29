@@ -63,7 +63,8 @@ export const tel = css`
 `;
 
 export const info = css`
-  margin-top: 4rem;
+  margin-top: 3.2rem;
+  margin-bottom: 1.2rem;
   display: flex;
 
   li {
@@ -85,6 +86,7 @@ export const info = css`
 
   @media ${breakPoints.lgDown} {
     margin-top: 2.8rem;
+    margin-bottom: 3.2rem;
 
     flex-direction: column;
     gap: 0.4rem;
@@ -100,7 +102,7 @@ export const info = css`
 `;
 
 export const address = css`
-  margin-top: 2.4rem;
+  margin-top: 4.8rem;
   display: flex;
   gap: 0.6rem;
 
@@ -117,7 +119,7 @@ export const address = css`
   }
 
   @media ${breakPoints.lgDown} {
-    margin-top: 0.4rem;
+    margin-top: 4rem;
 
     > span {
       flex-shrink: 0;
@@ -130,7 +132,7 @@ export const address = css`
 `;
 
 export const link = css`
-  margin-top: 4.8rem;
+  margin-top: 2.4rem;
   padding: 2rem 0;
   display: flex;
   align-items: center;
@@ -150,7 +152,7 @@ export const link = css`
   }
 
   @media ${breakPoints.lgDown} {
-    margin-top: 4rem;
+    margin-top: 0.4rem;
     padding: 1.8rem 0;
   }
 `;

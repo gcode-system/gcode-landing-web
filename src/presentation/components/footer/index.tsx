@@ -34,21 +34,6 @@ export function Footer(): React.ReactNode {
         </div>
       </div>
 
-      <ul css={info}>
-        <li>
-          <span>사업자등록번호:</span>
-          <span>606-07-52789</span>
-        </li>
-        <li>
-          <span>대표자:</span>
-          <span>고태준</span>
-        </li>
-        <li>
-          <span>이메일:</span>
-          <span>cardpos@naver.com</span>
-        </li>
-      </ul>
-
       <div css={address}>
         <span>주소:</span>
         <ul>
@@ -72,6 +57,23 @@ export function Footer(): React.ReactNode {
           </li>
         </ul>
       </div>
+
+      <ul css={info}>
+        {/* 
+        <li>
+          <span>사업자등록번호:</span>
+          <span>606-07-52789</span>
+        </li>
+         */}
+        <li>
+          <span>대표자:</span>
+          <span>고태준</span>
+        </li>
+        <li>
+          <span>이메일:</span>
+          <span>cardpos@naver.com</span>
+        </li>
+      </ul>
 
       <ul css={link}>
         <li>
