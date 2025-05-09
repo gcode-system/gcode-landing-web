@@ -14,6 +14,10 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=card',
       },
       {
+        title: '토스 POS',
+        link: '/product?type=point',
+      },
+      {
         title: '테이블오더',
         link: '/product?type=table',
       },
@@ -24,10 +28,6 @@ export const userPages: UserPageTypes[] = [
       {
         title: '키오스크',
         link: '/product?type=kiosk',
-      },
-      {
-        title: '스탬프/포인트적립',
-        link: '/product?type=point',
       },
     ],
   },

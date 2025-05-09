@@ -56,8 +56,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
       width: maskAnimationWidth,
       height: '100%',
       transition: {
-        delay: 0.75,
-        duration: 1,
+        delay: 0.25,
+        duration: 0.75,
         ease: maskTransition,
       },
     },
@@ -138,8 +138,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                 width: window.innerWidth * 2,
                 height: window.innerHeight * 2,
                 transition: {
-                  delay: 0.5,
-                  duration: 1,
+                  delay: 0.25,
+                  duration: 0.75,
                   ease: [0.32, 0, 0.67, 1],
                 },
               })
