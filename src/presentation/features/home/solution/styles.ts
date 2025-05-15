@@ -16,40 +16,21 @@ export const container = css`
   z-index: 1;
 `;
 
-const animationDealy = 0.3;
-
 export const content = css`
   height: 100vh;
   height: calc(var(--vh, 1vh) * 100);
   display: flex;
+  flex-direction: column;
   background: #ffffff;
   overflow: hidden;
 
   a {
+    overflow: hidden;
     transform: translateY(100%);
   }
 
   &.active a {
-    animation: ${translateYAnimation} 0.3s ease forwards;
-  }
-
-  &.active a:nth-of-type(1) {
-    animation-delay: ${animationDealy * 0}s;
-  }
-  &.active a:nth-of-type(2) {
-    animation-delay: ${animationDealy * 1}s;
-  }
-  &.active a:nth-of-type(3) {
-    animation-delay: ${animationDealy * 2}s;
-  }
-  &.active a:nth-of-type(4) {
-    animation-delay: ${animationDealy * 3}s;
-  }
-  &.active a:nth-of-type(5) {
-    animation-delay: ${animationDealy * 4}s;
-  }
-  &.active a:nth-of-type(6) {
-    animation-delay: ${animationDealy * 5}s;
+    animation: ${translateYAnimation} 0.15s ease forwards;
   }
 
   @media ${breakPoints.lgDown} {
@@ -72,6 +53,7 @@ export const item = css`
     position: relative;
     padding: 6.8rem 4.8rem;
     color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
     z-index: 1;
 
     @media ${breakPoints.lgDown} {
@@ -79,6 +61,7 @@ export const item = css`
       padding: 3.4rem 5.1282vw;
       display: flex;
       align-items: flex-end;
+      overflow: hidden;
     }
   }
 
@@ -90,6 +73,11 @@ export const item = css`
     height: 100%;
     object-fit: cover;
     filter: brightness(0.7);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+
+    @media ${breakPoints.lgDown} {
+      filter: brightness(0.65);
+    }
   }
 
   h1,
@@ -145,6 +133,14 @@ export const item = css`
       height: auto;
     }
 
+    div {
+      color: #000000;
+    }
+
+    img {
+      filter: brightness(0.95);
+    }
+
     @media ${breakPoints.lgDown} {
       flex: 1;
 
@@ -156,6 +152,25 @@ export const item = css`
         margin-top: unset;
         height: 0;
       }
+
+      div {
+        color: #ffffff;
+      }
+
+      img {
+        filter: brightness(0.7);
+      }
     }
+  }
+`;
+
+export const row = css`
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+
+  @media ${breakPoints.lgDown} {
+    flex-direction: column;
+    height: auto;
   }
 `;

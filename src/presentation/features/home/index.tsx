@@ -13,10 +13,12 @@ import {
   HomeMessageHeroType,
   HomeBannerType,
   HomeVendorType,
+  HomeAdvantageType,
 } from '@infrastructure/dtos/home';
 import { Banner } from './banner';
 import { Hero } from './hero';
-import { Message } from './message';
+import { Advantage } from './advantage';
+// import { Message } from './message';
 import { Solution } from './solution';
 import { Service } from './service';
 import { Merit } from './merit';
@@ -33,6 +35,7 @@ import 'swiper/css/navigation';
 
 export function Home({
   homeBannersData,
+  homeAdvantageData,
   homeMessagesHeroData,
   homeMessagesData,
   homeSolutionsData,
@@ -47,6 +50,7 @@ export function Home({
   isSkipIntroMotion,
 }: {
   homeBannersData: HomeBannerType[];
+  homeAdvantageData: HomeAdvantageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -70,6 +74,7 @@ export function Home({
     <>
       <Hero isMobile={isMobile} />
 
+      {/* 25.05.15 제거
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
         <Message
           isMobile={isMobile}
@@ -77,6 +82,9 @@ export function Home({
           messageData={homeMessagesData}
         />
       )}
+      */}
+
+      <Advantage data={homeAdvantageData} />
 
       {homeSolutionsData.length > 0 && (
         <Solution isMobile={isMobile} data={homeSolutionsData} />

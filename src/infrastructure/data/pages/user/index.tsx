@@ -15,7 +15,7 @@ export const userPages: UserPageTypes[] = [
       },
       {
         title: '토스 POS',
-        link: '/product?type=point',
+        link: '/product?type=toss',
       },
       {
         title: '테이블오더',
@@ -28,6 +28,10 @@ export const userPages: UserPageTypes[] = [
       {
         title: '키오스크',
         link: '/product?type=kiosk',
+      },
+      {
+        title: 'PG결제',
+        link: '/product?type=pg',
       },
     ],
   },
@@ -44,8 +48,8 @@ export const userPages: UserPageTypes[] = [
         link: '/program?type=mart',
       },
       {
-        title: '프로그램개발',
-        link: '/program?type=program',
+        title: '프렌차이즈 솔루션',
+        link: '/program?type=franchise',
       },
     ],
   },

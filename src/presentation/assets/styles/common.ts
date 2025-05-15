@@ -164,6 +164,11 @@ export const label = css`
   cursor: pointer;
 `;
 
+export const bigSizeLabel = css`
+  max-width: 52rem;
+  width: 100%;
+`;
+
 export const alignLeftLabel = css`
   justify-self: flex-start;
 `;

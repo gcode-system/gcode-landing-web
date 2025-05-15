@@ -3,6 +3,7 @@ export enum CollectionEnum {
   CONTACTS = 'contacts',
   FAQS = 'faqs',
   HOME_BANNERS = 'homeBanners',
+  HOME_ADVANTAGE = 'homeAdvantage',
   HOME_COMPARISONS = 'homeComparisons',
   HOME_MERITS = 'homeMerits',
   HOME_MESSAGES = 'homeMessages',

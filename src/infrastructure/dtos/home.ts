@@ -28,6 +28,14 @@ export type HomeMessageType = {
   updatedAt: string;
 };
 
+export type HomeAdvantageType = {
+  id: string;
+  desktopImgUrl: string;
+  mobileImgUrl: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type HomeSolutionType = {
   id: string;
   imgUrl: string;

@@ -296,6 +296,7 @@ export function Message({
   return (
     <div css={container} ref={containerRef}>
       <div css={message} ref={messageRef}>
+        {/* 2025.05.15 삭제 요청
         <motion.div css={row} style={{ opacity }}>
           <motion.div css={group} style={{ y: messageY }}>
             <span>
@@ -320,6 +321,7 @@ export function Message({
             </span>
           </motion.div>
         </motion.div>
+        */}
 
         <div css={title}>
           <motion.p style={{ y: firstDescY, opacity: firstDescOpacity }}>

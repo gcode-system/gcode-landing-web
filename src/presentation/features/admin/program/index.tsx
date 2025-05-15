@@ -512,7 +512,7 @@ export function AdminProgram({
                   defaultValue={data.type}
                   onChange={(event) => handleInputChange(event, data.id)}
                   css={alignLeftInput}
-                  readOnly
+                  // readOnly
                 />
 
                 <input
@@ -521,7 +521,7 @@ export function AdminProgram({
                   defaultValue={data.title}
                   onChange={(event) => handleInputChange(event, data.id)}
                   css={alignLeftInput}
-                  readOnly
+                  // readOnly
                 />
 
                 <input

@@ -12,6 +12,7 @@ import {
   HomeMessageHeroType,
   HomeBannerType,
   HomeVendorType,
+  HomeAdvantageType,
 } from '@infrastructure/dtos/home';
 
 export async function getHomeBannersData(): Promise<HomeBannerType[]> {
@@ -43,6 +44,14 @@ export async function getHomeMessagesData(): Promise<HomeMessageType[]> {
     .get();
 
   return dataRef.docs.map((doc) => doc.data() as HomeMessageType);
+}
+
+export async function getHomeAdvantageData(): Promise<HomeAdvantageType[]> {
+  const dataRef = await firebaseAdminDB
+    .collection(CollectionEnum.HOME_ADVANTAGE)
+    .get();
+
+  return dataRef.docs.map((doc) => doc.data() as HomeAdvantageType);
 }
 
 export async function getHomeSolutionsData(): Promise<HomeSolutionType[]> {

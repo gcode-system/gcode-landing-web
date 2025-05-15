@@ -12,6 +12,7 @@ import {
   getHomeMessagesData,
   getHomeBannersData,
   getHomeVendorsData,
+  getHomeAdvantageData,
 } from '@application/firebase/services/home';
 import {
   HomeServiceType,
@@ -25,12 +26,14 @@ import {
   HomeMessageHeroType,
   HomeBannerType,
   HomeVendorType,
+  HomeAdvantageType,
 } from '@infrastructure/dtos/home';
 import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
   homeBannersData,
+  homeAdvantageData,
   homeMessagesHeroData,
   homeMessagesData,
   homeSolutionsData,
@@ -45,6 +48,7 @@ export default function HomePage({
   isSkipIntroMotion,
 }: {
   homeBannersData: HomeBannerType[];
+  homeAdvantageData: HomeAdvantageType[];
   homeMessagesHeroData: HomeMessageHeroType[];
   homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -66,6 +70,7 @@ export default function HomePage({
     >
       <Home
         homeBannersData={homeBannersData}
+        homeAdvantageData={homeAdvantageData}
         homeMessagesHeroData={homeMessagesHeroData}
         homeMessagesData={homeMessagesData}
         homeSolutionsData={homeSolutionsData}
@@ -86,6 +91,7 @@ export default function HomePage({
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
     homeBannersData,
+    homeAdvantageData,
     homeMessagesHeroData,
     homeMessagesData,
     homeSolutionsData,
@@ -98,6 +104,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homeVendorsData,
   ] = await Promise.all([
     getHomeBannersData(),
+    getHomeAdvantageData(),
     getHomeMessagesHeroData(),
     getHomeMessagesData(),
     getHomeSolutionsData(),
@@ -118,6 +125,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   return {
     props: {
       homeBannersData,
+      homeAdvantageData,
       homeMessagesHeroData,
       homeMessagesData,
       homeSolutionsData,

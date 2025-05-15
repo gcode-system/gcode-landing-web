@@ -11,6 +11,11 @@ export const adminPages: AdminPageTypes[] = [
         title: '🔖 팝업 배너',
       },
       {
+        id: 'homeAdvantage',
+        url: '/admin/home/advantage',
+        title: '🏆 지코드 혜택',
+      },
+      {
         id: 'homeSolutions',
         url: '/admin/home/solution',
         title: '📦 지코드 제품',
@@ -56,6 +61,11 @@ export const adminPages: AdminPageTypes[] = [
     id: 'pages',
     title: '상세페이지',
     children: [
+      {
+        id: 'products',
+        url: '/admin/introduction',
+        title: '🏢 지코드소개',
+      },
       {
         id: 'products',
         url: '/admin/product',

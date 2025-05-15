@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useScroll } from 'framer-motion';
-import { css } from '@emotion/react';
 // import { useLenis } from '@studio-freight/react-lenis';
 import { HomeSolutionType } from '@infrastructure/dtos/home';
 import { SectionTitle } from '@presentation/components/sectionTitle';
-import { container, content, item } from './styles';
+import { container, content, item, row } from './styles';
 
 export function Solution({
   isMobile,
@@ -36,6 +35,15 @@ export function Solution({
     }, 300);
   };
    */
+
+  const chunkedData = data
+    .filter((itemData) => itemData.title !== '스탬프/포인트적립')
+    .reduce<HomeSolutionType[][]>((acc, curr, idx) => {
+      const chunkIndex = Math.floor(idx / 4);
+      if (!acc[chunkIndex]) acc[chunkIndex] = [];
+      acc[chunkIndex].push(curr);
+      return acc;
+    }, []);
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (value) => {
@@ -86,34 +94,37 @@ export function Solution({
         href="/introduction"
       />
 
-      <div
-        ref={contentRef}
-        css={content}
-        className={isActive ? `active` : ``}
-        // onMouseOver={handleMouseOver}
-      >
-        {data.map((itemData) => {
-          if (itemData.title === '스탬프/포인트적립') return null;
-
-          return (
-            <Link
-              key={itemData.id}
-              href={itemData.href ? itemData.href : `/`}
-              css={item}
-            >
-              <div>
-                <span>{itemData.type}</span>
-                <h1>{itemData.title}</h1>
-                <ul>
-                  <li>
-                    <p>{itemData.desc}</p>
-                  </li>
-                </ul>
-              </div>
-              <img src={itemData.imgUrl} alt={itemData.title} />
-            </Link>
-          );
-        })}
+      <div ref={contentRef} css={content} className={isActive ? `active` : ``}>
+        {chunkedData.map((group, groupIdx) => (
+          <div key={groupIdx} css={row}>
+            {group.map((itemData, itemIdx) => {
+              const globalIndex = groupIdx * 4 + itemIdx;
+              return (
+                <Link
+                  key={itemData.id}
+                  href={itemData.href ? itemData.href : `/`}
+                  css={item}
+                  style={{
+                    animationDelay: isActive
+                      ? `${globalIndex * 0.3}s`
+                      : undefined,
+                  }}
+                >
+                  <div>
+                    <span>{itemData.type}</span>
+                    <h1>{itemData.title}</h1>
+                    <ul>
+                      <li>
+                        <p>{itemData.desc}</p>
+                      </li>
+                    </ul>
+                  </div>
+                  <img src={itemData.imgUrl} alt={itemData.title} />
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </div>
   );
