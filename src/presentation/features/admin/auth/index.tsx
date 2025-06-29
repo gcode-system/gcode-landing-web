@@ -75,7 +75,7 @@ export function AdminAuth(): React.ReactNode {
     <div css={container}>
       <div css={logo}>
         <img
-          src="/logo.svg"
+          src="/logo.png"
           alt="logo"
           onMouseDown={handleMouseDown}
           onMouseUp={handleMouseUp}

@@ -13,7 +13,6 @@ export const container = css`
 export const logo = css`
   img {
     position: relative;
-    left: -10%;
     width: 19.2rem;
   }
 

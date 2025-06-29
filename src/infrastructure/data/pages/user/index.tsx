@@ -72,7 +72,7 @@ export const userPages: UserPageTypes[] = [
     link: '/introduction',
     items: [
       {
-        title: '지코드소개',
+        title: '비엔케이소개',
         link: '/introduction',
       },
       {

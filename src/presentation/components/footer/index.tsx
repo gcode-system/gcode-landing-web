@@ -26,7 +26,7 @@ export function Footer(): React.ReactNode {
     >
       <div css={company}>
         <div css={logo}>
-          <img src={'/logo.svg'} />
+          <img src={'/logo_white.png'} />
         </div>
 
         <div css={tel}>
@@ -71,7 +71,7 @@ export function Footer(): React.ReactNode {
         </li>
         <li>
           <span>이메일:</span>
-          <span>cardpos@naver.com</span>
+          <span>gcode4388@naver.com</span>
         </li>
       </ul>
 
@@ -89,7 +89,7 @@ export function Footer(): React.ReactNode {
       </ul>
 
       <p css={copyright}>
-        {`Copyright ${new Date().getFullYear()} gcodesystem.co.LTD All right reserved.`}
+        {`Copyright ${new Date().getFullYear()} bnksystem.co.LTD All right reserved.`}
       </p>
     </footer>
   );

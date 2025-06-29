@@ -13,22 +13,22 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeAdvantage',
         url: '/admin/home/advantage',
-        title: '🏆 지코드 혜택',
+        title: '🏆 비엔케이 혜택',
       },
       {
         id: 'homeSolutions',
         url: '/admin/home/solution',
-        title: '📦 지코드 제품',
+        title: '📦 비엔케이 제품',
       },
       {
         id: 'homeServices',
         url: '/admin/home/service',
-        title: '🛠️ 지코드 서비스',
+        title: '🛠️ 비엔케이 서비스',
       },
       {
         id: 'homeMerits',
         url: '/admin/home/merit',
-        title: '👍 지코드 장점',
+        title: '👍 비엔케이 장점',
       },
       {
         id: 'homeComparisons',
@@ -38,7 +38,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeStores',
         url: '/admin/home/store',
-        title: '🤝 지코드 가맹점',
+        title: '🤝 비엔케이 가맹점',
       },
       {
         id: 'homeReviews',
@@ -48,12 +48,12 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homePartners',
         url: '/admin/home/partner',
-        title: '⭐️ 지코드 파트너',
+        title: '⭐️ 비엔케이 파트너',
       },
       {
         id: 'homeVendors',
         url: '/admin/home/vendor',
-        title: '📌 지코드 벤사',
+        title: '📌 비엔케이 벤사',
       },
     ],
   },
@@ -64,7 +64,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'products',
         url: '/admin/introduction',
-        title: '🏢 지코드소개',
+        title: '🏢 비엔케이소개',
       },
       {
         id: 'products',

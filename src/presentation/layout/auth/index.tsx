@@ -79,7 +79,7 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
       <div css={layout}>
         <section css={sidebar}>
           <div css={logo}>
-            <img src="/logo.svg" alt="logo" />
+            <img src="/logo.png" alt="logo" />
           </div>
 
           <ul css={groups}>

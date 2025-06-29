@@ -8,7 +8,7 @@ export function Logo(props: ImageProps): React.ReactNode {
   const { href, alt } = props;
   const setIsHamburgerOpen = useSetRecoilState(hamburgerState);
 
-  const image = <img src={'/logo.svg'} alt={alt} />;
+  const image = <img src={'/logo.png'} alt={alt} />;
 
   return (
     <div css={container}>

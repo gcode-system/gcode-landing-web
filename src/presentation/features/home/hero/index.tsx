@@ -327,7 +327,7 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
                   <span>
-                    <b>{`지코드`}</b>는
+                    <b>{`비엔케이`}</b>는
                   </span>
 
                   <div css={fluidMessage}>

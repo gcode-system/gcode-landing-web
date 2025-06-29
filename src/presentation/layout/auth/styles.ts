@@ -49,7 +49,6 @@ export const logo = css`
 
   img {
     position: relative;
-    left: -3.4%;
     width: 60%;
   }
 
@@ -58,7 +57,6 @@ export const logo = css`
     margin-bottom: 0.6rem;
 
     img {
-      left: -5%;
       width: 50%;
     }
   }

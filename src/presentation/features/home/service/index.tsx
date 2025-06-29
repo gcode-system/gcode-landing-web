@@ -20,7 +20,7 @@ export function Service({
   return (
     <div css={container}>
       <Slide
-        title="🙌 지코드의 서비스"
+        title="🙌 비엔케이의 서비스"
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}

@@ -22,7 +22,7 @@ export function Store({
   return (
     <div css={container}>
       <Slide
-        title="🤝 지코드의 가맹점"
+        title="🤝 비엔케이의 가맹점"
         dataLength={data.length}
         slidesPerView={slidesPerView}
         useAutoplay

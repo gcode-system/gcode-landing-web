@@ -28,7 +28,7 @@ export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
 
   return (
     <div css={container}>
-      <h1 css={title}>{`지코드와 함께하는 파트너사`}</h1>
+      <h1 css={title}>{`비엔케이와 함께하는 파트너사`}</h1>
       <div css={items}>{rows}</div>
     </div>
   );

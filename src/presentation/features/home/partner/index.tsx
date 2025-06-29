@@ -33,7 +33,7 @@ export function Partner({
   return (
     <div css={container}>
       <h1 css={title}>
-        {`소형 매장부터 대형 프렌차이즈까지\n지코드와 함께하는 브랜드`}
+        {`소형 매장부터 대형 프렌차이즈까지\n비엔케이와 함께하는 브랜드`}
       </h1>
       <div css={items}>{rows}</div>
     </div>
