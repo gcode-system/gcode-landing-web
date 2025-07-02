@@ -14,7 +14,7 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=card',
       },
       {
-        title: '토스 POS',
+        title: '토스/페이앤',
         link: '/product?type=toss',
       },
       {
@@ -72,23 +72,23 @@ export const userPages: UserPageTypes[] = [
     link: '/introduction',
     items: [
       {
-        title: '비엔케이소개',
+        title: '회사소개',
         link: '/introduction',
       },
+      /* 
       {
         title: '사업소개',
         link: '/business',
       },
-      /* 
       {
         title: '쇼핑몰.',
         link: 'https://smartstore.naver.com/busanpos',
       },
-      */
       {
         title: '테이블팟',
         link: 'https://tablepot.com',
       },
+      */
     ],
   },
   {

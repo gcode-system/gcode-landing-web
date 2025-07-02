@@ -38,7 +38,6 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         {
           name: data.name,
           location: data.location,
-          email: data.email,
           tel: data.tel,
           inquiry: data.inquiry,
           date: dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss'),
@@ -53,7 +52,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
   const smsSend = async (data: ContactType) => {
     const currentDate = dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss');
-    const messageContent = `비엔케이시스템 홈페이지에서 '${data.name}'님으로부터 문의가 접수되었습니다.\n(${currentDate})\n\n· 성함: ${data.name}\n· 지역: ${data.location}\n· 이메일: ${data.email}\n· 연락처: ${data.tel}\n· 문의내용: ${data.inquiry}`;
+    const messageContent = `비엔케이시스템 홈페이지에서 '${data.name}'님으로부터 문의가 접수되었습니다.\n(${currentDate})\n\n· 성함: ${data.name}\n· 지역: ${data.location}\n· 연락처: ${data.tel}\n· 문의내용: ${data.inquiry}`;
 
     const messageData = {
       key: ICODE_API_KEY,
@@ -87,7 +86,6 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         id: uuidv4(),
         name: data.name,
         location: data.location,
-        email: data.email,
         tel: data.tel,
         inquiry: data.inquiry,
         createdAt: now,
@@ -151,19 +149,6 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
             />
             {errors.location && (
               <FormErrorMessage message={errors.location.message || ''} />
-            )}
-          </div>
-
-          <div css={row}>
-            <label htmlFor="email">📧 이메일</label>
-            <input
-              id="email"
-              type="email"
-              {...register('email', { required: '이메일이 비어있습니다.' })}
-              placeholder="이메일을 입력해주세요."
-            />
-            {errors.email && (
-              <FormErrorMessage message={errors.email.message || ''} />
             )}
           </div>
 

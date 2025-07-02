@@ -1,45 +1,88 @@
 import { Title } from '@presentation/components/title';
 import { TitleType } from '@infrastructure/dtos/common';
 import { IntroductionType } from '@infrastructure/dtos/introduction';
+import { BusinessType } from '@infrastructure/dtos/business';
 import { FadeInContent } from '@presentation/components/fadeInContent';
-import { backgroundImage, container, desc, item, items, sub } from './styles';
+import {
+  businessBackgroundImage,
+  businessContainer,
+  businessItem,
+  businessItems,
+  introductionBackgroundImage,
+  introductionContainer,
+  introductionDesc,
+  introductionItem,
+  introductionItems,
+  introductionSub,
+} from './styles';
 
 export function Introduction({
-  title,
-  data,
+  introductionTitle,
+  introductionsData,
+  businessTitle,
+  businessesData,
 }: {
-  title: TitleType;
-  data: IntroductionType[];
+  introductionTitle: TitleType;
+  introductionsData: IntroductionType[];
+  businessTitle: TitleType;
+  businessesData: BusinessType[];
 }): React.ReactNode {
   return (
-    <div css={container}>
-      {title && (
-        <Title
-          pageTitle={title.pageTitle}
-          title_1={title.title_1}
-          title_2={title.title_2}
-        />
-      )}
+    <>
+      <div css={introductionContainer}>
+        {introductionTitle && (
+          <Title
+            pageTitle={introductionTitle.pageTitle}
+            title_1={introductionTitle.title_1}
+            title_2={introductionTitle.title_2}
+          />
+        )}
 
-      <FadeInContent>
-        <div css={items}>
-          {data.map((d) => (
-            <div key={d.id} css={item}>
-              <h1>{d.title}</h1>
-              <div css={sub}>
-                <p>{d.subTitle_1}</p>
-                <p>{d.subTitle_2}</p>
-              </div>
-              <div css={desc}>
-                <p>{d.desc_1}</p>
-                <p>{d.desc_2}</p>
-              </div>
+        <FadeInContent>
+          <div css={introductionItems}>
+            {introductionsData.map((d) => (
+              <div key={d.id} css={introductionItem}>
+                <h1>{d.title}</h1>
+                <div css={introductionSub}>
+                  <p>{d.subTitle_1}</p>
+                  <p>{d.subTitle_2}</p>
+                </div>
+                <div css={introductionDesc}>
+                  <p>{d.desc_1}</p>
+                  <p>{d.desc_2}</p>
+                </div>
 
-              <img src={d.imgUrl} alt="image" css={backgroundImage} />
-            </div>
-          ))}
-        </div>
-      </FadeInContent>
-    </div>
+                <img
+                  src={d.imgUrl}
+                  alt="image"
+                  css={introductionBackgroundImage}
+                />
+              </div>
+            ))}
+          </div>
+        </FadeInContent>
+      </div>
+
+      <div css={businessContainer}>
+        {businessTitle && (
+          <Title
+            pageTitle={businessTitle.pageTitle}
+            title_1={businessTitle.title_1}
+            title_2={businessTitle.title_2}
+          />
+        )}
+
+        <FadeInContent>
+          <div css={businessItems}>
+            {businessesData.map((d) => (
+              <div key={d.id} css={businessItem}>
+                <h1>{d.title}</h1>
+                <img src={d.imgUrl} alt="image" css={businessBackgroundImage} />
+              </div>
+            ))}
+          </div>
+        </FadeInContent>
+      </div>
+    </>
   );
 }

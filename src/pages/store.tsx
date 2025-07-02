@@ -9,6 +9,7 @@ import { TitleType } from '@infrastructure/dtos/common';
 import { StoreType } from '@infrastructure/dtos/store';
 import { BaseLayout } from '@presentation/layout/base';
 import { Store } from '@presentation/features/store';
+import Head from 'next/head';
 
 export default function StorePage({
   titleData,
@@ -30,6 +31,14 @@ export default function StorePage({
 
   return (
     <BaseLayout usePaddingVertical={true}>
+      <Head>
+        <title>비엔케이시스템 | 설치사례</title>
+        <meta
+          name="description"
+          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
+        />
+      </Head>
+
       <Store initialPage={page} title={titleData} data={storesData} />
     </BaseLayout>
   );

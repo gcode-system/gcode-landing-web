@@ -9,6 +9,7 @@ import { TitleType } from '@infrastructure/dtos/common';
 import { FaqTypes } from '@infrastructure/dtos/faq';
 import { BaseLayout } from '@presentation/layout/base';
 import { FAQ } from '@presentation/features/faq';
+import Head from 'next/head';
 
 export default function FAQPage({
   titleData,
@@ -28,6 +29,14 @@ export default function FAQPage({
 
   return (
     <BaseLayout usePaddingVertical={true}>
+      <Head>
+        <title>비엔케이시스템 | 자주묻는질문</title>
+        <meta
+          name="description"
+          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
+        />
+      </Head>
+
       <FAQ type={validatedType} title={titleData} data={faqsData} />
     </BaseLayout>
   );

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
+import Head from 'next/head';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import { getTitleData } from '@application/firebase/services/common';
@@ -28,6 +29,14 @@ export default function ProgramPage({
 
   return (
     <BaseLayout usePaddingVertical={true}>
+      <Head>
+        <title>비엔케이시스템 | 프로그램소개</title>
+        <meta
+          name="description"
+          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
+        />
+      </Head>
+
       <Program type={validatedType} title={titleData} data={programsData} />
     </BaseLayout>
   );

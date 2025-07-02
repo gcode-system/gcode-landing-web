@@ -1,4 +1,5 @@
 import { GetServerSideProps } from 'next';
+import Head from 'next/head';
 import { getSelectorsByUserAgent } from 'react-device-detect';
 import {
   getHomeMeritsData,
@@ -68,6 +69,14 @@ export default function HomePage({
       usePaddingHorizontal={false}
       useLenis
     >
+      <Head>
+        <title>비엔케이시스템</title>
+        <meta
+          name="description"
+          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
+        />
+      </Head>
+
       <Home
         homeBannersData={homeBannersData}
         homeAdvantageData={homeAdvantageData}

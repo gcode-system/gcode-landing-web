@@ -7,7 +7,7 @@ export default function Document() {
         <meta property="og:title" content="비엔케이시스템" />
         <meta
           property="og:description"
-          content="비지니스 파트너의 믿을 수 있는 선택, 지코드넷"
+          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
         />
         <meta property="og:image" content="/ogImage.png" />
         <meta property="og:type" content="website" />

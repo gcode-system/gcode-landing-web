@@ -215,6 +215,7 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
             disableOnInteraction: false,
           }}
           modules={[Autoplay]}
+          loop={true}
           className="swiper"
         >
           <SwiperSlide>
@@ -262,6 +263,18 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
             <img
               src="/images/home/hero/mobile/04.png"
               alt="mobile_04"
+              className="mobileImage"
+            />
+          </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/05.png"
+              alt="desktop_05"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/05.png"
+              alt="mobile_05"
               className="mobileImage"
             />
           </SwiperSlide>
