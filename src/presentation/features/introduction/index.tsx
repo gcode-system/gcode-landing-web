@@ -34,7 +34,8 @@ export function Introduction({
           <Title
             pageTitle={introductionTitle.pageTitle}
             title_1={introductionTitle.title_1}
-            title_2={introductionTitle.title_2}
+            // title_2={introductionTitle.title_2}
+            title_2={'BNK시스템을 소개합니다.'}
           />
         )}
 

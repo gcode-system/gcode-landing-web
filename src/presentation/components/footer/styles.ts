@@ -44,11 +44,11 @@ export const company = css`
 
 export const logo = css`
   position: relative;
-  width: max(12.4rem, 8.6vw);
+  width: max(9.2rem, 6.4vw);
 
   img {
     width: 100%;
-    aspect-ratio: 1.9568345324 / 1;
+    aspect-ratio: 1.6744186047 / 1;
     object-fit: cover;
   }
 `;

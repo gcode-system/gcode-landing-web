@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import localFont from 'next/font/local';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
 import { useLenis } from '@studio-freight/react-lenis';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -29,6 +30,16 @@ import {
   videoBackground,
   zIndexMaxContainer,
 } from './styles';
+
+const TmonMonsori = localFont({
+  src: [
+    {
+      path: '../../../../../public/fonts/TmonMonsori/TmonMonsoriBold.woff2',
+      weight: '900',
+      style: 'normal',
+    },
+  ],
+});
 
 export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
   const [isClient, setIsClient] = useState<boolean>(false);
@@ -340,7 +351,10 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
                   <span>
-                    <b>{`비엔케이`}</b>는
+                    <b
+                      className={`${TmonMonsori.className} logo_bnk`}
+                    >{`BNK`}</b>
+                    는
                   </span>
 
                   <div css={fluidMessage}>

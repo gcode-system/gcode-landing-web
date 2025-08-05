@@ -1,6 +1,16 @@
 import { css } from '@emotion/react';
 
 export const globalStyles = () => css`
+  .logo_bnk {
+    position: relative;
+    top: -0.65rem;
+    color: #bd2323 !important;
+
+    @media screen and (max-width: 991px) {
+      top: -0.32rem;
+    }
+  }
+
   /*
    * Version: v1.0.0
    * Updated: 2023-09-05

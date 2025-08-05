@@ -27,7 +27,7 @@ export const container = css`
     /* mobile */
     right: ${mobilePaddingHorizontal};
     bottom: 4.4rem;
-    gap: 1rem;
-    width: 13.2rem;
+    gap: 0.8rem;
+    width: 10.8rem;
   }
 `;

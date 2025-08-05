@@ -71,7 +71,9 @@ export function Footer(): React.ReactNode {
         </li>
         <li>
           <span>이메일:</span>
-          <span>gcode4388@naver.com</span>
+          <span>
+            <a href="mailto:bnksys@naver.com">bnksys@naver.com</a>
+          </span>
         </li>
       </ul>
 
