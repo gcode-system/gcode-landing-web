@@ -10,6 +10,8 @@ export default function Document() {
           content="POS. 카드기. 테이블오더 전문기업"
         />
         <meta property="og:image" content="/ogImage.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:type" content="website" />
 
         {/* Facebook Domain Verification */}
