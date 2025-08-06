@@ -20,7 +20,7 @@ export function Merit({
   return (
     <div css={container}>
       <Slide
-        title="👍 비엔케이의 장점"
+        title="👍 BNK의 장점"
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}

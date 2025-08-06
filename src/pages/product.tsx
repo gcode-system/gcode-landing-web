@@ -30,10 +30,10 @@ export default function ProductPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>비엔케이시스템 | 제품소개</title>
+        <title>BNK시스템 | 제품소개</title>
         <meta
           name="description"
-          content="비지니스 파트너의 믿을 수 있는 선택, 비엔케이시스템"
+          content="비지니스 파트너의 믿을 수 있는 선택, BNK시스템"
         />
       </Head>
 
