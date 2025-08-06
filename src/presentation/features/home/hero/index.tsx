@@ -353,8 +353,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                   <span>
                     <b
                       className={`${TmonMonsori.className} logo_bnk`}
-                    >{`BNK`}</b>
-                    는
+                    >{`BNK시스템`}</b>
+                    은
                   </span>
 
                   <div css={fluidMessage}>
