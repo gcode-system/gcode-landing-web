@@ -38,7 +38,7 @@ export function Footer(): React.ReactNode {
         <span>주소:</span>
         <ul>
           <li>
-            <span>서울시 강남구 광평로 295, 동관동 1518호 (사이룩스 O/T)</span>
+            <span>서울시 강남구 광평로 295 동관동 1315호 (사이룩스o/t)</span>
           </li>
           <li>
             <span>부산시 부산진구 백양대로 34번길 18-5 지안 B/D 1,2F</span>
@@ -59,15 +59,13 @@ export function Footer(): React.ReactNode {
       </div>
 
       <ul css={info}>
-        {/* 
-        <li>
-          <span>사업자등록번호:</span>
-          <span>606-07-52789</span>
-        </li>
-         */}
         <li>
           <span>대표자:</span>
           <span>고태준</span>
+        </li>
+        <li>
+          <span>사업자등록번호:</span>
+          <span>606-07-52789</span>
         </li>
         <li>
           <span>이메일:</span>
