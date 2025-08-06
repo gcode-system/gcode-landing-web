@@ -33,10 +33,7 @@ export default function IntroductionPage({
     <BaseLayout usePaddingVertical={true}>
       <Head>
         <title>BNK시스템 | 회사소개</title>
-        <meta
-          name="description"
-          content="비지니스 파트너의 믿을 수 있는 선택, BNK시스템"
-        />
+        <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 
       <Introduction

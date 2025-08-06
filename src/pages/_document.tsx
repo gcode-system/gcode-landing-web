@@ -4,10 +4,10 @@ export default function Document() {
   return (
     <Html lang="ko">
       <Head>
-        <meta property="og:title" content="BNK시스템" />
+        <meta property="og:title" content="부산. 경남1등. BNK시스템" />
         <meta
           property="og:description"
-          content="비지니스 파트너의 믿을 수 있는 선택, BNK시스템"
+          content="POS. 카드기. 테이블오더 전문기업"
         />
         <meta property="og:image" content="/ogImage.png" />
         <meta property="og:type" content="website" />
