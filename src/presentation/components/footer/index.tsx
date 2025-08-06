@@ -64,7 +64,7 @@ export function Footer(): React.ReactNode {
           <span>고태준</span>
         </li>
         <li>
-          <span>사업자등록번호:</span>
+          <span>사업자번호:</span>
           <span>606-07-52789</span>
         </li>
         <li>
