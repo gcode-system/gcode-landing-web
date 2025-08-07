@@ -3,6 +3,7 @@ import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
 import { HomeStoreType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
+import { TmonMonsori } from '@presentation/utils/font';
 import { container, content, image, slide } from './styles';
 
 export function Store({
@@ -22,7 +23,11 @@ export function Store({
   return (
     <div css={container}>
       <Slide
-        title="🤝 BNK의 가맹점"
+        title={
+          <h1>
+            🤝 <span className={TmonMonsori.className}>BNK시스템</span>의 가맹점
+          </h1>
+        }
         dataLength={data.length}
         slidesPerView={slidesPerView}
         useAutoplay

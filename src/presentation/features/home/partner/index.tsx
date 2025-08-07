@@ -1,5 +1,6 @@
 import Marquee from 'react-fast-marquee';
 import { HomePartnerType } from '@infrastructure/dtos/home';
+import { TmonMonsori } from '@presentation/utils/font';
 import { container, items, marqueeItem, title } from './styles';
 
 export function Partner({
@@ -33,7 +34,10 @@ export function Partner({
   return (
     <div css={container}>
       <h1 css={title}>
-        {`소형 매장부터 대형 프렌차이즈까지\nBNK와 함께하는 브랜드`}
+        {'소형 매장부터 대형 프렌차이즈까지'}
+        <br />
+        <span className={TmonMonsori.className}>BNK시스템</span>
+        {'과 함께하는 브랜드'}
       </h1>
       <div css={items}>{rows}</div>
     </div>

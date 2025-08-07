@@ -1,5 +1,6 @@
 import Marquee from 'react-fast-marquee';
 import { HomeVendorType } from '@infrastructure/dtos/home';
+import { TmonMonsori } from '@presentation/utils/font';
 import { container, items, marqueeItem, title } from './styles';
 
 export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
@@ -28,7 +29,11 @@ export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
 
   return (
     <div css={container}>
-      <h1 css={title}>{`BNK와 함께하는 파트너사`}</h1>
+      <h1 css={title}>
+        <span className={TmonMonsori.className}>BNK시스템</span>
+        {'과 함께하는 파트너사'}
+      </h1>
+
       <div css={items}>{rows}</div>
     </div>
   );

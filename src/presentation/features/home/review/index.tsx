@@ -18,7 +18,7 @@ export function Review({
   return (
     <div css={container} ref={swiperRef}>
       <Slide
-        title="💬 실제 사용 후기"
+        title={<h1>💬 실제 사용 후기</h1>}
         dataLength={data.length}
         slidesPerView={slidesPerView}
         useAutoplay

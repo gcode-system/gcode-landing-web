@@ -12,6 +12,7 @@ import {
   introMaskHeight,
   mobileIntroScaleUpSize,
 } from '@presentation/assets/styles/variables';
+import { TmonMonsori } from '@presentation/utils/font';
 import { SlideInUpText } from '@presentation/components/slideInUpText';
 import { Inner } from '@presentation/components/inner';
 import {
@@ -30,16 +31,6 @@ import {
   videoBackground,
   zIndexMaxContainer,
 } from './styles';
-
-const TmonMonsori = localFont({
-  src: [
-    {
-      path: '../../../../../public/fonts/TmonMonsori/TmonMonsoriBold.woff2',
-      weight: '900',
-      style: 'normal',
-    },
-  ],
-});
 
 export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
   const [isClient, setIsClient] = useState<boolean>(false);

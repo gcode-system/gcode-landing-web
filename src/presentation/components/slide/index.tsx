@@ -40,7 +40,7 @@ export function Slide(props: SlideProps): React.ReactNode {
   return (
     <div css={container}>
       <div css={header}>
-        <h1>{title}</h1>
+        {title}
 
         {useNavigation && (
           <div css={navigation}>

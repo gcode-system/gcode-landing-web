@@ -15,7 +15,7 @@ export function Comparison({
   return (
     <div css={container}>
       <Slide
-        title="👀 렌탈 및 온라인 비교"
+        title={<h1>👀 렌탈 및 온라인 비교</h1>}
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}

@@ -29,8 +29,18 @@ export const title = css`
   font-weight: 600;
   font-size: max(2.2rem, 2.2vw);
 
+  span {
+    position: relative;
+    top: -0.25rem;
+    color: #bd2323 !important;
+  }
+
   @media ${breakPoints.lgDown} {
     padding: 0 ${mobilePaddingHorizontal};
+
+    span {
+      top: -0.2rem;
+    }
   }
 `;
 

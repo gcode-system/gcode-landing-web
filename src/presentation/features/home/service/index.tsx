@@ -2,6 +2,7 @@ import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
 import { HomeServiceType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
+import { TmonMonsori } from '@presentation/utils/font';
 import { container, image, slide } from './styles';
 
 export function Service({
@@ -20,7 +21,11 @@ export function Service({
   return (
     <div css={container}>
       <Slide
-        title="🙌 BNK의 서비스"
+        title={
+          <h1>
+            🙌 <span className={TmonMonsori.className}>BNK시스템</span>의 서비스
+          </h1>
+        }
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}

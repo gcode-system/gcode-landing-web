@@ -31,6 +31,12 @@ export const header = css`
   h1 {
     font-weight: 600;
     font-size: max(2.5rem, 1.85vw);
+
+    span {
+      position: relative;
+      top: -0.25rem;
+      color: #bd2323 !important;
+    }
   }
 `;
 

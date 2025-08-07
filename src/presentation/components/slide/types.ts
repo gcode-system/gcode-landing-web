@@ -1,5 +1,5 @@
 export type SlideProps = {
-  title: string;
+  title: React.ReactNode;
   dataLength?: number;
   useMobileCarousel?: boolean;
   slidesPerView: number;
