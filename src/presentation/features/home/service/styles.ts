@@ -12,6 +12,7 @@ export const slide = css`
   h1 {
     margin-top: 2.8rem;
     padding: 0 0.4rem;
+    line-height: 1.25;
     font-weight: 500;
     font-size: max(2rem, 1.15vw);
   }

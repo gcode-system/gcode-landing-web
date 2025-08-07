@@ -30,7 +30,7 @@ export const header = css`
 
   h1 {
     font-weight: 600;
-    font-size: max(2.5rem, 1.85vw);
+    font-size: max(2.25rem, 1.85vw);
 
     span {
       position: relative;
@@ -102,7 +102,7 @@ export const more = css`
 
   p {
     white-space: nowrap;
-    font-size: max(1.5rem, 0.75vw);
+    font-size: max(1.4rem, 0.75vw);
     color: #000000;
     transition: inherit;
   }

@@ -25,7 +25,7 @@ export function Store({
       <Slide
         title={
           <h1>
-            🤝 <span className={TmonMonsori.className}>BNK시스템</span>의 가맹점
+            🤝 <span className={TmonMonsori.className}>BNK시스템</span> 사용매장
           </h1>
         }
         dataLength={data.length}
