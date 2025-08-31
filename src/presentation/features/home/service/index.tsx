@@ -23,7 +23,7 @@ export function Service({
       <Slide
         title={
           <h1>
-            🙌 <span className={TmonMonsori.className}>BNK시스템</span>의 서비스
+            🙌 <span className={TmonMonsori.className}>BK시스템</span>의 서비스
           </h1>
         }
         dataLength={data.length}

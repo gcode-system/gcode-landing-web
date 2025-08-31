@@ -89,7 +89,7 @@ export function Footer(): React.ReactNode {
       </ul>
 
       <p css={copyright}>
-        {`Copyright ${new Date().getFullYear()} bnksystem.co.LTD All right reserved.`}
+        {`Copyright ${new Date().getFullYear()} bksystem.co.LTD All right reserved.`}
       </p>
     </footer>
   );

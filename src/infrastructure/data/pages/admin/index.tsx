@@ -13,22 +13,22 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeAdvantage',
         url: '/admin/home/advantage',
-        title: '🏆 BNK 혜택',
+        title: '🏆 BK 혜택',
       },
       {
         id: 'homeSolutions',
         url: '/admin/home/solution',
-        title: '📦 BNK 제품',
+        title: '📦 BK 제품',
       },
       {
         id: 'homeServices',
         url: '/admin/home/service',
-        title: '🛠️ BNK 서비스',
+        title: '🛠️ BK 서비스',
       },
       {
         id: 'homeMerits',
         url: '/admin/home/merit',
-        title: '👍 BNK 장점',
+        title: '👍 BK 장점',
       },
       {
         id: 'homeComparisons',
@@ -38,7 +38,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeStores',
         url: '/admin/home/store',
-        title: '🤝 BNK 가맹점',
+        title: '🤝 BK 가맹점',
       },
       {
         id: 'homeReviews',
@@ -48,12 +48,12 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homePartners',
         url: '/admin/home/partner',
-        title: '⭐️ BNK 파트너',
+        title: '⭐️ BK 파트너',
       },
       {
         id: 'homeVendors',
         url: '/admin/home/vendor',
-        title: '📌 BNK 벤사',
+        title: '📌 BK 벤사',
       },
     ],
   },
@@ -64,7 +64,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'products',
         url: '/admin/introduction',
-        title: '🏢 BNK소개',
+        title: '🏢 BK소개',
       },
       {
         id: 'products',

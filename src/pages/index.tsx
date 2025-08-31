@@ -70,7 +70,7 @@ export default function HomePage({
       useLenis
     >
       <Head>
-        <title>BNK시스템</title>
+        <title>BK시스템</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

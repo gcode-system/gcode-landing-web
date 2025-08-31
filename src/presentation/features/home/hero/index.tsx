@@ -343,8 +343,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                 <motion.div css={group} variants={childVariants}>
                   <span>
                     <b
-                      className={`${TmonMonsori.className} logo_bnk`}
-                    >{`BNK시스템`}</b>
+                      className={`${TmonMonsori.className} logo_bk`}
+                    >{`BK시스템`}</b>
                     은
                   </span>
 

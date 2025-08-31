@@ -32,7 +32,7 @@ export default function StorePage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>BNK시스템 | 설치사례</title>
+        <title>BK시스템 | 설치사례</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

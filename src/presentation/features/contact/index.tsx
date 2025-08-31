@@ -18,7 +18,7 @@ import { container, content, row, submit } from './styles';
 const ICODE_API_KEY = '6c92406fa0e0fc93adaf03d1692f8b2a';
 const ICODE_SEND_NUMBER = '16884388'; // 지정된 발신자
 const ICODE_RECEIVE_NUMBER = '01041411499'; // 수신자
-const ICODE_LMS_TITLE = 'BNK시스템 상담 문의';
+const ICODE_LMS_TITLE = 'BK시스템 상담 문의';
 
 export function Contact({ title }: { title: TitleType }): React.ReactNode {
   const [isCreating, setIsCreating] = useState<boolean>(false);
@@ -52,7 +52,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
   const smsSend = async (data: ContactType) => {
     const currentDate = dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss');
-    const messageContent = `BNK시스템 홈페이지에서 '${data.name}'님으로부터 문의가 접수되었습니다.\n(${currentDate})\n\n· 성함: ${data.name}\n· 지역: ${data.location}\n· 연락처: ${data.tel}\n· 문의내용: ${data.inquiry}`;
+    const messageContent = `BK시스템 홈페이지에서 '${data.name}'님으로부터 문의가 접수되었습니다.\n(${currentDate})\n\n· 성함: ${data.name}\n· 지역: ${data.location}\n· 연락처: ${data.tel}\n· 문의내용: ${data.inquiry}`;
 
     const messageData = {
       key: ICODE_API_KEY,

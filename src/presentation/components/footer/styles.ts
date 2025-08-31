@@ -48,7 +48,7 @@ export const logo = css`
 
   img {
     width: 100%;
-    aspect-ratio: 1.6744186047 / 1;
+    aspect-ratio: 1.2631578947 / 1;
     object-fit: cover;
   }
 `;
