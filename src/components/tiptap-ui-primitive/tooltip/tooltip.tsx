@@ -41,14 +41,18 @@ interface TooltipProviderProps {
   useDelayGroup?: boolean;
 }
 
-interface TooltipTriggerProps
-  extends Omit<React.HTMLProps<HTMLElement>, 'ref'> {
+interface TooltipTriggerProps extends Omit<
+  React.HTMLProps<HTMLElement>,
+  'ref'
+> {
   asChild?: boolean;
   children: React.ReactNode;
 }
 
-interface TooltipContentProps
-  extends Omit<React.HTMLProps<HTMLDivElement>, 'ref'> {
+interface TooltipContentProps extends Omit<
+  React.HTMLProps<HTMLDivElement>,
+  'ref'
+> {
   children?: React.ReactNode;
   portal?: boolean;
   portalProps?: Omit<React.ComponentProps<typeof FloatingPortal>, 'children'>;
@@ -58,10 +62,10 @@ interface TooltipContextValue extends UseFloatingReturn<ReferenceType> {
   open: boolean;
   setOpen: (open: boolean) => void;
   getReferenceProps: (
-    userProps?: React.HTMLProps<HTMLElement>
+    userProps?: React.HTMLProps<HTMLElement>,
   ) => Record<string, unknown>;
   getFloatingProps: (
-    userProps?: React.HTMLProps<HTMLDivElement>
+    userProps?: React.HTMLProps<HTMLDivElement>,
   ) => Record<string, unknown>;
 }
 
@@ -121,7 +125,7 @@ function useTooltip({
       ...interactions,
       ...data,
     }),
-    [open, setOpen, interactions, data]
+    [open, setOpen, interactions, data],
   );
 }
 
@@ -132,7 +136,7 @@ function useTooltipContext() {
 
   if (context == null) {
     throw new Error(
-      'Tooltip components must be wrapped in <TooltipProvider />'
+      'Tooltip components must be wrapped in <TooltipProvider />',
     );
   }
 
@@ -186,7 +190,7 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
           ...props,
           ...(typeof children.props === 'object' ? children.props : {}),
           ...dataAttributes,
-        })
+        }),
       );
     }
 
@@ -199,13 +203,13 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
         {children}
       </button>
     );
-  }
+  },
 );
 
 export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
   function TooltipContent(
     { style, children, portal = true, portalProps = {}, ...props },
-    propRef
+    propRef,
   ) {
     const context = useTooltipContext();
     const ref = useMergeRefs([context.refs.setFloating, propRef]);
@@ -231,7 +235,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
     }
 
     return content;
-  }
+  },
 );
 
 Tooltip.displayName = 'Tooltip';

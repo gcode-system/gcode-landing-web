@@ -130,7 +130,7 @@ export function Message({
       firstMessageItemWidthStartPoint - globalDuration,
       firstMessageItemWidthStartPoint,
     ],
-    ['110%', '0%', '0%', '-110%']
+    ['110%', '0%', '0%', '-110%'],
   );
   const opacity = useTransform(
     scrollYProgress,
@@ -138,7 +138,7 @@ export function Message({
       firstMessageItemWidthStartPoint - globalDuration,
       firstMessageItemWidthStartPoint,
     ],
-    [1, 0]
+    [1, 0],
   );
 
   const messagesY = useTransform(
@@ -153,7 +153,7 @@ export function Message({
         ? messageContainerTranslateYEndPoint + globalDuration
         : messageContainerTranslateYEndPoint,
     ],
-    ['0%', isMobile ? '-27%' : '-18%', isMobile ? '-27%' : '-18%', '-86%']
+    ['0%', isMobile ? '-27%' : '-18%', isMobile ? '-27%' : '-18%', '-86%'],
   );
 
   const firstItemImgWidth = useTransform(
@@ -167,7 +167,7 @@ export function Message({
       isMobile ? '90%' : '70%',
       isMobile ? '100%' : '120%',
       isMobile ? '90%' : '90%',
-    ]
+    ],
   );
   const firstItemImgBorderRadius = useTransform(
     scrollYProgress,
@@ -177,7 +177,7 @@ export function Message({
       firstMessageBorderRadiusCenterEndPoint,
       firstMessageBorderRadiusEndPoint,
     ],
-    [isMobile ? 20 : 120, 0, 0, isMobile ? 20 : 120]
+    [isMobile ? 20 : 120, 0, 0, isMobile ? 20 : 120],
   );
 
   const secondItemImgWidth = useTransform(
@@ -191,7 +191,7 @@ export function Message({
       isMobile ? '90%' : '70%',
       isMobile ? '100%' : '120%',
       isMobile ? '90%' : '90%',
-    ]
+    ],
   );
   const secondItemImgBorderRadius = useTransform(
     scrollYProgress,
@@ -201,7 +201,7 @@ export function Message({
       secondMessageBorderRadiusCenterEndPoint,
       secondMessageBorderRadiusEndPoint,
     ],
-    [isMobile ? 20 : 120, 0, 0, isMobile ? 20 : 120]
+    [isMobile ? 20 : 120, 0, 0, isMobile ? 20 : 120],
   );
 
   const thirdItemImgWidth = useTransform(
@@ -215,7 +215,7 @@ export function Message({
       isMobile ? '90%' : '76%',
       isMobile ? '100%' : '120%',
       isMobile ? '100%' : '120%',
-    ]
+    ],
   );
   const thirdItemImgBorderRadius = useTransform(
     scrollYProgress,
@@ -225,34 +225,34 @@ export function Message({
       thirdMessageBorderRadiusCenterEndPoint,
       thirdMessageBorderRadiusEndPoint,
     ],
-    [isMobile ? 20 : 120, 0, 0, 0]
+    [isMobile ? 20 : 120, 0, 0, 0],
   );
 
   const firstDescY = useTransform(
     scrollYProgress,
     [firstDescYStartPoint, firstDescYEndPoint],
-    ['110%', '0%']
+    ['110%', '0%'],
   );
   const secondDescY = useTransform(
     scrollYProgress,
     [secondDescYStartPoint, secondDescYEndPoint],
-    ['110%', '0%']
+    ['110%', '0%'],
   );
   const thirdDescY = useTransform(
     scrollYProgress,
     [thirdDescYStartPoint, thirdDescYEndPoint],
-    ['110%', '0%']
+    ['110%', '0%'],
   );
 
   const firstDescOpacity = useTransform(
     scrollYProgress,
     [firstDescOpacityStartPoint, firstDescOpacityEndPoint],
-    [1, 0]
+    [1, 0],
   );
   const secondDescOpacity = useTransform(
     scrollYProgress,
     [secondDescOpacityStartPoint, secondDescOpacityEndPoint],
-    [1, 0]
+    [1, 0],
   );
   const thirdDescOpacity = useTransform(
     scrollYProgress,
@@ -264,7 +264,7 @@ export function Message({
         ? thirdDescOpacityEndPoint + globalDuration
         : thirdDescOpacityEndPoint,
     ],
-    [1, 0]
+    [1, 0],
   );
 
   const updatePosition = () => {

@@ -42,11 +42,11 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
           inquiry: data.inquiry,
           date: dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss'),
         },
-        'FNcREWm03chZLFYSA'
+        'FNcREWm03chZLFYSA',
       )
       .then(
         (_response) => {},
-        (_error) => {}
+        (_error) => {},
       );
   };
 

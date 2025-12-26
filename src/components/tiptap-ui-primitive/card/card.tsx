@@ -8,7 +8,7 @@ const Card = forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(
     return (
       <div ref={ref} className={cn('tiptap-card', className)} {...props} />
     );
-  }
+  },
 );
 Card.displayName = 'Card';
 
@@ -21,7 +21,7 @@ const CardHeader = forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(
         {...props}
       />
     );
-  }
+  },
 );
 CardHeader.displayName = 'CardHeader';
 
@@ -30,7 +30,7 @@ const CardBody = forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(
     return (
       <div ref={ref} className={cn('tiptap-card-body', className)} {...props} />
     );
-  }
+  },
 );
 CardBody.displayName = 'CardBody';
 
@@ -60,7 +60,7 @@ const CardGroupLabel = forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(
         {...props}
       />
     );
-  }
+  },
 );
 CardGroupLabel.displayName = 'CardGroupLabel';
 
@@ -73,7 +73,7 @@ const CardFooter = forwardRef<HTMLDivElement, React.ComponentProps<'div'>>(
         {...props}
       />
     );
-  }
+  },
 );
 CardFooter.displayName = 'CardFooter';
 

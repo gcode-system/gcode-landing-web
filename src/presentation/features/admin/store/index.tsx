@@ -95,7 +95,7 @@ export function AdminStore({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -104,7 +104,7 @@ export function AdminStore({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -133,7 +133,7 @@ export function AdminStore({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.STORES),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -148,7 +148,7 @@ export function AdminStore({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
       toast.error('문서 업데이트에 실패했습니다.');
@@ -189,7 +189,7 @@ export function AdminStore({
           }
 
           const thumbnailUrl = await imageUpdateAndGetUrl(
-            changedThumbnails[id]
+            changedThumbnails[id],
           );
           itemData.thumbnailUrl = thumbnailUrl;
 
@@ -281,7 +281,7 @@ export function AdminStore({
 
         const q = query(
           collection(firebaseDB, CollectionEnum.STORES),
-          where('id', '==', selectedData?.id)
+          where('id', '==', selectedData?.id),
         );
         const querySnapshot = await getDocs(q);
         const dataRef = querySnapshot.docs[0];
@@ -309,7 +309,7 @@ export function AdminStore({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.STORES}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.STORES}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -318,7 +318,7 @@ export function AdminStore({
   // 이미지 변경 핸들러 수정
   const handleThumbnailChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -333,7 +333,7 @@ export function AdminStore({
 
   const handleImgChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -367,7 +367,7 @@ export function AdminStore({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.STORES}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.STORES}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -399,7 +399,7 @@ export function AdminStore({
 
       await addDoc(collection(firebaseDB, CollectionEnum.STORES), newData);
       setData((prevData) =>
-        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order)
+        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');
@@ -431,7 +431,7 @@ export function AdminStore({
                 background: `${
                   newThumbnailImage
                     ? `url(${URL.createObjectURL(
-                        newThumbnailImage
+                        newThumbnailImage,
                       )}) no-repeat center center/contain`
                     : '#EEEEEE'
                 }`,
@@ -452,7 +452,7 @@ export function AdminStore({
                 background: `${
                   newBannerImage
                     ? `url(${URL.createObjectURL(
-                        newBannerImage
+                        newBannerImage,
                       )}) no-repeat center center/contain`
                     : '#EEEEEE'
                 }`,

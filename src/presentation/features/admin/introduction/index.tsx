@@ -63,7 +63,7 @@ export function AdminIntroduction({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -72,7 +72,7 @@ export function AdminIntroduction({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -101,7 +101,7 @@ export function AdminIntroduction({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.INTRODUCTIOS),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -116,7 +116,7 @@ export function AdminIntroduction({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
       toast.error('문서 업데이트에 실패했습니다.');
@@ -205,7 +205,7 @@ export function AdminIntroduction({
 
   const handleImageChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -222,7 +222,7 @@ export function AdminIntroduction({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.INTRODUCTIOS}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.INTRODUCTIOS}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);

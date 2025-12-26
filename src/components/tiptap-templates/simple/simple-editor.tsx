@@ -165,7 +165,7 @@ export function SimpleEditor({
   const isMobile = useIsBreakpoint();
   const { height } = useWindowSize();
   const [mobileView, setMobileView] = useState<'main' | 'highlighter' | 'link'>(
-    'main'
+    'main',
   );
   const toolbarRef = useRef<HTMLDivElement>(null);
 

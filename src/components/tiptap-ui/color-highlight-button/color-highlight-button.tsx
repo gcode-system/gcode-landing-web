@@ -19,8 +19,7 @@ import { Button } from '@/components/tiptap-ui-primitive/button';
 import { Badge } from '@/components/tiptap-ui-primitive/badge';
 
 export interface ColorHighlightButtonProps
-  extends Omit<ButtonProps, 'type'>,
-    UseColorHighlightConfig {
+  extends Omit<ButtonProps, 'type'>, UseColorHighlightConfig {
   /**
    * Optional text to display alongside the icon.
    */
@@ -86,7 +85,7 @@ export const ColorHighlightButton = forwardRef<
       style,
       ...buttonProps
     },
-    ref
+    ref,
   ) => {
     const { editor } = useTiptapEditor(providedEditor);
     const {
@@ -111,7 +110,7 @@ export const ColorHighlightButton = forwardRef<
         if (event.defaultPrevented) return;
         handleColorHighlight();
       },
-      [handleColorHighlight, onClick]
+      [handleColorHighlight, onClick],
     );
 
     const buttonStyle = useMemo(
@@ -119,8 +118,8 @@ export const ColorHighlightButton = forwardRef<
         ({
           ...style,
           '--highlight-color': highlightColor,
-        } as React.CSSProperties),
-      [highlightColor, style]
+        }) as React.CSSProperties,
+      [highlightColor, style],
     );
 
     if (!isVisible) {
@@ -160,7 +159,7 @@ export const ColorHighlightButton = forwardRef<
         )}
       </Button>
     );
-  }
+  },
 );
 
 ColorHighlightButton.displayName = 'ColorHighlightButton';

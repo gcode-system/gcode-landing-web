@@ -14,7 +14,7 @@ export function Merit({
 }): React.ReactNode {
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',
-    false
+    false,
   );
   const slidesPerView = isMobile ? 1.25 : isTablet ? 2 : 3;
 

@@ -10,7 +10,7 @@ export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
   const rows = Array.from({ length: numRows }, (_, rowIndex) => {
     const items = data.slice(
       rowIndex * rowItemLength,
-      (rowIndex + 1) * rowItemLength
+      (rowIndex + 1) * rowItemLength,
     );
     const isEvenRow = rowIndex % 2 === 0;
 

@@ -27,7 +27,7 @@ export function Store({
 
   const paginatedData = data.slice(
     currentPage * ITEMS_PER_PAGE,
-    (currentPage + 1) * ITEMS_PER_PAGE
+    (currentPage + 1) * ITEMS_PER_PAGE,
   );
 
   const handlePageChange = (selectedItem: { selected: number }) => {
@@ -38,7 +38,7 @@ export function Store({
         query: { page: selectedItem.selected + 1 },
       },
       undefined,
-      { shallow: true }
+      { shallow: true },
     );
   };
 

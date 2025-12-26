@@ -192,17 +192,17 @@ export function AdminProductDetail({
       const currentSet = new Set(currentPaths);
 
       const deletedPaths = originalPaths.filter(
-        (path) => !currentSet.has(path)
+        (path) => !currentSet.has(path),
       );
 
       // 안전장치: 현재 문서 경로만 삭제
       const safePrefix = `${CollectionEnum.PRODUCTS_RENEW}/${data.id}/`;
       const safeDeletedPaths = deletedPaths.filter(
-        (path) => path.indexOf(safePrefix) === 0
+        (path) => path.indexOf(safePrefix) === 0,
       );
 
       await Promise.all(
-        safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path))
+        safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path)),
       );
 
       /**
@@ -210,7 +210,7 @@ export function AdminProductDetail({
        */
       const q = query(
         collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
-        where('id', '==', data.id)
+        where('id', '==', data.id),
       );
       const snapshot = await getDocs(q);
       const refDoc = snapshot.docs[0].ref;

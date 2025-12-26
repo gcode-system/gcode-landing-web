@@ -84,7 +84,7 @@ export function AdminHomeReview({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -93,7 +93,7 @@ export function AdminHomeReview({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -122,7 +122,7 @@ export function AdminHomeReview({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.HOME_REVIEWS),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -137,7 +137,7 @@ export function AdminHomeReview({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
       toast.error('문서 업데이트에 실패했습니다.');
@@ -212,7 +212,7 @@ export function AdminHomeReview({
 
         const q = query(
           collection(firebaseDB, CollectionEnum.HOME_REVIEWS),
-          where('id', '==', selectedData?.id)
+          where('id', '==', selectedData?.id),
         );
         const querySnapshot = await getDocs(q);
         const dataRef = querySnapshot.docs[0];
@@ -253,10 +253,10 @@ export function AdminHomeReview({
 
       await addDoc(
         collection(firebaseDB, CollectionEnum.HOME_REVIEWS),
-        newData
+        newData,
       );
       setData((prevData) =>
-        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order)
+        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');

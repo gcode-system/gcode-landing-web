@@ -29,7 +29,7 @@ export default NextAuth({
 
           if (user.role < 2) {
             throw new Error(
-              `접근이 허용되지 않은 계정입니다.\n관리자에게 문의해주세요.`
+              `접근이 허용되지 않은 계정입니다.\n관리자에게 문의해주세요.`,
             );
           }
 
@@ -41,7 +41,7 @@ export default NextAuth({
           };
         } else {
           throw new Error(
-            `로그인에 실패하였습니다.\n로그인 정보를 확인해주세요.`
+            `로그인에 실패하였습니다.\n로그인 정보를 확인해주세요.`,
           );
         }
       },

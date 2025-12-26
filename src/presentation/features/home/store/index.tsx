@@ -15,7 +15,7 @@ export function Store({
 }): React.ReactNode {
   const isTablet = useMedia(
     '(max-width: 1199px) and (min-width: 992px)',
-    false
+    false,
   );
 
   const slidesPerView = isMobile ? 2 : isTablet ? 3 : 4;

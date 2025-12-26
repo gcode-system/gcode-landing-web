@@ -91,7 +91,7 @@ export function Product({
             <div css={types}>
               {uniqueTypes.map((uniqueType) => {
                 const itemCount = sortedData.filter(
-                  (d) => d.type === uniqueType
+                  (d) => d.type === uniqueType,
                 ).length;
                 return (
                   <Link

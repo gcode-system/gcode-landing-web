@@ -30,14 +30,15 @@ export function Banner({
     setIsClient(true);
 
     const filterBanners = async () => {
-      const storedBanners = await localforage.getItem<
-        { id: string; timestamp: string }[]
-      >('hiddenBanners');
+      const storedBanners =
+        await localforage.getItem<{ id: string; timestamp: string }[]>(
+          'hiddenBanners',
+        );
       const now = dayjs();
 
       const filteredBanners = data.filter((banner) => {
         const hiddenBanner = storedBanners?.find(
-          (item) => item.id === banner.id
+          (item) => item.id === banner.id,
         );
         if (hiddenBanner) {
           const hiddenTime = dayjs(hiddenBanner.timestamp);
@@ -59,7 +60,7 @@ export function Banner({
   const handleDismiss = async (id: string) => {
     const storedBanners =
       (await localforage.getItem<{ id: string; timestamp: string }[]>(
-        'hiddenBanners'
+        'hiddenBanners',
       )) || [];
     const newHiddenBanners = [
       ...storedBanners,

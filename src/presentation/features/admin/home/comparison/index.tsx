@@ -61,7 +61,7 @@ export function AdminHomeComparison({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -70,7 +70,7 @@ export function AdminHomeComparison({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -99,7 +99,7 @@ export function AdminHomeComparison({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.HOME_COMPARISONS),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -114,7 +114,7 @@ export function AdminHomeComparison({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (error: any) {
       toast.error('문서 업데이트에 실패했습니다.', error);

@@ -58,7 +58,7 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
 
   function findCurrentPage(
     pages: AdminPageTypes[],
-    path: string
+    path: string,
   ): AdminPageTypes | undefined {
     for (const page of pages) {
       if (page.url === path) {

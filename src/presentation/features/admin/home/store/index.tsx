@@ -63,7 +63,7 @@ export function AdminHomeStore({
 }): React.ReactNode {
   const [data, setData] = useState<HomeStoreType[]>(initialData);
   const [changedData, setChangedData] = useState<Record<string, HomeStoreType>>(
-    {}
+    {},
   );
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
   const [changedImages, setChangedImages] = useState<Record<string, File>>({});
@@ -94,7 +94,7 @@ export function AdminHomeStore({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -103,7 +103,7 @@ export function AdminHomeStore({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -132,7 +132,7 @@ export function AdminHomeStore({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.HOME_STORES),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -147,7 +147,7 @@ export function AdminHomeStore({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
       toast.error('문서 업데이트에 실패했습니다.');
@@ -251,7 +251,7 @@ export function AdminHomeStore({
 
         const q = query(
           collection(firebaseDB, CollectionEnum.HOME_STORES),
-          where('id', '==', selectedData?.id)
+          where('id', '==', selectedData?.id),
         );
         const querySnapshot = await getDocs(q);
         const dataRef = querySnapshot.docs[0];
@@ -277,7 +277,7 @@ export function AdminHomeStore({
 
   const handleImageChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -294,7 +294,7 @@ export function AdminHomeStore({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.HOME_STORES}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.HOME_STORES}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -312,7 +312,7 @@ export function AdminHomeStore({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.HOME_STORES}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.HOME_STORES}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -342,7 +342,7 @@ export function AdminHomeStore({
 
       await addDoc(collection(firebaseDB, CollectionEnum.HOME_STORES), newData);
       setData((prevData) =>
-        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order)
+        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');
@@ -373,7 +373,7 @@ export function AdminHomeStore({
                 background: `${
                   newBannerImage
                     ? `url(${URL.createObjectURL(
-                        newBannerImage
+                        newBannerImage,
                       )}) no-repeat center center/contain`
                     : '#EEEEEE'
                 }`,

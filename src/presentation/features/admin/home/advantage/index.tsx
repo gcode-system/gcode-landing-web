@@ -50,10 +50,10 @@ export function AdminAdvantage({
 }): React.ReactNode {
   const [data, setData] = useState<HomeAdvantageType[]>(initialData);
   const [changedDesktopImage, setChangedDesktopImage] = useState<File | null>(
-    null
+    null,
   );
   const [changedMobileImage, setChangedMobileImage] = useState<File | null>(
-    null
+    null,
   );
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
 
@@ -75,7 +75,7 @@ export function AdminAdvantage({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.HOME_ADVANTAGE}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.HOME_ADVANTAGE}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -101,7 +101,7 @@ export function AdminAdvantage({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.HOME_ADVANTAGE),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const snapshot = await getDocs(q);
       const ref = snapshot.docs[0].ref;
@@ -120,8 +120,8 @@ export function AdminAdvantage({
 
         setData((prev) =>
           prev.map((item) =>
-            item.id === id ? { ...item, desktopImgUrl: newUrl } : item
-          )
+            item.id === id ? { ...item, desktopImgUrl: newUrl } : item,
+          ),
         );
       }
 
@@ -139,8 +139,8 @@ export function AdminAdvantage({
 
         setData((prev) =>
           prev.map((item) =>
-            item.id === id ? { ...item, mobileImgUrl: newUrl } : item
-          )
+            item.id === id ? { ...item, mobileImgUrl: newUrl } : item,
+          ),
         );
       }
 
@@ -202,8 +202,8 @@ export function AdminAdvantage({
                     changedDesktopImage
                       ? `url(${URL.createObjectURL(changedDesktopImage)})`
                       : data[0].desktopImgUrl
-                      ? `url(${data[0].desktopImgUrl})`
-                      : '#EEEEEE'
+                        ? `url(${data[0].desktopImgUrl})`
+                        : '#EEEEEE'
                   } no-repeat center center/contain`,
                 }}
               />
@@ -225,8 +225,8 @@ export function AdminAdvantage({
                     changedMobileImage
                       ? `url(${URL.createObjectURL(changedMobileImage)})`
                       : data[0].mobileImgUrl
-                      ? `url(${data[0].mobileImgUrl})`
-                      : '#EEEEEE'
+                        ? `url(${data[0].mobileImgUrl})`
+                        : '#EEEEEE'
                   } no-repeat center center/contain`,
                 }}
               />

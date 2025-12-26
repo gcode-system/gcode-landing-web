@@ -86,7 +86,7 @@ export function AdminHomeVendor({
 
   const visibleData = data.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   const confirmAction = (message: string): boolean => {
@@ -95,7 +95,7 @@ export function AdminHomeVendor({
 
   const handleInputChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
@@ -124,7 +124,7 @@ export function AdminHomeVendor({
     try {
       const q = query(
         collection(firebaseDB, CollectionEnum.HOME_VENDORS),
-        where('id', '==', id)
+        where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
@@ -139,7 +139,7 @@ export function AdminHomeVendor({
       setData((prevData) =>
         prevData
           .map((item) => (item.id === id ? { ...item, ...updatedData } : item))
-          .sort((a, b) => a.order - b.order)
+          .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
       toast.error('문서 업데이트에 실패했습니다.');
@@ -243,7 +243,7 @@ export function AdminHomeVendor({
 
         const q = query(
           collection(firebaseDB, CollectionEnum.HOME_VENDORS),
-          where('id', '==', selectedData?.id)
+          where('id', '==', selectedData?.id),
         );
         const querySnapshot = await getDocs(q);
         const dataRef = querySnapshot.docs[0];
@@ -269,7 +269,7 @@ export function AdminHomeVendor({
 
   const handleImageChange = (
     event: ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -286,7 +286,7 @@ export function AdminHomeVendor({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.HOME_VENDORS}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.HOME_VENDORS}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -304,7 +304,7 @@ export function AdminHomeVendor({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.HOME_VENDORS}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.HOME_VENDORS}/${Date.now()}.${fileExtension}`,
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -334,10 +334,10 @@ export function AdminHomeVendor({
 
       await addDoc(
         collection(firebaseDB, CollectionEnum.HOME_VENDORS),
-        newData
+        newData,
       );
       setData((prevData) =>
-        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order)
+        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');
@@ -368,7 +368,7 @@ export function AdminHomeVendor({
                 background: `${
                   newBannerImage
                     ? `url(${URL.createObjectURL(
-                        newBannerImage
+                        newBannerImage,
                       )}) no-repeat center center/contain`
                     : '#EEEEEE'
                 }`,

@@ -66,7 +66,7 @@ export function Cover({ data }: { data: PosCoverType[] }): React.ReactNode {
                   const newWindow = window.open(
                     '',
                     '_blank',
-                    `width=${width},height=${height},left=${left},top=${top}`
+                    `width=${width},height=${height},left=${left},top=${top}`,
                   );
 
                   if (newWindow) {
