@@ -1,17 +1,18 @@
-import throttle from "lodash.throttle"
+import throttle from 'lodash.throttle';
+import { useMemo, type DependencyList } from 'react';
+import type { DebouncedFunc } from 'lodash';
 
-import { useUnmount } from "@/hooks/use-unmount"
-import { useMemo } from "react"
+import { useUnmount } from '@/hooks/use-unmount';
 
 interface ThrottleSettings {
-  leading?: boolean | undefined
-  trailing?: boolean | undefined
+  leading?: boolean;
+  trailing?: boolean;
 }
 
 const defaultOptions: ThrottleSettings = {
   leading: false,
   trailing: true,
-}
+};
 
 /**
  * A hook that returns a throttled callback function.
@@ -25,24 +26,20 @@ const defaultOptions: ThrottleSettings = {
 export function useThrottledCallback<T extends (...args: any[]) => any>(
   fn: T,
   wait = 250,
-  dependencies: React.DependencyList = [],
-  options: ThrottleSettings = defaultOptions
-): {
-  (this: ThisParameterType<T>, ...args: Parameters<T>): ReturnType<T>
-  cancel: () => void
-  flush: () => void
-} {
+  dependencies: DependencyList = [],
+  options: ThrottleSettings = defaultOptions,
+): DebouncedFunc<T> {
   const handler = useMemo(
     () => throttle<T>(fn, wait, options),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    dependencies
-  )
+    dependencies,
+  );
 
   useUnmount(() => {
-    handler.cancel()
-  })
+    handler.cancel();
+  });
 
-  return handler
+  return handler;
 }
 
-export default useThrottledCallback
+export default useThrottledCallback;
