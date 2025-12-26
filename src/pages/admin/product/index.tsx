@@ -3,7 +3,7 @@ import { Session } from 'next-auth';
 import { getSession, SessionProvider } from 'next-auth/react';
 import { firebaseAdminDB } from 'initFirebaseAdmin';
 import { CollectionEnum } from '@infrastructure/enums/collections';
-import { ProductType } from '@infrastructure/dtos/product';
+import { ProductRenewType } from '@infrastructure/dtos/product_renew';
 import { AuthLayout } from '@presentation/layout/auth';
 import { AdminProduct } from '@presentation/features/admin/product';
 
@@ -12,7 +12,7 @@ export default function AdminProductPage({
   data,
 }: {
   session: Session | null;
-  data: ProductType[];
+  data: ProductRenewType[];
 }) {
   return (
     <SessionProvider session={session}>
@@ -36,10 +36,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 
   const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.PRODUCTS)
+    .collection(CollectionEnum.PRODUCTS_RENEW)
     .orderBy('order', 'asc')
     .get();
-  const data = dataRef.docs.map((doc) => doc.data() as ProductType);
+  const data = dataRef.docs.map((doc) => doc.data() as ProductRenewType);
 
   return {
     props: { session, data },

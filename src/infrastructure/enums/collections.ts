@@ -17,6 +17,7 @@ export enum CollectionEnum {
   POS_COVERS = 'posCovers',
   INTRODUCTIOS = 'introductions',
   PRODUCTS = 'products',
+  PRODUCTS_RENEW = 'productsRenew',
   PROGRAMS = 'programs',
   STORES = 'stores',
   TITLES = 'titles',

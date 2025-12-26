@@ -7,6 +7,7 @@ import { RecoilEnv, RecoilRoot } from 'recoil';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { globalStyles } from '@presentation/assets/styles/globals';
+import '@presentation/assets/styles/global.scss';
 
 const GMarketSans = localFont({
   src: [

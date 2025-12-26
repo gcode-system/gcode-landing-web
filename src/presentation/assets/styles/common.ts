@@ -220,3 +220,16 @@ export const innerActiveButton = css`
     opacity: 0.8;
   }
 `;
+
+export const linkButton = css`
+  padding: 1.2rem 0;
+  width: 13.2rem;
+  border-radius: 0.5rem;
+  background: #eeeeee;
+  text-align: center;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #dddddd;
+  }
+`;

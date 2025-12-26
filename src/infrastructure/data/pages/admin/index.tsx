@@ -62,7 +62,7 @@ export const adminPages: AdminPageTypes[] = [
     title: '상세페이지',
     children: [
       {
-        id: 'products',
+        id: 'introduction',
         url: '/admin/introduction',
         title: '🏢 BK소개',
       },

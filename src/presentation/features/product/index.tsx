@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { css } from '@emotion/react';
 import { TitleType } from '@infrastructure/dtos/common';
-import { ProductType } from '@infrastructure/dtos/product';
+import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { getTypeTitle } from '@presentation/utils/getTypeTitle';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
@@ -31,12 +31,13 @@ export function Product({
 }: {
   type: string;
   title: TitleType;
-  data: ProductType[];
+  data: ProductRenewType[];
 }): React.ReactNode {
   const router = useRouter();
   const { type: queryType } = router.query;
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [modalImageUrl, setModalImageUrl] = useState<string>('');
+  const [selectedProduct, setSelectedProduct] =
+    useState<ProductRenewType | null>(null);
   const initialType = typeof queryType === 'string' ? queryType : type;
   const [activeTypes, setActiveTypes] = useState<string[]>([initialType]);
 
@@ -62,16 +63,16 @@ export function Product({
     event.stopPropagation();
   };
 
-  const modalOpen = (imgUrl: string) => {
+  const modalOpen = (product: ProductRenewType) => {
     document.body.style.overflow = 'hidden';
+    setSelectedProduct(product);
     setIsModalOpen(true);
-    setModalImageUrl(imgUrl);
   };
 
   const closeModal = () => {
     document.body.style.overflow = '';
     setIsModalOpen(false);
-    setModalImageUrl('');
+    setSelectedProduct(null);
   };
 
   return (
@@ -113,11 +114,7 @@ export function Product({
           {filteredData.length > 0 ? (
             <div css={items}>
               {filteredData.map((d) => (
-                <button
-                  key={d.id}
-                  css={item}
-                  onClick={() => modalOpen(d.imgUrl)}
-                >
+                <button key={d.id} css={item} onClick={() => modalOpen(d)}>
                   <img src={d.thumbnailUrl} alt={d.name} />
                   <h1>{d.name}</h1>
                   <p>{d.desc}</p>
@@ -134,7 +131,11 @@ export function Product({
         <div css={modal} onClick={handleModalClick}>
           <div css={modalInner} onClick={handleModalInnerClick}>
             <div css={modalContent}>
-              <img src={modalImageUrl} alt="detail" />
+              {selectedProduct?.content && (
+                <div
+                  dangerouslySetInnerHTML={{ __html: selectedProduct.content }}
+                />
+              )}
             </div>
             <div css={modalButtons}>
               <button

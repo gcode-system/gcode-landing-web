@@ -164,6 +164,7 @@ export const modalContent = css`
   position: relative;
   height: 100%;
   overflow-y: scroll;
+  background: #ffffff;
 
   img {
     width: 100%;

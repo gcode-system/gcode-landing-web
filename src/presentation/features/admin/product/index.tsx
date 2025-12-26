@@ -1,4 +1,5 @@
 import { ChangeEvent, useEffect, useState } from 'react';
+import Link from 'next/link';
 import isEqual from 'lodash/isEqual';
 import { v4 as uuidv4 } from 'uuid';
 import dayjs from 'dayjs';
@@ -22,7 +23,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { BeatLoader } from 'react-spinners';
 import { css } from '@emotion/react';
-import { ProductType } from '@infrastructure/dtos/product';
+import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { Grid } from '@presentation/components/grid';
 import { Hr } from '@presentation/components/hr';
@@ -45,6 +46,7 @@ import {
   item,
   items,
   label,
+  linkButton,
   table,
   th,
   updateButton,
@@ -52,26 +54,25 @@ import {
 
 const itemsPerPage: number = 10;
 const headerTemplate =
-  '6rem 6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
+  '6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
 const tableTemplate =
-  '2.2rem 2.8rem 6rem 6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 4rem';
+  '2.2rem 2.8rem 6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
 
 export function AdminProduct({
   initialData,
 }: {
-  initialData: ProductType[];
+  initialData: ProductRenewType[];
 }): React.ReactNode {
-  const [data, setData] = useState<ProductType[]>(initialData);
-  const [changedData, setChangedData] = useState<Record<string, ProductType>>(
-    {}
-  );
+  const [data, setData] = useState<ProductRenewType[]>(initialData);
+  const [changedData, setChangedData] = useState<
+    Record<string, ProductRenewType>
+  >({});
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
   const [changedImages, setChangedImages] = useState<Record<string, File>>({});
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [isCreating, setIsCreating] = useState<boolean>(false);
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
-  const [newBannerImage, setNewBannerImage] = useState<File | null>(null);
 
   const [changedThumbnails, setChangedThumbnails] = useState<
     Record<string, File>
@@ -79,13 +80,12 @@ export function AdminProduct({
   const [newThumbnailImage, setNewThumbnailImage] = useState<File | null>(null);
 
   const { register, reset, handleSubmit, setFocus, watch } =
-    useForm<ProductType>();
+    useForm<ProductRenewType>();
   const watchedFields = watch();
 
   const isFormFilled = () => {
     return (
       newThumbnailImage &&
-      newBannerImage &&
       watchedFields.type &&
       watchedFields.name &&
       watchedFields.desc &&
@@ -135,10 +135,10 @@ export function AdminProduct({
     }
   };
 
-  const updateDocument = async (id: string, newData: ProductType) => {
+  const updateDocument = async (id: string, newData: ProductRenewType) => {
     try {
       const q = query(
-        collection(firebaseDB, CollectionEnum.PRODUCTS),
+        collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
         where('id', '==', id)
       );
       const querySnapshot = await getDocs(q);
@@ -206,22 +206,6 @@ export function AdminProduct({
           });
         }
 
-        // 이미지 업데이트
-        if (changedImages[id]) {
-          if (data[index].imgUrl) {
-            await deleteImage(data[index].imgUrl);
-          }
-
-          const imgUrl = await imageUpdateAndGetUrl(changedImages[id]);
-          itemData.imgUrl = imgUrl;
-
-          setChangedImages((prev) => {
-            const newChangedImages = { ...prev };
-            delete newChangedImages[id];
-            return newChangedImages;
-          });
-        }
-
         await updateDocument(id, itemData);
         successCount++;
 
@@ -229,9 +213,6 @@ export function AdminProduct({
           const newData = { ...prevData };
           if (changedThumbnails[id]) {
             newData[id].thumbnailUrl = itemData.thumbnailUrl;
-          }
-          if (changedImages[id]) {
-            newData[id].imgUrl = itemData.imgUrl;
           }
           delete newData[id];
           return newData;
@@ -279,14 +260,10 @@ export function AdminProduct({
           if (selectedData.thumbnailUrl) {
             await deleteImage(selectedData.thumbnailUrl);
           }
-          // 메인 이미지 삭제
-          if (selectedData.imgUrl) {
-            await deleteImage(selectedData.imgUrl);
-          }
         }
 
         const q = query(
-          collection(firebaseDB, CollectionEnum.PRODUCTS),
+          collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
           where('id', '==', selectedData?.id)
         );
         const querySnapshot = await getDocs(q);
@@ -315,7 +292,7 @@ export function AdminProduct({
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.PRODUCTS}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.PRODUCTS_RENEW}/${Date.now()}.${fileExtension}`
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
@@ -361,37 +338,28 @@ export function AdminProduct({
     }
   };
 
-  const handleNewImageChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setNewBannerImage(file);
-      setFocus('type');
-    }
-  };
-
   const uploadImageToStorage = async (file: File): Promise<string> => {
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
-      `${CollectionEnum.PRODUCTS}/${Date.now()}.${fileExtension}`
+      `${CollectionEnum.PRODUCTS_RENEW}/${Date.now()}.${fileExtension}`
     );
     await uploadBytes(storageRef, file);
     return getDownloadURL(storageRef);
   };
 
-  const handleAddBanner = async (formData: ProductType) => {
+  const handleAddBanner = async (formData: ProductRenewType) => {
     if (isCreating) return;
 
     try {
       setIsCreating(true);
 
-      if (!newThumbnailImage || !newBannerImage) {
+      if (!newThumbnailImage) {
         toast.error('이미지를 추가해주세요.');
         return;
       }
 
       const thumbnailUrl = await uploadImageToStorage(newThumbnailImage);
-      const imgUrl = await uploadImageToStorage(newBannerImage);
       const id = uuidv4();
       const now = dayjs().toISOString();
       const newData = {
@@ -400,17 +368,18 @@ export function AdminProduct({
         createdAt: now,
         updatedAt: now,
         thumbnailUrl,
-        imgUrl,
       };
 
-      await addDoc(collection(firebaseDB, CollectionEnum.PRODUCTS), newData);
+      await addDoc(
+        collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
+        newData
+      );
       setData((prevData) =>
         [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order)
       );
 
       toast.success('데이터 추가 완료.');
       setNewThumbnailImage(null);
-      setNewBannerImage(null);
       reset();
       setTimeout(() => {
         setFocus('type');
@@ -447,27 +416,6 @@ export function AdminProduct({
               id="new-thumbnail-image"
               type="file"
               onChange={handleNewThumbnailChange}
-              accept="image/*"
-              css={hiddenInput}
-            />
-
-            <label
-              htmlFor="new-banner-image"
-              css={label}
-              style={{
-                background: `${
-                  newBannerImage
-                    ? `url(${URL.createObjectURL(
-                        newBannerImage
-                      )}) no-repeat center center/contain`
-                    : '#EEEEEE'
-                }`,
-              }}
-            />
-            <input
-              id="new-banner-image"
-              type="file"
-              onChange={handleNewImageChange}
               accept="image/*"
               css={hiddenInput}
             />
@@ -554,10 +502,10 @@ export function AdminProduct({
             <span></span>
             <span></span>
             <span>썸네일</span>
-            <span>상세</span>
             <span css={alignLeftLabel}>타입</span>
             <span css={alignLeftLabel}>이름</span>
             <span css={alignLeftLabel}>설명</span>
+            <span>상세 페이지 수정</span>
             <span>순서</span>
           </Grid>
         </div>
@@ -604,26 +552,6 @@ export function AdminProduct({
                   css={hiddenInput}
                 />
 
-                <label
-                  htmlFor={`banner-image-${data.id}`}
-                  css={label}
-                  style={{
-                    background: `${
-                      changedData[data.id]?.imgUrl || data.imgUrl
-                        ? `url(${
-                            changedData[data.id]?.imgUrl || data.imgUrl
-                          }) no-repeat center center/contain`
-                        : '#EEEEEE'
-                    }`,
-                  }}
-                />
-                <input
-                  id={`banner-image-${data.id}`}
-                  type="file"
-                  onChange={(event) => handleImgChange(event, data.id)}
-                  css={hiddenInput}
-                />
-
                 <input
                   type="text"
                   name="type"
@@ -647,6 +575,10 @@ export function AdminProduct({
                   onChange={(event) => handleInputChange(event, data.id)}
                   css={alignLeftInput}
                 />
+
+                <Link href={`/admin/product/${data.id}`} css={linkButton}>
+                  <span>상세 페이지 수정</span>
+                </Link>
 
                 <input
                   type="number"
