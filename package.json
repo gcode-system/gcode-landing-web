@@ -77,6 +77,8 @@
     "@types/uuid": "9.0.8",
     "eslint": "^8.57.0",
     "eslint-config-next": "14.2.35",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.7.4",
     "sass": "1.97.1",
     "typescript": "^5"
   }
