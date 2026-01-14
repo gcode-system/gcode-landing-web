@@ -5,14 +5,14 @@ import { firebaseAdminDB } from 'initFirebaseAdmin';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { AuthLayout } from '@presentation/layout/auth';
 import { AdminProgram } from '@presentation/features/admin/program';
-import { ProgramTypes } from '@infrastructure/dtos/program';
+import { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
 
 export default function AdminProgramPage({
   session,
   data,
 }: {
   session: Session | null;
-  data: ProgramTypes[];
+  data: ProgramRenewTypes[];
 }) {
   return (
     <SessionProvider session={session}>
@@ -36,10 +36,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 
   const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.PROGRAMS)
+    .collection(CollectionEnum.PROGRAMS_RENEW)
     .orderBy('order', 'asc')
     .get();
-  const data = dataRef.docs.map((doc) => doc.data() as ProgramTypes);
+  const data = dataRef.docs.map((doc) => doc.data() as ProgramRenewTypes);
 
   return {
     props: { session, data },

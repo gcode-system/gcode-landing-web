@@ -1,4 +1,5 @@
 import { ChangeEvent, useEffect, useState } from 'react';
+import Link from 'next/link';
 import isEqual from 'lodash/isEqual';
 import { v4 as uuidv4 } from 'uuid';
 import dayjs from 'dayjs';
@@ -12,17 +13,12 @@ import {
   where,
 } from 'firebase/firestore';
 import { firebaseDB, firebaseStorage } from 'initFirebase';
-import {
-  deleteObject,
-  getDownloadURL,
-  ref,
-  uploadBytes,
-} from 'firebase/storage';
+import { deleteObject, ref } from 'firebase/storage';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { BeatLoader } from 'react-spinners';
 import { css } from '@emotion/react';
-import { ProgramTypes } from '@infrastructure/dtos/program';
+import { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { Grid } from '@presentation/components/grid';
 import { Hr } from '@presentation/components/hr';
@@ -44,39 +40,37 @@ import {
   hiddenInput,
   item,
   items,
-  label,
+  linkButton,
   table,
   th,
   updateButton,
 } from '@presentation/assets/styles/common';
 
 const itemsPerPage: number = 10;
-const headerTemplate = '6rem minmax(16rem, 1fr) minmax(16rem, 2fr) 5.2rem auto';
+const headerTemplate = 'minmax(16rem, 1fr) minmax(16rem, 2fr) 5.2rem auto';
 const tableTemplate =
-  '2.2rem 2.8rem 6rem minmax(16rem, 1fr) minmax(16rem, 2fr) 4rem';
+  '2.2rem 2.8rem minmax(16rem, 1fr) minmax(16rem, 2fr) 13.2rem 4rem';
 
 export function AdminProgram({
   initialData,
 }: {
-  initialData: ProgramTypes[];
+  initialData: ProgramRenewTypes[];
 }): React.ReactNode {
-  const [data, setData] = useState<ProgramTypes[]>(initialData);
-  const [changedData, setChangedData] = useState<Record<string, ProgramTypes>>(
-    {},
-  );
+  const [data, setData] = useState<ProgramRenewTypes[]>(initialData);
+  const [changedData, setChangedData] = useState<
+    Record<string, ProgramRenewTypes>
+  >({});
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
-  const [changedImages, setChangedImages] = useState<Record<string, File>>({});
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [isCreating, setIsCreating] = useState<boolean>(false);
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
-  const [newBannerImage, setNewBannerImage] = useState<File | null>(null);
   const { register, reset, handleSubmit, setFocus, watch } =
-    useForm<ProgramTypes>();
+    useForm<ProgramRenewTypes>();
   const watchedFields = watch();
 
   const isFormFilled = () => {
-    return newBannerImage && watchedFields.type && watchedFields.order;
+    return watchedFields.type && watchedFields.order;
   };
 
   const handlePaginationChange = (event: { selected: number }) => {
@@ -121,10 +115,10 @@ export function AdminProgram({
     }
   };
 
-  const updateDocument = async (id: string, newData: ProgramTypes) => {
+  const updateDocument = async (id: string, newData: ProgramRenewTypes) => {
     try {
       const q = query(
-        collection(firebaseDB, CollectionEnum.PROGRAMS),
+        collection(firebaseDB, CollectionEnum.PROGRAMS_RENEW),
         where('id', '==', id),
       );
       const querySnapshot = await getDocs(q);
@@ -172,31 +166,12 @@ export function AdminProgram({
 
     for (const [id, itemData] of Object.entries(changedData)) {
       try {
-        const index = data.findIndex((d) => d.id === id);
-
-        if (changedImages[id]) {
-          if (data[index].imgUrl) {
-            await deleteImage(data[index].imgUrl);
-          }
-
-          const imageUrl = await imageUpdateAndGetUrl(changedImages[id]);
-          itemData.imgUrl = imageUrl;
-
-          setChangedImages((prev) => {
-            const newChangedImages = { ...prev };
-            delete newChangedImages[id];
-            return newChangedImages;
-          });
-        }
-
         await updateDocument(id, itemData);
         successCount++;
 
         setChangedData((prevData) => {
           const newData = { ...prevData };
-          if (changedImages[id]) {
-            newData[id].imgUrl = itemData.imgUrl;
-          }
+
           delete newData[id];
           return newData;
         });
@@ -238,12 +213,9 @@ export function AdminProgram({
     try {
       for (const id of checkedItems) {
         const selectedData = data.find((item) => item.id === id);
-        if (selectedData && selectedData.imgUrl) {
-          await deleteImage(selectedData.imgUrl);
-        }
 
         const q = query(
-          collection(firebaseDB, CollectionEnum.PROGRAMS),
+          collection(firebaseDB, CollectionEnum.PROGRAMS_RENEW),
           where('id', '==', selectedData?.id),
         );
         const querySnapshot = await getDocs(q);
@@ -268,61 +240,12 @@ export function AdminProgram({
     }
   };
 
-  const handleImageChange = (
-    event: ChangeEvent<HTMLInputElement>,
-    id: string,
-  ) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setChangedImages((prev) => ({ ...prev, [id]: file }));
-      setChangedData((prev) => ({
-        ...prev,
-        [id]: { ...prev[id], imgUrl: imageUrl },
-      }));
-    }
-  };
-
-  const imageUpdateAndGetUrl = async (file: File) => {
-    const fileExtension = file.name.split('.').pop();
-    const storageRef = ref(
-      firebaseStorage,
-      `${CollectionEnum.PROGRAMS}/${Date.now()}.${fileExtension}`,
-    );
-    await uploadBytes(storageRef, file);
-    return getDownloadURL(storageRef);
-  };
-
-  const handleNewImageChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setNewBannerImage(file);
-      setFocus('type');
-    }
-  };
-
-  const uploadImageToStorage = async (file: File): Promise<string> => {
-    const fileExtension = file.name.split('.').pop();
-    const storageRef = ref(
-      firebaseStorage,
-      `${CollectionEnum.PROGRAMS}/${Date.now()}.${fileExtension}`,
-    );
-    await uploadBytes(storageRef, file);
-    return getDownloadURL(storageRef);
-  };
-
-  const handleAddBanner = async (formData: ProgramTypes) => {
+  const handleAddBanner = async (formData: ProgramRenewTypes) => {
     if (isCreating) return;
 
     try {
       setIsCreating(true);
 
-      if (!newBannerImage) {
-        toast.error('이미지를 추가해주세요.');
-        return;
-      }
-
-      const imageUrl = await uploadImageToStorage(newBannerImage);
       const id = uuidv4();
       const now = dayjs().toISOString();
       const newData = {
@@ -330,16 +253,17 @@ export function AdminProgram({
         id,
         createdAt: now,
         updatedAt: now,
-        imgUrl: imageUrl,
       };
 
-      await addDoc(collection(firebaseDB, CollectionEnum.PROGRAMS), newData);
+      await addDoc(
+        collection(firebaseDB, CollectionEnum.PROGRAMS_RENEW),
+        newData,
+      );
       setData((prevData) =>
         [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');
-      setNewBannerImage(null);
       reset();
       setTimeout(() => {
         setFocus('type');
@@ -359,28 +283,6 @@ export function AdminProgram({
       <div css={header}>
         <form css={form} onSubmit={handleSubmit(handleAddBanner)}>
           <Grid template={headerTemplate} isWithPaddingHorizontal={false}>
-            <label
-              htmlFor="new-banner-image"
-              css={label}
-              style={{
-                background: `${
-                  newBannerImage
-                    ? `url(${URL.createObjectURL(
-                        newBannerImage,
-                      )}) no-repeat center center/contain`
-                    : '#EEEEEE'
-                }`,
-              }}
-            />
-
-            <input
-              id="new-banner-image"
-              type="file"
-              onChange={handleNewImageChange}
-              accept="image/*"
-              css={hiddenInput}
-            />
-
             <input
               {...register('type', { required: true })}
               placeholder="타입 (영문)"
@@ -457,9 +359,9 @@ export function AdminProgram({
           <Grid template={tableTemplate}>
             <span></span>
             <span></span>
-            <span>이미지</span>
             <span css={alignLeftLabel}>타입 (영문)</span>
             <span css={alignLeftLabel}>타입 (한글)</span>
+            <span>상세 페이지 수정</span>
             <span>순서</span>
           </Grid>
         </div>
@@ -485,27 +387,6 @@ export function AdminProgram({
 
                 <span>{currentPage * itemsPerPage + index + 1}.</span>
 
-                <label
-                  htmlFor={`banner-image-${data.id}`}
-                  css={label}
-                  style={{
-                    background: `${
-                      changedData[data.id]?.imgUrl || data.imgUrl
-                        ? `url(${
-                            changedData[data.id]?.imgUrl || data.imgUrl
-                          }) no-repeat center center/contain`
-                        : '#EEEEEE'
-                    }`,
-                  }}
-                />
-
-                <input
-                  id={`banner-image-${data.id}`}
-                  type="file"
-                  onChange={(event) => handleImageChange(event, data.id)}
-                  css={hiddenInput}
-                />
-
                 <input
                   type="text"
                   name="type"
@@ -523,6 +404,10 @@ export function AdminProgram({
                   css={alignLeftInput}
                   // readOnly
                 />
+
+                <Link href={`/admin/program/${data.id}`} css={linkButton}>
+                  <span>상세 페이지 수정</span>
+                </Link>
 
                 <input
                   type="number"

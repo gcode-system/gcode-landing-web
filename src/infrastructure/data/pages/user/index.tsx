@@ -44,6 +44,10 @@ export const userPages: UserPageTypes[] = [
         link: '/program?type=food',
       },
       {
+        title: '배달업',
+        link: '/program?type=delivery',
+      },
+      {
         title: '편의점/마트',
         link: '/program?type=mart',
       },
