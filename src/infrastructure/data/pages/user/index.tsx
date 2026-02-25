@@ -33,6 +33,10 @@ export const userPages: UserPageTypes[] = [
         title: 'PG결제',
         link: '/product?type=pg',
       },
+      {
+        title: '프랜차이즈 어플',
+        link: '/product?type=franchise',
+      },
     ],
   },
   {
