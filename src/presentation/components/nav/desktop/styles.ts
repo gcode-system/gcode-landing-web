@@ -38,6 +38,7 @@ export const mainItemLink = css`
   padding: 0 3.6rem;
   height: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 0.8rem;
 

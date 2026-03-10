@@ -14,10 +14,6 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=card',
       },
       {
-        title: '토스/페이앤',
-        link: '/product?type=toss',
-      },
-      {
         title: '테이블오더',
         link: '/product?type=table',
       },
@@ -36,6 +32,14 @@ export const userPages: UserPageTypes[] = [
       {
         title: '프랜차이즈 어플',
         link: '/product?type=franchise',
+      },
+      {
+        title: '택스리펀드&해외결제서비스',
+        link: '/product?type=tax',
+      },
+      {
+        title: '지역축제 QR오더&키오스크',
+        link: '/product?type=region',
       },
     ],
   },
