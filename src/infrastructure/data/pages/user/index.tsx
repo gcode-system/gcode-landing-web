@@ -26,6 +26,10 @@ export const userPages: UserPageTypes[] = [
         link: '/product?type=kiosk',
       },
       {
+        title: '주변기기',
+        link: '/product?type=near',
+      },
+      {
         title: 'PG결제',
         link: '/product?type=pg',
       },
@@ -40,6 +44,10 @@ export const userPages: UserPageTypes[] = [
       {
         title: '지역축제 QR오더&키오스크',
         link: '/product?type=region',
+      },
+      {
+        title: '서빙로봇',
+        link: '/product?type=robot',
       },
     ],
   },
