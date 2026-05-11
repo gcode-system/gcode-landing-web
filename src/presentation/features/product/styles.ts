@@ -1,9 +1,9 @@
 import { css } from '@emotion/react';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import {
   desktopPaddingHorizontal,
   mobilePaddingHorizontal,
 } from '@presentation/assets/styles/variables';
-import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css``;
 
@@ -134,7 +134,7 @@ export const modal = css`
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.85);
   z-index: 12;
 
   @media ${breakPoints.lgDown} {

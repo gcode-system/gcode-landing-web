@@ -1,22 +1,22 @@
-import { useEffect } from 'react';
-import { GetServerSideProps } from 'next';
-import { useRouter } from 'next/router';
-import Head from 'next/head';
-import { useSetRecoilState } from 'recoil';
-import { introMotionState } from '@application/recoil/IntroMotion';
+import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { getTitleData } from '@application/firebase/services/common';
 import { getProductsData } from '@application/firebase/services/product';
+import { introMotionState } from '@application/recoil/IntroMotion';
 import { TitleType } from '@infrastructure/dtos/common';
-import { ProductType } from '@infrastructure/dtos/product';
-import { BaseLayout } from '@presentation/layout/base';
 import { Product } from '@presentation/features/product';
+import { BaseLayout } from '@presentation/layout/base';
+import { GetServerSideProps } from 'next';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
+import { useSetRecoilState } from 'recoil';
 
 export default function ProductPage({
   titleData,
   productsData,
 }: {
   titleData: TitleType;
-  productsData: ProductType[];
+  productsData: ProductRenewType[];
 }) {
   const router = useRouter();
   const { type } = router.query;
@@ -25,7 +25,7 @@ export default function ProductPage({
 
   useEffect(() => {
     setIsEndedIntroMotion(true);
-  }, []);
+  }, [setIsEndedIntroMotion]);
 
   return (
     <BaseLayout usePaddingVertical={true}>

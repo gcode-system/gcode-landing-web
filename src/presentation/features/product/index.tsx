@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { css } from '@emotion/react';
 import { TitleType } from '@infrastructure/dtos/common';
-import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
-import { getTypeTitle } from '@presentation/utils/getTypeTitle';
-import { Title } from '@presentation/components/title';
-import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Empty } from '@presentation/components/empty';
+import { FadeInContent } from '@presentation/components/fadeInContent';
+import { Title } from '@presentation/components/title';
+import { getTypeTitle } from '@presentation/utils/getTypeTitle';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import type { ParsedUrlQueryInput } from 'querystring';
+import { useEffect, useMemo, useState } from 'react';
 import {
   activeTypeButton,
   container,
@@ -24,6 +25,8 @@ import {
   types,
 } from './styles';
 
+const PRODUCT_QUERY_KEY = 'product';
+
 export function Product({
   type,
   title,
@@ -34,24 +37,68 @@ export function Product({
   data: ProductRenewType[];
 }): React.ReactNode {
   const router = useRouter();
-  const { type: queryType } = router.query;
-  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const { type: queryType, product: queryProduct } = router.query;
+
+  const validatedType = typeof queryType === 'string' ? queryType : type;
+  const validatedProductSlug =
+    typeof queryProduct === 'string' ? queryProduct : null;
+
+  const sortedData = useMemo(
+    () => [...data].sort((a, b) => a.order - b.order),
+    [data],
+  );
+
+  const productFromQuery = useMemo(() => {
+    if (!validatedProductSlug) return null;
+
+    return (
+      sortedData.find(
+        (product) =>
+          product.type === validatedType &&
+          product.slug === validatedProductSlug,
+      ) || null
+    );
+  }, [sortedData, validatedType, validatedProductSlug]);
+
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(!!productFromQuery);
   const [selectedProduct, setSelectedProduct] =
-    useState<ProductRenewType | null>(null);
-  const initialType = typeof queryType === 'string' ? queryType : type;
-  const [activeTypes, setActiveTypes] = useState<string[]>([initialType]);
+    useState<ProductRenewType | null>(productFromQuery);
+  const [activeTypes, setActiveTypes] = useState<string[]>([
+    productFromQuery?.type || validatedType,
+  ]);
+
+  const uniqueTypes = useMemo(
+    () => Array.from(new Set(sortedData.map((d) => d.type))),
+    [sortedData],
+  );
+
+  const filteredData = useMemo(
+    () => sortedData.filter((d) => activeTypes.includes(d.type)),
+    [activeTypes, sortedData],
+  );
 
   useEffect(() => {
-    if (typeof queryType === 'string' && !activeTypes.includes(queryType)) {
-      setActiveTypes([queryType]);
+    if (!router.isReady) return;
+
+    if (productFromQuery) {
+      setActiveTypes([productFromQuery.type]);
+      setSelectedProduct(productFromQuery);
+      setIsModalOpen(true);
+      return;
     }
-  }, [queryType]);
 
-  const sortedData = data.sort((a, b) => a.order - b.order);
+    setActiveTypes([validatedType]);
+    setSelectedProduct(null);
+    setIsModalOpen(false);
+  }, [router.isReady, productFromQuery, validatedType]);
 
-  const uniqueTypes = Array.from(new Set(sortedData.map((d) => d.type)));
+  useEffect(() => {
+    document.body.style.overflow = isModalOpen ? 'hidden' : '';
 
-  const filteredData = sortedData.filter((d) => activeTypes.includes(d.type));
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isModalOpen]);
 
   const handleModalClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
@@ -64,15 +111,58 @@ export function Product({
   };
 
   const modalOpen = (product: ProductRenewType) => {
-    document.body.style.overflow = 'hidden';
+    setActiveTypes([product.type]);
     setSelectedProduct(product);
     setIsModalOpen(true);
+
+    if (!product.slug) return;
+
+    const nextQuery: ParsedUrlQueryInput = {
+      type: product.type,
+      [PRODUCT_QUERY_KEY]: product.slug,
+    };
+
+    void router.push(
+      {
+        pathname: router.pathname,
+        query: nextQuery,
+      },
+      undefined,
+      {
+        shallow: true,
+        scroll: false,
+      },
+    );
   };
 
   const closeModal = () => {
-    document.body.style.overflow = '';
-    setIsModalOpen(false);
+    const nextQuery: ParsedUrlQueryInput = {
+      ...router.query,
+      type: selectedProduct?.type || validatedType,
+    };
+
+    delete nextQuery[PRODUCT_QUERY_KEY];
+
     setSelectedProduct(null);
+    setIsModalOpen(false);
+
+    void router.push(
+      {
+        pathname: router.pathname,
+        query: nextQuery,
+      },
+      undefined,
+      {
+        shallow: true,
+        scroll: false,
+      },
+    );
+  };
+
+  const handleContactClick = () => {
+    document.body.style.overflow = '';
+    setSelectedProduct(null);
+    setIsModalOpen(false);
   };
 
   return (
@@ -93,9 +183,15 @@ export function Product({
                 const itemCount = sortedData.filter(
                   (d) => d.type === uniqueType,
                 ).length;
+
                 return (
                   <Link
-                    href={`/product?type=${uniqueType}`}
+                    href={{
+                      pathname: '/product',
+                      query: {
+                        type: uniqueType,
+                      },
+                    }}
                     key={uniqueType}
                     css={css`
                       ${typeButton};
@@ -127,16 +223,17 @@ export function Product({
         </FadeInContent>
       </div>
 
-      {isModalOpen && (
+      {isModalOpen && selectedProduct && (
         <div css={modal} onClick={handleModalClick}>
           <div css={modalInner} onClick={handleModalInnerClick}>
             <div css={modalContent}>
-              {selectedProduct?.content && (
+              {selectedProduct.content && (
                 <div
                   dangerouslySetInnerHTML={{ __html: selectedProduct.content }}
                 />
               )}
             </div>
+
             <div css={modalButtons}>
               <button
                 css={css`
@@ -147,13 +244,14 @@ export function Product({
               >
                 <span>닫기</span>
               </button>
+
               <Link
-                href={`/contact`}
+                href="/contact"
                 css={css`
                   ${modalButton};
                   ${modalContactButton};
                 `}
-                onClick={closeModal}
+                onClick={handleContactClick}
               >
                 <span>문의하기</span>
               </Link>

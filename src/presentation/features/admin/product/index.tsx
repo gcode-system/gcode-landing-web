@@ -1,34 +1,6 @@
-import { ChangeEvent, useEffect, useState } from 'react';
-import Link from 'next/link';
-import isEqual from 'lodash/isEqual';
-import { v4 as uuidv4 } from 'uuid';
-import dayjs from 'dayjs';
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  getDocs,
-  query,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
-import { firebaseDB, firebaseStorage } from 'initFirebase';
-import {
-  deleteObject,
-  getDownloadURL,
-  ref,
-  uploadBytes,
-} from 'firebase/storage';
-import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
-import { BeatLoader } from 'react-spinners';
-import { css } from '@emotion/react';
 import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
+import { css } from '@emotion/react';
 import { CollectionEnum } from '@infrastructure/enums/collections';
-import { Grid } from '@presentation/components/grid';
-import { Hr } from '@presentation/components/hr';
-import Pagination from '@presentation/components/pagenation';
-import { palette } from '@presentation/assets/styles/palette';
 import {
   activeItem,
   alignCenterInput,
@@ -51,12 +23,84 @@ import {
   th,
   updateButton,
 } from '@presentation/assets/styles/common';
+import { palette } from '@presentation/assets/styles/palette';
+import { Grid } from '@presentation/components/grid';
+import { Hr } from '@presentation/components/hr';
+import Pagination from '@presentation/components/pagenation';
+import dayjs from 'dayjs';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  getDocs,
+  query,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import {
+  deleteObject,
+  getDownloadURL,
+  ref,
+  uploadBytes,
+} from 'firebase/storage';
+import { firebaseDB, firebaseStorage } from 'initFirebase';
+import isEqual from 'lodash/isEqual';
+import Link from 'next/link';
+import { ChangeEvent, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { BeatLoader } from 'react-spinners';
+import { toast } from 'react-toastify';
+import { v4 as uuidv4 } from 'uuid';
 
 const itemsPerPage: number = 10;
 const headerTemplate =
-  '6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
+  '6rem 8rem 18rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
 const tableTemplate =
-  '2.2rem 2.8rem 6rem 8rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
+  '2.2rem 2.8rem 6rem 8rem 18rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
+
+const normalizeSlug = (value?: string): string => {
+  return String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/_+/g, '-')
+    .replace(/[^a-z0-9가-힣-]/g, '')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+};
+
+const normalizeProductData = (product: ProductRenewType): ProductRenewType => {
+  return {
+    ...product,
+    type: String(product.type || '').trim(),
+    slug: normalizeSlug(product.slug),
+    order: Number(product.order),
+  };
+};
+
+const findDuplicatedSlugProduct = (
+  products: ProductRenewType[],
+): ProductRenewType | null => {
+  const slugMap = new Map<string, string>();
+
+  for (const product of products) {
+    const type = String(product.type || '').trim();
+    const slug = normalizeSlug(product.slug);
+
+    if (!type || !slug) continue;
+
+    const key = `${type}__${slug}`;
+    const savedId = slugMap.get(key);
+
+    if (savedId && savedId !== product.id) {
+      return product;
+    }
+
+    slugMap.set(key, product.id);
+  }
+
+  return null;
+};
 
 export function AdminProduct({
   initialData,
@@ -115,13 +159,27 @@ export function AdminProduct({
     const { name, value } = event.target;
     const originalItem = data.find((d) => d.id === id);
 
-    let updatedValue: any = value;
+    if (!originalItem) return;
+
+    let updatedValue: string | number = value;
+
     if (name === 'order') {
       updatedValue = Number(value);
     }
 
+    if (name === 'type') {
+      updatedValue = value.trim();
+    }
+
+    if (name === 'slug') {
+      updatedValue = normalizeSlug(value);
+    }
+
     const currentData = changedData[id] || originalItem;
-    const updatedData = { ...currentData, [name]: updatedValue };
+    const updatedData = {
+      ...currentData,
+      [name]: updatedValue,
+    } as ProductRenewType;
 
     if (isEqual(updatedData, originalItem)) {
       const newChangedData = { ...changedData };
@@ -144,8 +202,13 @@ export function AdminProduct({
       const querySnapshot = await getDocs(q);
       const dataRef = querySnapshot.docs[0];
 
+      if (!dataRef) {
+        toast.error('수정할 문서를 찾지 못했습니다.');
+        return;
+      }
+
       const updatedData = {
-        ...newData,
+        ...normalizeProductData(newData),
         updatedAt: dayjs().toISOString(),
       };
 
@@ -163,6 +226,7 @@ export function AdminProduct({
 
   const deleteImage = async (filePath: string) => {
     const imageRef = ref(firebaseStorage, filePath);
+
     try {
       await deleteObject(imageRef);
     } catch (_error) {}
@@ -178,26 +242,60 @@ export function AdminProduct({
       return;
     }
 
+    const preparedUpdates = Object.entries(changedData)
+      .map(([id, itemData]) => {
+        const originalItem = data.find((d) => d.id === id);
+
+        if (!originalItem) return null;
+
+        return {
+          id,
+          data: normalizeProductData({
+            ...originalItem,
+            ...itemData,
+          }),
+        };
+      })
+      .filter(
+        (item): item is { id: string; data: ProductRenewType } => item !== null,
+      );
+
+    const nextData = data.map((item) => {
+      const changedItem = preparedUpdates.find(
+        (updatedItem) => updatedItem.id === item.id,
+      );
+
+      return changedItem ? changedItem.data : item;
+    });
+
+    const duplicatedSlugProduct = findDuplicatedSlugProduct(nextData);
+
+    if (duplicatedSlugProduct) {
+      toast.error(
+        `"${duplicatedSlugProduct.name}"의 URL 주소값이 같은 타입 안에서 중복됩니다.`,
+      );
+      return;
+    }
+
     setIsUpdating(true);
 
-    const totalCount = Object.keys(changedData).length;
+    const totalCount = preparedUpdates.length;
     let successCount = 0;
     let failedCount = 0;
 
-    for (const [id, itemData] of Object.entries(changedData)) {
+    for (const { id, data: itemData } of preparedUpdates) {
       try {
         const index = data.findIndex((d) => d.id === id);
+        const thumbnailFile = changedThumbnails[id];
+        const updatedItemData = { ...itemData };
 
-        // 썸네일 업데이트
-        if (changedThumbnails[id]) {
+        if (thumbnailFile) {
           if (data[index].thumbnailUrl) {
             await deleteImage(data[index].thumbnailUrl);
           }
 
-          const thumbnailUrl = await imageUpdateAndGetUrl(
-            changedThumbnails[id],
-          );
-          itemData.thumbnailUrl = thumbnailUrl;
+          const thumbnailUrl = await imageUpdateAndGetUrl(thumbnailFile);
+          updatedItemData.thumbnailUrl = thumbnailUrl;
 
           setChangedThumbnails((prev) => {
             const newChangedThumbnails = { ...prev };
@@ -206,19 +304,17 @@ export function AdminProduct({
           });
         }
 
-        await updateDocument(id, itemData);
+        await updateDocument(id, updatedItemData);
         successCount++;
 
         setChangedData((prevData) => {
           const newData = { ...prevData };
-          if (changedThumbnails[id]) {
-            newData[id].thumbnailUrl = itemData.thumbnailUrl;
-          }
           delete newData[id];
           return newData;
         });
       } catch (error) {
         failedCount++;
+
         if (error instanceof Error) {
           toast.error(error.message);
         }
@@ -229,6 +325,10 @@ export function AdminProduct({
 
     if (successCount > 0) {
       toast.success(`${totalCount}개 중 ${successCount}개 수정 완료.`);
+    }
+
+    if (failedCount > 0) {
+      toast.error(`${totalCount}개 중 ${failedCount}개 수정 실패.`);
     }
 
     setIsUpdating(false);
@@ -255,8 +355,8 @@ export function AdminProduct({
     try {
       for (const id of checkedItems) {
         const selectedData = data.find((item) => item.id === id);
+
         if (selectedData) {
-          // 썸네일 이미지 삭제
           if (selectedData.thumbnailUrl) {
             await deleteImage(selectedData.thumbnailUrl);
           }
@@ -268,13 +368,17 @@ export function AdminProduct({
         );
         const querySnapshot = await getDocs(q);
         const dataRef = querySnapshot.docs[0];
-        await deleteDoc(dataRef.ref);
+
+        if (dataRef) {
+          await deleteDoc(dataRef.ref);
+        }
       }
 
       const newData = data.filter((item) => !checkedItems.includes(item.id));
       setData(newData);
 
       const newTotalPages = Math.ceil(newData.length / itemsPerPage);
+
       if (currentPage >= newTotalPages) {
         setCurrentPage(newTotalPages - 1);
       }
@@ -294,22 +398,30 @@ export function AdminProduct({
       firebaseStorage,
       `${CollectionEnum.PRODUCTS_RENEW}/${Date.now()}.${fileExtension}`,
     );
+
     await uploadBytes(storageRef, file);
+
     return getDownloadURL(storageRef);
   };
 
-  // 이미지 변경 핸들러 수정
   const handleThumbnailChange = (
     event: ChangeEvent<HTMLInputElement>,
     id: string,
   ) => {
     const file = event.target.files?.[0];
-    if (file) {
+    const originalItem = data.find((d) => d.id === id);
+
+    if (file && originalItem) {
       const imageUrl = URL.createObjectURL(file);
+
       setChangedThumbnails((prev) => ({ ...prev, [id]: file }));
       setChangedData((prev) => ({
         ...prev,
-        [id]: { ...prev[id], thumbnailUrl: imageUrl },
+        [id]: {
+          ...originalItem,
+          ...prev[id],
+          thumbnailUrl: imageUrl,
+        },
       }));
     }
   };
@@ -319,19 +431,26 @@ export function AdminProduct({
     id: string,
   ) => {
     const file = event.target.files?.[0];
-    if (file) {
+    const originalItem = data.find((d) => d.id === id);
+
+    if (file && originalItem) {
       const imageUrl = URL.createObjectURL(file);
+
       setChangedImages((prev) => ({ ...prev, [id]: file }));
       setChangedData((prev) => ({
         ...prev,
-        [id]: { ...prev[id], imgUrl: imageUrl },
+        [id]: {
+          ...originalItem,
+          ...prev[id],
+          imgUrl: imageUrl,
+        },
       }));
     }
   };
 
-  // 새 이미지 핸들러 수정
   const handleNewThumbnailChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
+
     if (file) {
       setNewThumbnailImage(file);
       setFocus('type');
@@ -344,7 +463,9 @@ export function AdminProduct({
       firebaseStorage,
       `${CollectionEnum.PRODUCTS_RENEW}/${Date.now()}.${fileExtension}`,
     );
+
     await uploadBytes(storageRef, file);
+
     return getDownloadURL(storageRef);
   };
 
@@ -359,12 +480,32 @@ export function AdminProduct({
         return;
       }
 
+      const normalizedType = String(formData.type || '').trim();
+      const normalizedSlug = normalizeSlug(formData.slug);
+
+      const isDuplicatedSlug =
+        normalizedSlug &&
+        data.some(
+          (item) =>
+            String(item.type || '').trim() === normalizedType &&
+            normalizeSlug(item.slug) === normalizedSlug,
+        );
+
+      if (isDuplicatedSlug) {
+        toast.error('같은 타입 안에 동일한 URL 주소값이 이미 있습니다.');
+        return;
+      }
+
       const thumbnailUrl = await uploadImageToStorage(newThumbnailImage);
       const id = uuidv4();
       const now = dayjs().toISOString();
-      const newData = {
+
+      const newData: ProductRenewType = {
         ...formData,
         id,
+        type: normalizedType,
+        slug: normalizedSlug,
+        order: Number(formData.order),
         createdAt: now,
         updatedAt: now,
         thumbnailUrl,
@@ -374,17 +515,20 @@ export function AdminProduct({
         collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
         newData,
       );
+
       setData((prevData) =>
-        [...prevData, { ...newData, id: id }].sort((a, b) => a.order - b.order),
+        [...prevData, newData].sort((a, b) => a.order - b.order),
       );
 
       toast.success('데이터 추가 완료.');
       setNewThumbnailImage(null);
       reset();
+
       setTimeout(() => {
         setFocus('type');
       }, 0);
     } catch (_error) {
+      toast.error('데이터 추가 실패.');
     } finally {
       setIsCreating(false);
     }
@@ -392,7 +536,7 @@ export function AdminProduct({
 
   useEffect(() => {
     setFocus('type');
-  }, []);
+  }, [setFocus]);
 
   return (
     <div css={container}>
@@ -423,6 +567,11 @@ export function AdminProduct({
             <input
               {...register('type', { required: true })}
               placeholder="타입"
+            />
+
+            <input
+              {...register('slug')}
+              placeholder="URL 주소값 선택 예: smt-t266"
             />
 
             <input
@@ -503,6 +652,7 @@ export function AdminProduct({
             <span></span>
             <span>썸네일</span>
             <span css={alignLeftLabel}>타입</span>
+            <span css={alignLeftLabel}>URL 주소값</span>
             <span css={alignLeftLabel}>이름</span>
             <span css={alignLeftLabel}>설명</span>
             <span>상세 페이지 수정</span>
@@ -511,20 +661,20 @@ export function AdminProduct({
         </div>
 
         <ul css={items}>
-          {visibleData.map((data, index) => (
+          {visibleData.map((product, index) => (
             <li
-              key={data.createdAt}
+              key={product.id}
               css={css`
                 ${item};
-                ${changedData[data.id] ? activeItem : ''}
+                ${changedData[product.id] ? activeItem : ''}
               `}
             >
               <Grid template={tableTemplate}>
                 <input
                   type="checkbox"
-                  checked={checkedItems.includes(data.id)}
+                  checked={checkedItems.includes(product.id)}
                   onChange={(event) =>
-                    handleCheckboxChange(data.id, event.target.checked)
+                    handleCheckboxChange(product.id, event.target.checked)
                   }
                   css={checkbox}
                 />
@@ -532,59 +682,69 @@ export function AdminProduct({
                 <span>{currentPage * itemsPerPage + index + 1}.</span>
 
                 <label
-                  htmlFor={`thumbnail-image-${data.id}`}
+                  htmlFor={`thumbnail-image-${product.id}`}
                   css={label}
                   style={{
                     background: `${
-                      changedData[data.id]?.thumbnailUrl || data.thumbnailUrl
+                      changedData[product.id]?.thumbnailUrl ||
+                      product.thumbnailUrl
                         ? `url(${
-                            changedData[data.id]?.thumbnailUrl ||
-                            data.thumbnailUrl
+                            changedData[product.id]?.thumbnailUrl ||
+                            product.thumbnailUrl
                           }) no-repeat center center/contain`
                         : '#EEEEEE'
                     }`,
                   }}
                 />
                 <input
-                  id={`thumbnail-image-${data.id}`}
+                  id={`thumbnail-image-${product.id}`}
                   type="file"
-                  onChange={(event) => handleThumbnailChange(event, data.id)}
+                  onChange={(event) => handleThumbnailChange(event, product.id)}
                   css={hiddenInput}
                 />
 
                 <input
                   type="text"
                   name="type"
-                  defaultValue={data.type}
-                  onChange={(event) => handleInputChange(event, data.id)}
+                  defaultValue={product.type}
+                  onChange={(event) => handleInputChange(event, product.id)}
+                  css={alignLeftInput}
+                />
+
+                <input
+                  type="text"
+                  name="slug"
+                  defaultValue={product.slug || ''}
+                  placeholder="예: smt-t266"
+                  onChange={(event) => handleInputChange(event, product.id)}
                   css={alignLeftInput}
                 />
 
                 <input
                   type="text"
                   name="name"
-                  defaultValue={data.name}
-                  onChange={(event) => handleInputChange(event, data.id)}
+                  defaultValue={product.name}
+                  onChange={(event) => handleInputChange(event, product.id)}
                   css={alignLeftInput}
                 />
 
                 <input
                   type="text"
                   name="desc"
-                  defaultValue={data.desc}
-                  onChange={(event) => handleInputChange(event, data.id)}
+                  defaultValue={product.desc}
+                  onChange={(event) => handleInputChange(event, product.id)}
                   css={alignLeftInput}
                 />
 
-                <Link href={`/admin/product/${data.id}`} css={linkButton}>
+                <Link href={`/admin/product/${product.id}`} css={linkButton}>
                   <span>상세 페이지 수정</span>
                 </Link>
 
                 <input
                   type="number"
                   name="order"
-                  defaultValue={data.order}
-                  onChange={(event) => handleInputChange(event, data.id)}
+                  defaultValue={product.order}
+                  onChange={(event) => handleInputChange(event, product.id)}
                 />
               </Grid>
             </li>
