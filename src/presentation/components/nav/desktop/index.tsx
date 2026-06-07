@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/react';
 import Link from 'next/link';
-import { userPages } from '@infrastructure/data/pages/user';
+import { collection, getDocs, orderBy, query } from 'firebase/firestore';
+import { firebaseDB } from 'initFirebase';
+import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
+import type { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
+import { CollectionEnum } from '@infrastructure/enums/collections';
+import { createUserPages, userPages } from '@infrastructure/data/pages/user';
 import {
   container,
   content,
@@ -16,40 +21,130 @@ import {
 
 export function DesktopNavs(): React.ReactNode {
   const [isSubHovered, setIsSubHovered] = useState<boolean>(false);
-  const [maxHeight, setMaxHeight] = useState<number>(0);
+  const [pages, setPages] = useState(() => userPages);
   const ulRefs = useRef<Array<HTMLUListElement | null>>([]);
+
+  const applyMaxSubItemsHeight = useCallback((): number => {
+    const ulElements = ulRefs.current.filter(
+      (ul): ul is HTMLUListElement => ul !== null,
+    );
+
+    if (ulElements.length === 0) {
+      return 0;
+    }
+
+    ulElements.forEach((ul) => {
+      ul.style.height = 'auto';
+    });
+
+    const maxHeight = Math.max(...ulElements.map((ul) => ul.clientHeight), 0);
+
+    ulElements.forEach((ul) => {
+      ul.style.height = `${maxHeight}px`;
+    });
+
+    return maxHeight;
+  }, []);
 
   const handleMouseEnter = () => {
     const headerElement = document.querySelector('header');
+    const maxHeight = applyMaxSubItemsHeight();
+
     headerElement?.classList.add('active');
+
     if (headerElement) {
       headerElement.style.paddingBottom = `${maxHeight}px`;
     }
+
     setIsSubHovered(true);
   };
 
   const handleMouseLeave = () => {
     const headerElement = document.querySelector('header');
+
     headerElement?.classList.remove('active');
+
     if (headerElement) {
       headerElement.style.paddingBottom = '0px';
     }
+
     setIsSubHovered(false);
   };
 
   useEffect(() => {
-    const heights = ulRefs.current
-      .filter((ul) => ul !== null)
-      .map((ul) => ul!.clientHeight);
+    let isMounted = true;
 
-    const newMaxHeight = Math.max(...heights, 0);
-    setMaxHeight(newMaxHeight);
+    const fetchNavData = async () => {
+      try {
+        const [productTypesSnapshot, programsSnapshot] = await Promise.all([
+          getDocs(
+            query(
+              collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW),
+              orderBy('order', 'asc'),
+            ),
+          ),
+          getDocs(
+            query(
+              collection(firebaseDB, CollectionEnum.PROGRAMS_RENEW),
+              orderBy('order', 'asc'),
+            ),
+          ),
+        ]);
 
-    ulRefs.current.forEach((ul) => {
-      if (ul !== null) {
-        ul.style.height = `${newMaxHeight}px`;
+        const productTypes = productTypesSnapshot.docs.map(
+          (doc) => doc.data() as ProductTypeRenewType,
+        );
+
+        const programs = programsSnapshot.docs.map(
+          (doc) => doc.data() as ProgramRenewTypes,
+        );
+
+        if (!isMounted) return;
+
+        setPages(
+          createUserPages({
+            productTypes,
+            programs,
+          }),
+        );
+      } catch (_error) {
+        if (!isMounted) return;
+
+        setPages(userPages);
       }
-    });
+    };
+
+    fetchNavData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    ulRefs.current = ulRefs.current.slice(0, pages.length);
+
+    const maxHeight = applyMaxSubItemsHeight();
+
+    if (isSubHovered) {
+      const headerElement = document.querySelector('header');
+
+      if (headerElement) {
+        headerElement.style.paddingBottom = `${maxHeight}px`;
+      }
+    }
+  }, [applyMaxSubItemsHeight, isSubHovered, pages]);
+
+  useEffect(() => {
+    return () => {
+      const headerElement = document.querySelector('header');
+
+      headerElement?.classList.remove('active');
+
+      if (headerElement) {
+        headerElement.style.paddingBottom = '0px';
+      }
+    };
   }, []);
 
   return (
@@ -61,15 +156,19 @@ export function DesktopNavs(): React.ReactNode {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {userPages.map((item, index) => (
-        <div key={index} css={content}>
+      {pages.map((item, index) => (
+        <div key={item.title} css={content}>
           <Link
             href={item.link}
             target={item.link.startsWith('http') ? '_blank' : '_self'}
+            rel={
+              item.link.startsWith('http') ? 'noopener noreferrer' : undefined
+            }
             css={mainItemLink}
           >
             <h1>{item.title}</h1>
           </Link>
+
           {item.items && (
             <div css={sub}>
               <ul
@@ -78,12 +177,17 @@ export function DesktopNavs(): React.ReactNode {
                 }}
                 css={subItems}
               >
-                {item.items.map((listItem, listItemIndex) => (
-                  <li key={listItemIndex} css={subItem}>
+                {item.items.map((listItem) => (
+                  <li key={`${item.title}-${listItem.title}`} css={subItem}>
                     <Link
                       href={listItem.link}
                       target={
                         listItem.link.startsWith('http') ? '_blank' : '_self'
+                      }
+                      rel={
+                        listItem.link.startsWith('http')
+                          ? 'noopener noreferrer'
+                          : undefined
                       }
                       css={subItemLink}
                     >
