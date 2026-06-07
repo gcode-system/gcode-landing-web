@@ -37,6 +37,12 @@ export const form = css`
     padding: 0.8rem 0;
     border-bottom: 0.1rem solid rgba(0, 0, 0, 0.1);
   }
+
+  select { 
+    width: 100%;
+    border: 0.1rem solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+  }
 `;
 
 export const buttons = css`
@@ -150,6 +156,12 @@ export const item = css`
 
   input:read-only {
     background: #eeeeee;
+  }
+
+  select { 
+    width: 100%;
+    border: 0.1rem solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
   }
 `;
 

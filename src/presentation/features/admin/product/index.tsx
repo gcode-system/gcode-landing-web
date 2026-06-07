@@ -1,4 +1,5 @@
 import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
+import { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { css } from '@emotion/react';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import {
@@ -46,17 +47,61 @@ import {
 import { firebaseDB, firebaseStorage } from 'initFirebase';
 import isEqual from 'lodash/isEqual';
 import Link from 'next/link';
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { BeatLoader } from 'react-spinners';
 import { toast } from 'react-toastify';
 import { v4 as uuidv4 } from 'uuid';
 
 const itemsPerPage: number = 10;
+
 const headerTemplate =
-  '6rem 8rem 18rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
+  '6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
+
 const tableTemplate =
-  '2.2rem 2.8rem 6rem 8rem 18rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
+  '2.2rem 2.8rem 6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
+
+const selectInput = css`
+  padding: 0.8rem 0;
+  border-bottom: 0.1rem solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+`;
+
+const nestedItem = css`
+  ${item};
+  flex-direction: column;
+  align-items: stretch;
+`;
+
+const parentRow = css`
+  width: 100%;
+`;
+
+const childRows = css`
+  width: 100%;
+  padding-left: 4rem;
+  background: #f8f9fb;
+  border-top: 0.1rem solid #eeeeee;
+`;
+
+const childRow = css`
+  position: relative;
+  width: 100%;
+
+  &:not(:last-child) {
+    border-bottom: 0.1rem solid #eeeeee;
+  }
+
+  &::before {
+    content: '↳';
+    position: absolute;
+    top: 50%;
+    left: -1rem;
+    transform: translateY(-50%);
+    color: #2d5af0;
+    font-weight: 700;
+  }
+`;
 
 const normalizeSlug = (value?: string): string => {
   return String(value || '')
@@ -69,34 +114,224 @@ const normalizeSlug = (value?: string): string => {
     .replace(/^-|-$/g, '');
 };
 
+const normalizeType = (value?: string): string => {
+  return String(value || '').trim();
+};
+
+const normalizeParentId = (value?: string): string => {
+  return normalizeSlug(value);
+};
+
+const isRootProduct = (product: ProductRenewType): boolean => {
+  return !normalizeParentId(product.parentId);
+};
+
+const getParentOptionValue = (product: ProductRenewType): string => {
+  return normalizeSlug(product.slug) || product.id;
+};
+
 const normalizeProductData = (product: ProductRenewType): ProductRenewType => {
   return {
     ...product,
-    type: String(product.type || '').trim(),
+    type: normalizeType(product.type),
+    parentId: normalizeParentId(product.parentId),
     slug: normalizeSlug(product.slug),
     order: Number(product.order),
   };
 };
 
+const isChildOfProduct = (
+  childProduct: ProductRenewType,
+  parentProduct: ProductRenewType,
+): boolean => {
+  const parentKey = normalizeParentId(childProduct.parentId);
+
+  if (!parentKey) return false;
+
+  return (
+    parentKey === parentProduct.id ||
+    parentKey === normalizeSlug(parentProduct.slug)
+  );
+};
+
+const getChildCount = (
+  products: ProductRenewType[],
+  parentProduct: ProductRenewType,
+): number => {
+  return products.filter(
+    (product) =>
+      normalizeType(product.type) === normalizeType(parentProduct.type) &&
+      isChildOfProduct(product, parentProduct),
+  ).length;
+};
+
+const getChildProducts = (
+  products: ProductRenewType[],
+  parentProduct: ProductRenewType,
+): ProductRenewType[] => {
+  return products
+    .filter(
+      (product) =>
+        normalizeType(product.type) === normalizeType(parentProduct.type) &&
+        isChildOfProduct(product, parentProduct),
+    )
+    .sort((a, b) => a.order - b.order);
+};
+
+const getParentProductList = (
+  products: ProductRenewType[],
+  type: string,
+  excludedId?: string,
+): ProductRenewType[] => {
+  return products
+    .filter(
+      (product) =>
+        product.id !== excludedId &&
+        normalizeType(product.type) === normalizeType(type) &&
+        isRootProduct(product),
+    )
+    .sort((a, b) => a.order - b.order);
+};
+
+const findParentProduct = (
+  products: ProductRenewType[],
+  product: ProductRenewType,
+): ProductRenewType | null => {
+  const parentKey = normalizeParentId(product.parentId);
+
+  if (!parentKey) return null;
+
+  return (
+    products.find(
+      (item) =>
+        item.id !== product.id &&
+        normalizeType(item.type) === normalizeType(product.type) &&
+        isRootProduct(item) &&
+        (item.id === parentKey || normalizeSlug(item.slug) === parentKey),
+    ) || null
+  );
+};
+
+const getScopeParentKey = (
+  products: ProductRenewType[],
+  product: ProductRenewType,
+): string => {
+  const parentProduct = findParentProduct(products, product);
+
+  return parentProduct ? parentProduct.id : '';
+};
+
+type DuplicatedSlugResult = {
+  product: ProductRenewType;
+  duplicatedProduct: ProductRenewType;
+  slug: string;
+  parentProduct: ProductRenewType | null;
+};
+
+type SameSlugAsParentResult = {
+  product: ProductRenewType;
+  parentProduct: ProductRenewType;
+  slug: string;
+};
+
 const findDuplicatedSlugProduct = (
   products: ProductRenewType[],
-): ProductRenewType | null => {
-  const slugMap = new Map<string, string>();
+): DuplicatedSlugResult | null => {
+  const slugMap = new Map<string, ProductRenewType>();
 
   for (const product of products) {
-    const type = String(product.type || '').trim();
+    const type = normalizeType(product.type);
+    const parentKey = getScopeParentKey(products, product);
     const slug = normalizeSlug(product.slug);
 
     if (!type || !slug) continue;
 
-    const key = `${type}__${slug}`;
-    const savedId = slugMap.get(key);
+    const key = `${type}__${parentKey}__${slug}`;
+    const savedProduct = slugMap.get(key);
 
-    if (savedId && savedId !== product.id) {
+    if (savedProduct && savedProduct.id !== product.id) {
+      return {
+        product,
+        duplicatedProduct: savedProduct,
+        slug,
+        parentProduct: findParentProduct(products, product),
+      };
+    }
+
+    slugMap.set(key, product);
+  }
+
+  return null;
+};
+
+const findSameSlugAsParentProduct = (
+  products: ProductRenewType[],
+): SameSlugAsParentResult | null => {
+  for (const product of products) {
+    const parentKey = normalizeParentId(product.parentId);
+    const productSlug = normalizeSlug(product.slug);
+
+    if (!parentKey || !productSlug) continue;
+
+    if (parentKey === productSlug) {
+      const parentProduct = findParentProduct(products, product);
+
+      return {
+        product,
+        parentProduct: parentProduct || product,
+        slug: productSlug,
+      };
+    }
+
+    const parentProduct = findParentProduct(products, product);
+
+    if (!parentProduct) continue;
+
+    const parentSlug = normalizeSlug(parentProduct.slug);
+
+    if (!parentSlug) continue;
+
+    if (productSlug === parentSlug) {
+      return {
+        product,
+        parentProduct,
+        slug: productSlug,
+      };
+    }
+  }
+
+  return null;
+};
+
+const findInvalidParentProduct = (
+  products: ProductRenewType[],
+): ProductRenewType | null => {
+  for (const product of products) {
+    const parentKey = normalizeParentId(product.parentId);
+
+    if (!parentKey) continue;
+
+    const parentProduct = findParentProduct(products, product);
+
+    if (!parentProduct) {
       return product;
     }
 
-    slugMap.set(key, product.id);
+    if (parentProduct.id === product.id) {
+      return product;
+    }
+
+    if (!isRootProduct(parentProduct)) {
+      return product;
+    }
+
+    if (normalizeType(parentProduct.type) !== normalizeType(product.type)) {
+      return product;
+    }
+
+    if (getChildCount(products, product) > 0) {
+      return product;
+    }
   }
 
   return null;
@@ -104,15 +339,18 @@ const findDuplicatedSlugProduct = (
 
 export function AdminProduct({
   initialData,
+  productTypesData,
 }: {
   initialData: ProductRenewType[];
+  productTypesData: ProductTypeRenewType[];
 }): React.ReactNode {
-  const [data, setData] = useState<ProductRenewType[]>(initialData);
+  const [data, setData] = useState<ProductRenewType[]>(
+    [...initialData].sort((a, b) => a.order - b.order),
+  );
   const [changedData, setChangedData] = useState<
     Record<string, ProductRenewType>
   >({});
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
-  const [changedImages, setChangedImages] = useState<Record<string, File>>({});
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [isCreating, setIsCreating] = useState<boolean>(false);
   const [isUpdating, setIsUpdating] = useState<boolean>(false);
@@ -127,13 +365,46 @@ export function AdminProduct({
     useForm<ProductRenewType>();
   const watchedFields = watch();
 
+  const watchedType = normalizeType(watchedFields.type);
+
+  const sortedProductTypes = useMemo(
+    () => [...productTypesData].sort((a, b) => a.order - b.order),
+    [productTypesData],
+  );
+
+  const newParentOptions = useMemo(() => {
+    return getParentProductList(data, watchedType);
+  }, [data, watchedType]);
+
+  const rootData = useMemo(() => {
+    return data
+      .filter((product) => isRootProduct(product))
+      .sort((a, b) => a.order - b.order);
+  }, [data]);
+
+  const visibleData = rootData.slice(
+    currentPage * itemsPerPage,
+    (currentPage + 1) * itemsPerPage,
+  );
+
+  const childCountMap = useMemo(() => {
+    const map = new Map<string, number>();
+
+    data.forEach((product) => {
+      map.set(product.id, getChildCount(data, product));
+    });
+
+    return map;
+  }, [data]);
+
   const isFormFilled = () => {
     return (
       newThumbnailImage &&
       watchedFields.type &&
       watchedFields.name &&
       watchedFields.desc &&
-      watchedFields.order
+      watchedFields.order !== undefined &&
+      watchedFields.order !== null
     );
   };
 
@@ -143,17 +414,12 @@ export function AdminProduct({
     setCheckedItems([]);
   };
 
-  const visibleData = data.slice(
-    currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage,
-  );
-
   const confirmAction = (message: string): boolean => {
     return window.confirm(message);
   };
 
   const handleInputChange = (
-    event: ChangeEvent<HTMLInputElement>,
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
     id: string,
   ) => {
     const { name, value } = event.target;
@@ -168,7 +434,11 @@ export function AdminProduct({
     }
 
     if (name === 'type') {
-      updatedValue = value.trim();
+      updatedValue = normalizeType(value);
+    }
+
+    if (name === 'parentId') {
+      updatedValue = normalizeParentId(value);
     }
 
     if (name === 'slug') {
@@ -176,9 +446,11 @@ export function AdminProduct({
     }
 
     const currentData = changedData[id] || originalItem;
+
     const updatedData = {
       ...currentData,
       [name]: updatedValue,
+      ...(name === 'type' ? { parentId: '' } : {}),
     } as ProductRenewType;
 
     if (isEqual(updatedData, originalItem)) {
@@ -260,6 +532,8 @@ export function AdminProduct({
         (item): item is { id: string; data: ProductRenewType } => item !== null,
       );
 
+    if (preparedUpdates.length === 0) return;
+
     const nextData = data.map((item) => {
       const changedItem = preparedUpdates.find(
         (updatedItem) => updatedItem.id === item.id,
@@ -268,11 +542,29 @@ export function AdminProduct({
       return changedItem ? changedItem.data : item;
     });
 
-    const duplicatedSlugProduct = findDuplicatedSlugProduct(nextData);
+    const sameSlugAsParentProduct = findSameSlugAsParentProduct(nextData);
 
-    if (duplicatedSlugProduct) {
+    if (sameSlugAsParentProduct) {
       toast.error(
-        `"${duplicatedSlugProduct.name}"의 URL 주소값이 같은 타입 안에서 중복됩니다.`,
+        `"${sameSlugAsParentProduct.product.name}"의 URL은 이미 있어요.\n다른 URL로 바꿔주세요.`,
+      );
+      return;
+    }
+
+    const invalidParentProduct = findInvalidParentProduct(nextData);
+
+    if (invalidParentProduct) {
+      toast.error(
+        `"${invalidParentProduct.name}"의 상위 제품이 없어요.\n상위 제품을 다시 선택해주세요.`,
+      );
+      return;
+    }
+
+    const duplicatedSlugResult = findDuplicatedSlugProduct(nextData);
+
+    if (duplicatedSlugResult) {
+      toast.error(
+        `"${duplicatedSlugResult.product.name}"의 URL은 이미 있어요.\n다른 URL로 바꿔주세요.`,
       );
       return;
     }
@@ -347,6 +639,29 @@ export function AdminProduct({
   const handleDeleteClick = async () => {
     if (isDeleting) return;
 
+    const selectedSet = new Set(checkedItems);
+
+    const remainingChild = data.find((product) => {
+      const parentKey = normalizeParentId(product.parentId);
+
+      if (!parentKey) return false;
+
+      const parentProduct = data.find(
+        (item) =>
+          selectedSet.has(item.id) &&
+          (item.id === parentKey || normalizeSlug(item.slug) === parentKey),
+      );
+
+      return !!parentProduct && !selectedSet.has(product.id);
+    });
+
+    if (remainingChild) {
+      toast.error(
+        `"${remainingChild.name}"의 상위 제품이 함께 삭제됩니다. 하위 제품도 같이 선택하거나 먼저 이동해주세요.`,
+      );
+      return;
+    }
+
     const confirmation = window.confirm('선택하신 데이터를 지우시겠습니까?');
     if (!confirmation) return;
 
@@ -377,15 +692,18 @@ export function AdminProduct({
       const newData = data.filter((item) => !checkedItems.includes(item.id));
       setData(newData);
 
-      const newTotalPages = Math.ceil(newData.length / itemsPerPage);
+      const newTotalPages = Math.ceil(
+        newData.filter((product) => isRootProduct(product)).length /
+          itemsPerPage,
+      );
 
       if (currentPage >= newTotalPages) {
-        setCurrentPage(newTotalPages - 1);
+        setCurrentPage(Math.max(newTotalPages - 1, 0));
       }
 
       setCheckedItems([]);
       toast.success('데이터 삭제 완료.');
-    } catch (error) {
+    } catch (_error) {
       toast.error('데이터 삭제 실패.');
     } finally {
       setIsDeleting(false);
@@ -426,28 +744,6 @@ export function AdminProduct({
     }
   };
 
-  const handleImgChange = (
-    event: ChangeEvent<HTMLInputElement>,
-    id: string,
-  ) => {
-    const file = event.target.files?.[0];
-    const originalItem = data.find((d) => d.id === id);
-
-    if (file && originalItem) {
-      const imageUrl = URL.createObjectURL(file);
-
-      setChangedImages((prev) => ({ ...prev, [id]: file }));
-      setChangedData((prev) => ({
-        ...prev,
-        [id]: {
-          ...originalItem,
-          ...prev[id],
-          imgUrl: imageUrl,
-        },
-      }));
-    }
-  };
-
   const handleNewThumbnailChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
@@ -480,32 +776,67 @@ export function AdminProduct({
         return;
       }
 
-      const normalizedType = String(formData.type || '').trim();
+      const normalizedType = normalizeType(formData.type);
+      const normalizedParentId = normalizeParentId(formData.parentId);
       const normalizedSlug = normalizeSlug(formData.slug);
 
-      const isDuplicatedSlug =
-        normalizedSlug &&
-        data.some(
+      if (!normalizedType) {
+        toast.error('제품구분을 선택해주세요.');
+        return;
+      }
+
+      if (normalizedParentId) {
+        const parentProduct = data.find(
           (item) =>
-            String(item.type || '').trim() === normalizedType &&
-            normalizeSlug(item.slug) === normalizedSlug,
+            normalizeType(item.type) === normalizedType &&
+            isRootProduct(item) &&
+            (item.id === normalizedParentId ||
+              normalizeSlug(item.slug) === normalizedParentId),
         );
 
-      if (isDuplicatedSlug) {
-        toast.error('같은 타입 안에 동일한 URL 주소값이 이미 있습니다.');
+        if (!parentProduct) {
+          toast.error('상위 제품이 없어요.\n상위 제품을 다시 선택해주세요.');
+          return;
+        }
+      }
+
+      const preparedNewData: ProductRenewType = {
+        ...formData,
+        id: uuidv4(),
+        type: normalizedType,
+        parentId: normalizedParentId,
+        slug: normalizedSlug,
+        order: Number(formData.order),
+        createdAt: dayjs().toISOString(),
+        updatedAt: dayjs().toISOString(),
+        thumbnailUrl: '',
+      };
+
+      const nextData = [...data, preparedNewData];
+
+      const sameSlugAsParentProduct = findSameSlugAsParentProduct(nextData);
+
+      if (sameSlugAsParentProduct) {
+        toast.error(
+          `"${sameSlugAsParentProduct.product.name}"의 URL은 이미 있어요.\n다른 URL로 바꿔주세요.`,
+        );
+        return;
+      }
+
+      const duplicatedSlugResult = findDuplicatedSlugProduct(nextData);
+
+      if (duplicatedSlugResult) {
+        toast.error(
+          `"${duplicatedSlugResult.product.name}"의 URL은 이미 있어요.\n다른 URL로 바꿔주세요.`,
+        );
         return;
       }
 
       const thumbnailUrl = await uploadImageToStorage(newThumbnailImage);
-      const id = uuidv4();
       const now = dayjs().toISOString();
 
       const newData: ProductRenewType = {
-        ...formData,
-        id,
-        type: normalizedType,
-        slug: normalizedSlug,
-        order: Number(formData.order),
+        ...preparedNewData,
         createdAt: now,
         updatedAt: now,
         thumbnailUrl,
@@ -564,10 +895,26 @@ export function AdminProduct({
               css={hiddenInput}
             />
 
-            <input
-              {...register('type', { required: true })}
-              placeholder="타입"
-            />
+            <select {...register('type', { required: true })} css={selectInput}>
+              <option value="">제품구분 선택</option>
+              {sortedProductTypes.map((productType) => (
+                <option key={productType.id} value={productType.type}>
+                  {productType.title}
+                </option>
+              ))}
+            </select>
+
+            <select {...register('parentId')} css={selectInput}>
+              <option value="">상위 제품 없음</option>
+              {newParentOptions.map((parentProduct) => (
+                <option
+                  key={parentProduct.id}
+                  value={getParentOptionValue(parentProduct)}
+                >
+                  {parentProduct.name}
+                </option>
+              ))}
+            </select>
 
             <input
               {...register('slug')}
@@ -651,7 +998,8 @@ export function AdminProduct({
             <span></span>
             <span></span>
             <span>썸네일</span>
-            <span css={alignLeftLabel}>타입</span>
+            <span css={alignLeftLabel}>제품구분</span>
+            <span css={alignLeftLabel}>상위 제품</span>
             <span css={alignLeftLabel}>URL 주소값</span>
             <span css={alignLeftLabel}>이름</span>
             <span css={alignLeftLabel}>설명</span>
@@ -660,101 +1008,323 @@ export function AdminProduct({
           </Grid>
         </div>
 
-        <ul css={items}>
-          {visibleData.map((product, index) => (
-            <li
-              key={product.id}
-              css={css`
-                ${item};
-                ${changedData[product.id] ? activeItem : ''}
-              `}
-            >
-              <Grid template={tableTemplate}>
-                <input
-                  type="checkbox"
-                  checked={checkedItems.includes(product.id)}
-                  onChange={(event) =>
-                    handleCheckboxChange(product.id, event.target.checked)
-                  }
-                  css={checkbox}
-                />
+        <ul
+          css={css`
+            ${items};
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 100%;
+          `}
+        >
+          {visibleData.map((product, index) => {
+            const currentProduct = changedData[product.id] || product;
+            const currentType = normalizeType(currentProduct.type);
+            const currentParentId = normalizeParentId(currentProduct.parentId);
+            const hasChildren = (childCountMap.get(product.id) || 0) > 0;
+            const parentOptions = getParentProductList(
+              data,
+              currentType,
+              product.id,
+            );
+            const children = getChildProducts(data, product);
 
-                <span>{currentPage * itemsPerPage + index + 1}.</span>
+            return (
+              <li
+                key={product.id}
+                css={css`
+                  ${nestedItem};
+                  ${changedData[product.id] ? activeItem : ''}
+                `}
+              >
+                <div css={parentRow}>
+                  <Grid template={tableTemplate} useLargePadding>
+                    <input
+                      type="checkbox"
+                      checked={checkedItems.includes(product.id)}
+                      onChange={(event) =>
+                        handleCheckboxChange(product.id, event.target.checked)
+                      }
+                      css={checkbox}
+                    />
 
-                <label
-                  htmlFor={`thumbnail-image-${product.id}`}
-                  css={label}
-                  style={{
-                    background: `${
-                      changedData[product.id]?.thumbnailUrl ||
-                      product.thumbnailUrl
-                        ? `url(${
-                            changedData[product.id]?.thumbnailUrl ||
-                            product.thumbnailUrl
-                          }) no-repeat center center/contain`
-                        : '#EEEEEE'
-                    }`,
-                  }}
-                />
-                <input
-                  id={`thumbnail-image-${product.id}`}
-                  type="file"
-                  onChange={(event) => handleThumbnailChange(event, product.id)}
-                  css={hiddenInput}
-                />
+                    <span>{currentPage * itemsPerPage + index + 1}.</span>
 
-                <input
-                  type="text"
-                  name="type"
-                  defaultValue={product.type}
-                  onChange={(event) => handleInputChange(event, product.id)}
-                  css={alignLeftInput}
-                />
+                    <label
+                      htmlFor={`thumbnail-image-${product.id}`}
+                      css={label}
+                      style={{
+                        background: `${
+                          changedData[product.id]?.thumbnailUrl ||
+                          product.thumbnailUrl
+                            ? `url(${
+                                changedData[product.id]?.thumbnailUrl ||
+                                product.thumbnailUrl
+                              }) no-repeat center center/contain`
+                            : '#EEEEEE'
+                        }`,
+                      }}
+                    />
+                    <input
+                      id={`thumbnail-image-${product.id}`}
+                      type="file"
+                      onChange={(event) =>
+                        handleThumbnailChange(event, product.id)
+                      }
+                      css={hiddenInput}
+                    />
 
-                <input
-                  type="text"
-                  name="slug"
-                  defaultValue={product.slug || ''}
-                  placeholder="예: smt-t266"
-                  onChange={(event) => handleInputChange(event, product.id)}
-                  css={alignLeftInput}
-                />
+                    <select
+                      name="type"
+                      value={currentType}
+                      onChange={(event) => handleInputChange(event, product.id)}
+                      css={selectInput}
+                      disabled={hasChildren}
+                      title={
+                        hasChildren
+                          ? '하위 제품이 있는 항목은 제품구분을 변경할 수 없습니다.'
+                          : ''
+                      }
+                    >
+                      <option value="">제품구분 선택</option>
+                      {sortedProductTypes.map((productType) => (
+                        <option key={productType.id} value={productType.type}>
+                          {productType.title}
+                        </option>
+                      ))}
+                    </select>
 
-                <input
-                  type="text"
-                  name="name"
-                  defaultValue={product.name}
-                  onChange={(event) => handleInputChange(event, product.id)}
-                  css={alignLeftInput}
-                />
+                    <select
+                      name="parentId"
+                      value={currentParentId}
+                      onChange={(event) => handleInputChange(event, product.id)}
+                      css={selectInput}
+                      disabled={hasChildren}
+                      title={
+                        hasChildren
+                          ? '하위 제품이 있는 항목은 상위 제품을 지정할 수 없습니다.'
+                          : ''
+                      }
+                    >
+                      <option value="">상위 제품 없음</option>
+                      {parentOptions.map((parentProduct) => (
+                        <option
+                          key={parentProduct.id}
+                          value={getParentOptionValue(parentProduct)}
+                        >
+                          {parentProduct.name}
+                        </option>
+                      ))}
+                    </select>
 
-                <input
-                  type="text"
-                  name="desc"
-                  defaultValue={product.desc}
-                  onChange={(event) => handleInputChange(event, product.id)}
-                  css={alignLeftInput}
-                />
+                    <input
+                      type="text"
+                      name="slug"
+                      defaultValue={product.slug || ''}
+                      placeholder="예: smt-t266"
+                      onChange={(event) => handleInputChange(event, product.id)}
+                      css={alignLeftInput}
+                    />
 
-                <Link href={`/admin/product/${product.id}`} css={linkButton}>
-                  <span>상세 페이지 수정</span>
-                </Link>
+                    <input
+                      type="text"
+                      name="name"
+                      defaultValue={product.name}
+                      onChange={(event) => handleInputChange(event, product.id)}
+                      css={alignLeftInput}
+                    />
 
-                <input
-                  type="number"
-                  name="order"
-                  defaultValue={product.order}
-                  onChange={(event) => handleInputChange(event, product.id)}
-                />
-              </Grid>
-            </li>
-          ))}
+                    <input
+                      type="text"
+                      name="desc"
+                      defaultValue={product.desc}
+                      onChange={(event) => handleInputChange(event, product.id)}
+                      css={alignLeftInput}
+                    />
+
+                    <Link
+                      href={`/admin/product/${product.id}`}
+                      css={linkButton}
+                    >
+                      <span>상세 페이지 수정</span>
+                    </Link>
+
+                    <input
+                      type="number"
+                      name="order"
+                      defaultValue={product.order}
+                      onChange={(event) => handleInputChange(event, product.id)}
+                    />
+                  </Grid>
+                </div>
+
+                {children.length > 0 && (
+                  <div css={childRows}>
+                    {children.map((childProduct, childIndex) => {
+                      const currentChildProduct =
+                        changedData[childProduct.id] || childProduct;
+                      const currentChildType = normalizeType(
+                        currentChildProduct.type,
+                      );
+                      const currentChildParentId = normalizeParentId(
+                        currentChildProduct.parentId,
+                      );
+                      const childParentOptions = getParentProductList(
+                        data,
+                        currentChildType,
+                        childProduct.id,
+                      );
+
+                      return (
+                        <div
+                          key={childProduct.id}
+                          css={css`
+                            ${childRow};
+                            ${changedData[childProduct.id] ? activeItem : ''}
+                          `}
+                        >
+                          <Grid template={tableTemplate} useLargePadding>
+                            <input
+                              type="checkbox"
+                              checked={checkedItems.includes(childProduct.id)}
+                              onChange={(event) =>
+                                handleCheckboxChange(
+                                  childProduct.id,
+                                  event.target.checked,
+                                )
+                              }
+                              css={checkbox}
+                            />
+
+                            <span>
+                              {currentPage * itemsPerPage + index + 1}-
+                              {childIndex + 1}.
+                            </span>
+
+                            <label
+                              htmlFor={`thumbnail-image-${childProduct.id}`}
+                              css={label}
+                              style={{
+                                background: `${
+                                  changedData[childProduct.id]?.thumbnailUrl ||
+                                  childProduct.thumbnailUrl
+                                    ? `url(${
+                                        changedData[childProduct.id]
+                                          ?.thumbnailUrl ||
+                                        childProduct.thumbnailUrl
+                                      }) no-repeat center center/contain`
+                                    : '#EEEEEE'
+                                }`,
+                              }}
+                            />
+                            <input
+                              id={`thumbnail-image-${childProduct.id}`}
+                              type="file"
+                              onChange={(event) =>
+                                handleThumbnailChange(event, childProduct.id)
+                              }
+                              css={hiddenInput}
+                            />
+
+                            <select
+                              name="type"
+                              value={currentChildType}
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                              css={selectInput}
+                            >
+                              <option value="">제품구분 선택</option>
+                              {sortedProductTypes.map((productType) => (
+                                <option
+                                  key={productType.id}
+                                  value={productType.type}
+                                >
+                                  {productType.title}
+                                </option>
+                              ))}
+                            </select>
+
+                            <select
+                              name="parentId"
+                              value={currentChildParentId}
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                              css={selectInput}
+                            >
+                              <option value="">상위 제품 없음</option>
+                              {childParentOptions.map((parentProduct) => (
+                                <option
+                                  key={parentProduct.id}
+                                  value={getParentOptionValue(parentProduct)}
+                                >
+                                  {parentProduct.name}
+                                </option>
+                              ))}
+                            </select>
+
+                            <input
+                              type="text"
+                              name="slug"
+                              defaultValue={childProduct.slug || ''}
+                              placeholder="예: delivery"
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                              css={alignLeftInput}
+                            />
+
+                            <input
+                              type="text"
+                              name="name"
+                              defaultValue={childProduct.name}
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                              css={alignLeftInput}
+                            />
+
+                            <input
+                              type="text"
+                              name="desc"
+                              defaultValue={childProduct.desc}
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                              css={alignLeftInput}
+                            />
+
+                            <Link
+                              href={`/admin/product/${childProduct.id}`}
+                              css={linkButton}
+                            >
+                              <span>상세 페이지 수정</span>
+                            </Link>
+
+                            <input
+                              type="number"
+                              name="order"
+                              defaultValue={childProduct.order}
+                              onChange={(event) =>
+                                handleInputChange(event, childProduct.id)
+                              }
+                            />
+                          </Grid>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
 
-      {data.length > itemsPerPage && (
+      {rootData.length > itemsPerPage && (
         <Pagination
-          totalPages={Math.ceil(data.length / itemsPerPage)}
+          totalPages={Math.ceil(rootData.length / itemsPerPage)}
           currentPage={currentPage}
           onPageChange={handlePaginationChange}
         />

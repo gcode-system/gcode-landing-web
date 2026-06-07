@@ -67,6 +67,11 @@ export const adminPages: AdminPageTypes[] = [
         title: '🏢 BK소개',
       },
       {
+        id: 'productTypes',
+        url: '/admin/product-type',
+        title: '🗂️ 제품구분',
+      },
+      {
         id: 'products',
         url: '/admin/product',
         title: '💡 제품소개',

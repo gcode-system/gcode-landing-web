@@ -53,6 +53,73 @@ export const activeTypeButton = css`
   }
 `;
 
+export const categoryInfo = css`
+  margin-top: 1.8vw;
+  padding: 2vw;
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  border-radius: 1.6rem;
+  background: #f7f8fc;
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 4vw;
+    padding: 5vw;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3vw;
+  }
+`;
+
+export const categoryBackButton = css`
+  flex-shrink: 0;
+  padding: 1.4rem 2.4rem;
+  border: 0.1rem solid #2d5af0;
+  border-radius: 20rem;
+  background: #ffffff;
+  transition: all 0.15s ease;
+
+  span {
+    color: #2d5af0;
+    font-weight: 500;
+    font-size: max(1.4rem, 0.85vw);
+  }
+
+  &:hover {
+    transform: scale(0.975);
+    opacity: 0.75;
+  }
+
+  @media ${breakPoints.lgDown} {
+    &:hover {
+      transform: unset;
+      opacity: unset;
+    }
+  }
+`;
+
+export const categoryTitle = css`
+  h2 {
+    text-align: left;
+    font-weight: 600;
+    font-size: max(2.2rem, 1.5vw);
+  }
+
+  p {
+    margin-top: 0.5vw;
+    text-align: left;
+    line-height: 140%;
+    font-size: max(1.5rem, 1vw);
+    color: #555555;
+  }
+
+  @media ${breakPoints.lgDown} {
+    p {
+      margin-top: 1.5vw;
+    }
+  }
+`;
+
 export const items = css`
   margin-top: 1.8vw;
   display: grid;
@@ -99,6 +166,7 @@ export const item = css`
   }
 
   p {
+    word-break: keep-all;
     margin-top: 0.7vw;
     text-align: left;
     line-height: 140%;
@@ -120,6 +188,21 @@ export const item = css`
     p {
       margin-top: 2.5vw;
     }
+  }
+`;
+
+export const childBadge = css`
+  width: fit-content;
+  margin-top: 1.4vw;
+  padding: 1rem 2rem;
+  border-radius: 20rem;
+  background: #2d5af0;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: max(1.5rem, 0.75vw);
+
+  @media ${breakPoints.lgDown} {
+    margin-top: 3vw;
   }
 `;
 

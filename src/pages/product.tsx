@@ -1,6 +1,8 @@
 import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
+import { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { getTitleData } from '@application/firebase/services/common';
 import { getProductsData } from '@application/firebase/services/product';
+import { getProductTypesData } from '@application/firebase/services/productType';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import { TitleType } from '@infrastructure/dtos/common';
 import { Product } from '@presentation/features/product';
@@ -14,9 +16,11 @@ import { useSetRecoilState } from 'recoil';
 export default function ProductPage({
   titleData,
   productsData,
+  productTypesData,
 }: {
   titleData: TitleType;
   productsData: ProductRenewType[];
+  productTypesData: ProductTypeRenewType[];
 }) {
   const router = useRouter();
   const { type } = router.query;
@@ -34,21 +38,28 @@ export default function ProductPage({
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 
-      <Product type={validatedType} title={titleData} data={productsData} />
+      <Product
+        type={validatedType}
+        title={titleData}
+        data={productsData}
+        productTypesData={productTypesData}
+      />
     </BaseLayout>
   );
 }
 
-export const getServerSideProps: GetServerSideProps = async (_context) => {
-  const [titleData, productsData] = await Promise.all([
+export const getServerSideProps: GetServerSideProps = async () => {
+  const [titleData, productsData, productTypesData] = await Promise.all([
     getTitleData('product'),
     getProductsData(),
+    getProductTypesData(),
   ]);
 
   return {
     props: {
       titleData,
       productsData,
+      productTypesData,
     },
   };
 };

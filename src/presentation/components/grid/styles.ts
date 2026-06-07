@@ -11,3 +11,7 @@ export const grid = css`
 export const paddingGrid = css`
   padding: 0 2.4rem;
 `;
+
+export const largePaddingGrid = css`
+  padding: 2.4rem 2.4rem;
+`;
