@@ -1,11 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { css } from '@emotion/react';
-import { toast } from 'react-toastify';
 import dayjs from 'dayjs';
-import { v4 as uuidv4 } from 'uuid';
-import { ChevronLeft } from 'lucide-react';
 import {
   collection,
   getDocs,
@@ -19,12 +13,19 @@ import {
   ref,
   uploadBytes,
 } from 'firebase/storage';
+import { ChevronLeft } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useMemo, useState } from 'react';
+import { BeatLoader } from 'react-spinners';
+import { toast } from 'react-toastify';
+import { v4 as uuidv4 } from 'uuid';
 
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
 import { ProductRenewType } from '@infrastructure/dtos/product_renew';
 import { CollectionEnum } from '@infrastructure/enums/collections';
-import { firebaseDB, firebaseStorage } from 'initFirebase';
 import { container } from '@presentation/assets/styles/common';
+import { firebaseDB, firebaseStorage } from 'initFirebase';
 
 /**
  * ES5 타겟에서도 안전한 img src 추출 유틸
@@ -148,6 +149,17 @@ export function AdminProductDetail({
 
     setIsSaving(true);
 
+    /**
+     * 저장 로직이 시작되기 전에 spinner가 먼저 화면에 렌더링될 시간을 줌
+     */
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          resolve();
+        }, 0);
+      });
+    });
+
     try {
       /**
        * 1. data:image → Firebase Storage 업로드 후 URL 치환
@@ -229,6 +241,7 @@ export function AdminProductDetail({
       toast.success('상세페이지 내용이 수정되었습니다.');
       router.push('/admin/product');
     } catch (error) {
+      toast.error('상세페이지 수정 중 오류가 발생했습니다.');
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -245,8 +258,17 @@ export function AdminProductDetail({
           <h1>{data.name}</h1>
         </section>
 
-        <button onClick={handleSave} disabled={!isDirty || isSaving}>
-          저장하기
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={!isDirty || isSaving}
+          data-saving={isSaving}
+        >
+          {isSaving ? (
+            <BeatLoader margin={2.2} size={5} color="#ffffff" />
+          ) : (
+            '저장하기'
+          )}
         </button>
       </div>
 
@@ -273,10 +295,24 @@ export const editorHeader = css`
 
   button {
     padding: 0 2.4rem;
+    min-width: 10rem;
     height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: #2d5af0;
     font-size: max(1.5rem, 0.6vw);
     border-radius: 0.5rem;
     color: #ffffff;
+
+    &:disabled {
+      background: #eeeeee;
+      cursor: not-allowed;
+    }
+
+    &:disabled[data-saving='true'] {
+      background: #2d5af0;
+      cursor: wait;
+    }
   }
 `;
