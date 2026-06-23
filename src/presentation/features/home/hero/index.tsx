@@ -1,22 +1,18 @@
-import { useState, useEffect, useRef } from 'react';
-import localFont from 'next/font/local';
-import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
-import { useLenis } from '@studio-freight/react-lenis';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
-import { css } from '@emotion/react';
-import { useRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { useDeviceSize } from '@presentation/utils/useDeviceSize';
+import { css } from '@emotion/react';
 import {
   introMaskHeight,
   mobileIntroScaleUpSize,
 } from '@presentation/assets/styles/variables';
 import { TmonMonsori } from '@presentation/utils/font';
-import { SlideInUpText } from '@presentation/components/slideInUpText';
-import { Inner } from '@presentation/components/inner';
+import { useDeviceSize } from '@presentation/utils/useDeviceSize';
+import { useLenis } from '@studio-freight/react-lenis';
+import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useRecoilState } from 'recoil';
+import { Autoplay } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 import {
-  blend,
   chevron,
   container,
   content,
@@ -27,8 +23,6 @@ import {
   maskSvg,
   message,
   messages,
-  slogan,
-  videoBackground,
   zIndexMaxContainer,
 } from './styles';
 
@@ -191,11 +185,17 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
   };
 
   useEffect(() => {
+    if (!lenis) return;
+
     if (!isEndedIntroMotion) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
+      lenis.stop();
+      return;
     }
+
+    requestAnimationFrame(() => {
+      lenis.resize();
+      lenis.start();
+    });
   }, [isEndedIntroMotion, lenis]);
 
   if (!isClient) {

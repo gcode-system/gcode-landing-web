@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/router';
-import useDetectScroll from '@smakss/react-scroll-direction';
-import { Divide } from 'hamburger-react';
-import { isDesktop } from 'react-device-detect';
-import { css } from '@emotion/react';
-import { useRecoilState, useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { Logo } from '@presentation/components/logo';
+import { css } from '@emotion/react';
 import { Inner } from '@presentation/components/inner';
+import { Logo } from '@presentation/components/logo';
 import { DesktopNavs } from '@presentation/components/nav/desktop';
+import useDetectScroll from '@smakss/react-scroll-direction';
+import { Divide } from 'hamburger-react';
+import { useRouter } from 'next/router';
+import { useEffect, useMemo, useState } from 'react';
+import { isDesktop } from 'react-device-detect';
+import { useRecoilState, useRecoilValue } from 'recoil';
 import {
   activeMobileTelButton,
   appearContainer,
@@ -32,20 +32,14 @@ export function Header(): React.ReactNode {
   const isMainPage = router.pathname === '/';
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      if (isHamburgerOpen) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = '';
-      }
-    }
+    const shouldLockScroll = !isEndedIntroMotion || isHamburgerOpen;
+
+    document.body.style.overflow = shouldLockScroll ? 'hidden' : '';
 
     return () => {
-      if (typeof window !== 'undefined') {
-        document.body.style.overflow = '';
-      }
+      document.body.style.overflow = '';
     };
-  }, [isHamburgerOpen]);
+  }, [isEndedIntroMotion, isHamburgerOpen]);
 
   const handleMouseEnter = () => {
     if (isDesktop) {

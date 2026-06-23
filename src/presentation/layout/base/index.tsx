@@ -1,14 +1,13 @@
-import { useEffect } from 'react';
-import { useRecoilValue } from 'recoil';
-import { ReactLenis } from '@studio-freight/react-lenis';
-import { css } from '@emotion/react';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { Header } from '@presentation/components/header';
-import { MobileNavs } from '@presentation/components/nav/mobile';
+import { css } from '@emotion/react';
 import { FloatingMenu } from '@presentation/components/floatingMenu';
 import { Footer } from '@presentation/components/footer';
-import { BaseLayoutProps } from './types';
+import { Header } from '@presentation/components/header';
+import { MobileNavs } from '@presentation/components/nav/mobile';
+import { ReactLenis } from '@studio-freight/react-lenis';
+import { useEffect } from 'react';
+import { useRecoilValue } from 'recoil';
 import {
   container,
   main,
@@ -16,6 +15,7 @@ import {
   widthPaddingHorizontal,
   widthPaddingVertical,
 } from './styles';
+import { BaseLayoutProps } from './types';
 
 const lenisOptions = {
   lerp: 0.1,
