@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/router';
+import { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
 import { css } from '@emotion/react';
 import { TitleType } from '@infrastructure/dtos/common';
-import { ProgramTypes } from '@infrastructure/dtos/program';
-import { Title } from '@presentation/components/title';
-import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Empty } from '@presentation/components/empty';
+import { FadeInContent } from '@presentation/components/fadeInContent';
+import { Title } from '@presentation/components/title';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useEffect, useMemo, useState } from 'react';
 import {
   activeTypeButton,
   container,
@@ -22,7 +22,7 @@ export function Program({
 }: {
   type: string;
   title: TitleType;
-  data: ProgramTypes[];
+  data: ProgramRenewTypes[];
 }): React.ReactNode {
   const router = useRouter();
   const { type: queryType } = router.query;
@@ -35,9 +35,16 @@ export function Program({
     }
   }, [queryType]);
 
-  const sortedData = data.sort((a, b) => a.order - b.order);
+  const sortedData = useMemo(
+    () => [...data].sort((a, b) => a.order - b.order),
+    [data],
+  );
 
-  const uniqueTypes = Array.from(new Set(data.map((d) => d.type)));
+  const uniqueTypes = useMemo(
+    () => Array.from(new Set(sortedData.map((d) => d.type))),
+    [sortedData],
+  );
+
   const filteredData = sortedData.filter((d) => activeTypes.includes(d.type));
 
   return (
@@ -73,9 +80,13 @@ export function Program({
           </div>
         )}
 
-        {filteredData.length > 0 ? (
+        {filteredData.length > 0 && filteredData[0].content ? (
           <div css={content}>
-            <img src={filteredData[0].imgUrl} alt="image" />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: filteredData[0].content,
+              }}
+            />
           </div>
         ) : (
           <Empty message="😭 등록된 제품이 없습니다." />

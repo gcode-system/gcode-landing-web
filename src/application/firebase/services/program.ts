@@ -1,10 +1,10 @@
-import { firebaseAdminDB } from 'initFirebaseAdmin';
 import { ProgramTypes } from '@infrastructure/dtos/program';
 import { CollectionEnum } from '@infrastructure/enums/collections';
+import { firebaseAdminDB } from 'initFirebaseAdmin';
 
 export async function getProgramsData(): Promise<ProgramTypes[]> {
   const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.PROGRAMS)
+    .collection(CollectionEnum.PROGRAMS_RENEW)
     .orderBy('order', 'asc')
     .get();
 
