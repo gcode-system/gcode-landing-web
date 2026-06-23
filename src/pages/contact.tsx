@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
-import { GetServerSideProps } from 'next';
-import { useSetRecoilState } from 'recoil';
 import { getTitleData } from '@application/firebase/services/common';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import { TitleType } from '@infrastructure/dtos/common';
-import { BaseLayout } from '@presentation/layout/base';
 import { Contact } from '@presentation/features/contact';
+import { BaseLayout } from '@presentation/layout/base';
+import { GetServerSideProps } from 'next';
 import Head from 'next/head';
+import { useEffect } from 'react';
+import { useSetRecoilState } from 'recoil';
 
 export default function ContactPage({ titleData }: { titleData: TitleType }) {
   const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
