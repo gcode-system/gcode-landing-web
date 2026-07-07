@@ -88,7 +88,7 @@ export function Solution({
   return (
     <div css={container}>
       <SectionTitle
-        title="BK시스템 소개"
+        title="부경포스넷 소개"
         desc_1="매년 오르는 인건비와 운영비를"
         desc_2="절감하는 제품의 탁월한 선택은 바로 여기"
         href="/introduction"

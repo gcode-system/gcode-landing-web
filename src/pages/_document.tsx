@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html lang="ko">
       <Head>
-        <meta property="og:title" content="부산. 경남1등. BK시스템" />
+        <meta property="og:title" content="부울경 사장님들의 압도적인 선택!" />
         <meta
           property="og:description"
           content="POS. 카드기. 테이블오더 전문기업"

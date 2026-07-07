@@ -335,8 +335,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
             >
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`비지니스 파트너의 `}</span>
-                  <span>{`확실한 선택,`}</span>
+                  <span>{`부.울.경 사장님들의 `}</span>
+                  <span>{`압도적인 선택!`}</span>
                 </motion.div>
               </li>
               <li css={message}>
@@ -344,8 +344,8 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                   <span>
                     <b
                       className={`${TmonMonsori.className} logo_bk`}
-                    >{`BK시스템`}</b>
-                    은
+                    >{`스마트order`}</b>
+                    .
                   </span>
 
                   <div css={fluidMessage}>
@@ -357,13 +357,13 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                     >
                       <span />
                     </motion.div>
-                    <span>{`지불, 결제 시스템의`}</span>
+                    <span>{`결제 시스템의`}</span>
                   </div>
                 </motion.div>
               </li>
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`든든한 파트너가 `}</span>
+                  <span>{`가장 가까운 파트너가 `}</span>
                   <span>{`되겠습니다.`}</span>
                 </motion.div>
               </li>

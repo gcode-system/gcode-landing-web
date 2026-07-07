@@ -3,8 +3,8 @@ import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: relative;
-  height: min(max(4.6rem, 2.35vw), 52.5%);
-  aspect-ratio: 1.2631578947 / 1;
+  height: min(max(4.2rem, 3vw), 50%);
+  aspect-ratio: 360 / 131;
 
   a {
     display: inline-block;

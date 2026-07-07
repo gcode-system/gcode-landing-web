@@ -15,7 +15,7 @@ export default function PolicyPage() {
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>BK시스템 | 서비스 이용약관</title>
+        <title>부경포스넷 | 서비스 이용약관</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

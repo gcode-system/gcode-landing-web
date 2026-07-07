@@ -26,7 +26,7 @@ export function Footer(): React.ReactNode {
     >
       <div css={company}>
         <div css={logo}>
-          <img src={'/logo_white.png'} />
+          <img src={'/logo.png'} />
         </div>
 
         <div css={tel}>

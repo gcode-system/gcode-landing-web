@@ -36,7 +36,7 @@ export function Partner({
       <h1 css={title}>
         {'소형 매장부터 대형 프렌차이즈까지'}
         <br />
-        <span className={TmonMonsori.className}>BK시스템</span>
+        <span className={TmonMonsori.className}>부경포스넷</span>
         {'과 함께하는 브랜드'}
       </h1>
       <div css={items}>{rows}</div>

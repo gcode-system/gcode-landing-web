@@ -35,7 +35,7 @@ export function Introduction({
             pageTitle={introductionTitle.pageTitle}
             title_1={introductionTitle.title_1}
             // title_2={introductionTitle.title_2}
-            title_2={'BK시스템을 소개합니다.'}
+            title_2={'부경포스넷을 소개합니다.'}
           />
         )}
 

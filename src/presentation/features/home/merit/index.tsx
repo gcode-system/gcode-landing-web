@@ -23,7 +23,7 @@ export function Merit({
       <Slide
         title={
           <h1>
-            👍 <span className={TmonMonsori.className}>BK시스템</span>의 장점
+            👍 <span className={TmonMonsori.className}>부경포스넷</span>의 장점
           </h1>
         }
         dataLength={data.length}

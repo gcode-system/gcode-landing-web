@@ -77,10 +77,6 @@ export const scrollTopContainer = css`
       rgba(0, 0, 0, 0) 100%
     );
   }
-
-  img {
-    filter: brightness(10);
-  }
 `;
 
 export const mobileImageFilterUnsetContainer = css`
