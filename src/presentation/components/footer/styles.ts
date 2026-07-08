@@ -79,6 +79,9 @@ export const tel = css`
     grid-template-columns: 1fr 1fr;
      */
 
+    /*
+    */
+
     a {
       gap: 0.6rem;
     }
