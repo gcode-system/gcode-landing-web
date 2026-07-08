@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useScroll } from 'framer-motion';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
 // import { useLenis } from '@studio-freight/react-lenis';
 import { HomeSolutionType } from '@infrastructure/dtos/home';
 import { SectionTitle } from '@presentation/components/sectionTitle';
@@ -88,9 +88,9 @@ export function Solution({
   return (
     <div css={container}>
       <SectionTitle
-        title="부경포스넷 소개"
-        desc_1="매년 오르는 인건비와 운영비를"
-        desc_2="절감하는 제품의 탁월한 선택은 바로 여기"
+        title="부경포스넷 라인업"
+        desc_1="매년 오르는 인건비와 매장 운영비, 부경포스넷이 확실한 해답을 제시합니다."
+        desc_2="효율은 높이고 부담은 줄이는 업종별 맞춤형 결제 솔루션"
         href="/introduction"
       />
 

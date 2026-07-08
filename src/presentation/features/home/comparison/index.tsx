@@ -1,6 +1,6 @@
-import { SwiperSlide } from 'swiper/react';
 import { HomeComparisonType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
+import { SwiperSlide } from 'swiper/react';
 import { container, detail, slide, title } from './styles';
 
 export function Comparison({
@@ -15,7 +15,7 @@ export function Comparison({
   return (
     <div css={container}>
       <Slide
-        title={<h1>👀 렌탈 및 온라인 비교</h1>}
+        title={<h1>🙌 안심케어 서비스 안내</h1>}
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}
