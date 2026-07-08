@@ -39,7 +39,11 @@ export const hiddenContainer = css`
 export const company = css`
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
+
+  @media ${breakPoints.lgDown} {
+    align-items: flex-end;
+  }
 `;
 
 export const logo = css`
@@ -55,9 +59,29 @@ export const logo = css`
 `;
 
 export const tel = css`
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+
   a {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
     font-weight: 600;
-    font-size: max(2.6rem, 2vw);
+    font-size: max(1.6rem, 1.4vw);
+  }
+
+  @media ${breakPoints.lgDown} {
+    gap: 1.4rem;
+
+    /* 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+     */
+
+    a {
+      gap: 0.6rem;
+    }
   }
 `;
 
@@ -67,6 +91,7 @@ export const info = css`
   display: flex;
 
   li {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -74,7 +99,17 @@ export const info = css`
     &:not(:first-of-type) {
       margin-left: 1rem;
       padding-left: 1rem;
-      border-left: 0.1rem solid ${palette.white};
+
+      &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 0.2rem;
+        height: 66.6%;
+        background: #ffffff;
+      }
     }
   }
 
@@ -94,7 +129,10 @@ export const info = css`
       &:not(:first-of-type) {
         margin-left: 0;
         padding-left: 0;
-        border-left: unset;
+
+        &:before {
+          content: unset;
+        }
       }
     }
   }
@@ -115,6 +153,10 @@ export const address = css`
     font-size: max(1.6rem, 1vw);
     word-break: keep-all;
     line-height: 1.6;
+  }
+
+  &.tiny {
+    margin-top: 3.2rem;
   }
 
   @media ${breakPoints.lgDown} {

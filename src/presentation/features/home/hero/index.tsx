@@ -43,7 +43,7 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
     ? `${(introMaskHeight * mobileIntroScaleUpSize * deviceWidth) / 1000}rem`
     : `${(introMaskHeight * deviceWidth) / 1000}rem`;
 
-  const maskAnimationWidth = isMobile ? 72 : 200;
+  const maskAnimationWidth = isMobile ? 120 : 200;
   const maskTransition = [0.645, 0.045, 0.355, 1];
 
   const maskAnimation: Variants = {
@@ -335,19 +335,29 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
             >
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`부.울.경 사장님들의 `}</span>
-                  <span>{`압도적인 선택!`}</span>
-                </motion.div>
-              </li>
-              <li css={message}>
-                <motion.div css={group} variants={childVariants}>
                   <span>
                     <b
                       className={`${TmonMonsori.className} logo_bk`}
-                    >{`스마트order`}</b>
-                    .
+                    >{`부·울·경`}</b>
+                    {` 사장님들의 `}
                   </span>
+                  <span>{`압도적인 선택!`}</span>
+                </motion.div>
+              </li>
 
+              <li css={message}>
+                <motion.div css={group} variants={childVariants}>
+                  <span>{`매일 마주하는 `}</span>
+                  <span>
+                    <b
+                      className={`${TmonMonsori.className} logo_bk`}
+                    >{`결제시스템,`}</b>
+                  </span>
+                </motion.div>
+              </li>
+
+              <li css={message}>
+                <motion.div css={group} variants={childVariants}>
                   <div css={fluidMessage}>
                     <motion.div
                       variants={maskAnimation}
@@ -357,14 +367,24 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
                     >
                       <span />
                     </motion.div>
-                    <span>{`결제 시스템의`}</span>
+                    <span>{`꼭 필요한 `}</span>
                   </div>
+                  <span>
+                    <b
+                      className={`${TmonMonsori.className} logo_bk`}
+                    >{`스마트 order,`}</b>
+                  </span>
                 </motion.div>
               </li>
+
               <li css={message}>
                 <motion.div css={group} variants={childVariants}>
-                  <span>{`가장 가까운 파트너가 `}</span>
-                  <span>{`되겠습니다.`}</span>
+                  <span>
+                    <b
+                      className={`${TmonMonsori.className} logo_bk`}
+                    >{`가장 가까이서 `}</b>
+                  </span>
+                  <span>{`책임지겠습니다.`}</span>
                 </motion.div>
               </li>
             </motion.ul>

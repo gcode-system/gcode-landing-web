@@ -30,30 +30,51 @@ export function Footer(): React.ReactNode {
         </div>
 
         <div css={tel}>
-          <a href="tel:1688-2283">1688-2283</a>
+          <a href="tel:1688-2283">
+            <span>· 신규문의: </span>
+            <span>1688-2283</span>
+          </a>
+          <a href="tel:1688-4388">
+            <span>· 고객센터: </span>
+            <span>1688-4388</span>
+          </a>
         </div>
       </div>
 
       <div css={address}>
-        <span>주소:</span>
+        <span>
+          <b>본 사:</b>
+        </span>
         <ul>
-          <li>
-            <span>서울시 강남구 광평로 295 동관동 1315호 (사이룩스o/t)</span>
-          </li>
           <li>
             <span>부산시 부산진구 백양대로 34번길 18-5 지안 B/D 1,2F</span>
           </li>
+        </ul>
+      </div>
+
+      <div css={address} className="tiny">
+        <span>
+          <b>서울지사:</b>
+        </span>
+        <ul>
           <li>
-            <span>경남 창원시 성산구 상남동</span>
+            <span>
+              서울시 강남구 광평로 295 동관동 1315호 (사이룩스 오피스텔)
+            </span>
           </li>
+        </ul>
+      </div>
+
+      <div css={address} className="tiny">
+        <span>
+          <b>지정 센터:</b>
+        </span>
+        <ul>
           <li>
-            <span>경남 양산시 양주동</span>
-          </li>
-          <li>
-            <span>울산 남구 삼산동</span>
-          </li>
-          <li>
-            <span>경남 김해시 장유동</span>
+            <span>
+              창원센터(상남동) | 양산센터(양주동) | 울산센터(삼산동) |
+              김해센터(장유동)
+            </span>
           </li>
         </ul>
       </div>
@@ -89,7 +110,7 @@ export function Footer(): React.ReactNode {
       </ul>
 
       <p css={copyright}>
-        {`Copyright ${new Date().getFullYear()} bksystem.co.LTD All right reserved.`}
+        {`Copyright ${new Date().getFullYear()} 부경포스넷.co.LTD All right reserved.`}
       </p>
     </footer>
   );
