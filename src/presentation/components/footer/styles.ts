@@ -50,7 +50,7 @@ export const logo = css`
     width: 100%;
     aspect-ratio: 360 / 131;
     object-fit: cover;
-    filter: brightness(10);
+    filter: brightness(100);
   }
 `;
 
