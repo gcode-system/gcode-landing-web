@@ -1,6 +1,5 @@
 import { css } from '@emotion/react';
 import { translateXByMobileNavsWidth } from '@presentation/assets/styles/keyframes';
-import { palette } from '@presentation/assets/styles/palette';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 import {
   desktopPaddingHorizontal,
@@ -162,6 +161,24 @@ export const address = css`
     margin-top: 3.2rem;
   }
 
+  &.center {
+    ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &:not(:last-of-type)::after {
+        content: '|';
+        margin-left: 0.8rem;
+      }
+    }
+  }
+
   @media ${breakPoints.lgDown} {
     margin-top: 4rem;
 
@@ -171,6 +188,21 @@ export const address = css`
 
     ul {
       gap: 0.4rem;
+    }
+
+    &.center {
+      align-items: flex-start;
+
+      ul {
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      li {
+        &:not(:last-of-type)::after {
+          content: unset;
+        }
+      }
     }
   }
 `;

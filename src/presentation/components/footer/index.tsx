@@ -1,7 +1,7 @@
-import Link from 'next/link';
-import { css } from '@emotion/react';
-import { useRecoilValue } from 'recoil';
 import { hamburgerState } from '@application/recoil/hamburger';
+import { css } from '@emotion/react';
+import Link from 'next/link';
+import { useRecoilValue } from 'recoil';
 import {
   address,
   company,
@@ -65,16 +65,23 @@ export function Footer(): React.ReactNode {
         </ul>
       </div>
 
-      <div css={address} className="tiny">
+      <div css={address} className="tiny center">
         <span>
-          <b>지정 센터:</b>
+          <b>지정센터:</b>
         </span>
+
         <ul>
           <li>
-            <span>
-              창원센터(상남동) | 양산센터(양주동) | 울산센터(삼산동) |
-              김해센터(장유동)
-            </span>
+            <span>양산센터(양주동)</span>
+          </li>
+          <li>
+            <span>울산센터(삼산동)</span>
+          </li>
+          <li>
+            <span>김해센터(장유동)</span>
+          </li>
+          <li>
+            <span>창원센터(상남동)</span>
           </li>
         </ul>
       </div>

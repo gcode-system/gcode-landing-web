@@ -1,9 +1,9 @@
-import Link from 'next/link';
-import { useMedia } from 'react-use';
-import { SwiperSlide } from 'swiper/react';
 import { HomeStoreType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { TmonMonsori } from '@presentation/utils/font';
+import Link from 'next/link';
+import { useMedia } from 'react-use';
+import { SwiperSlide } from 'swiper/react';
 import { container, content, image, slide } from './styles';
 
 export function Store({
@@ -25,8 +25,8 @@ export function Store({
       <Slide
         title={
           <h1>
-            🤝 <span className={TmonMonsori.className}>부경포스넷</span>{' '}
-            사용매장
+            🤝 <span className={TmonMonsori.className}>부경포스넷</span>과
+            함께하는 매장들
           </h1>
         }
         dataLength={data.length}
