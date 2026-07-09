@@ -88,27 +88,18 @@ export const info = css`
   margin-top: 3.2rem;
   margin-bottom: 1.2rem;
   display: flex;
+  gap: 0.8rem;
 
   li {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 0.6rem;
 
-    &:not(:first-of-type) {
-      margin-left: 1rem;
-      padding-left: 1rem;
-
-      &:before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 0.2rem;
-        height: 66.6%;
-        background: #ffffff;
-      }
+    &:not(:last-of-type)::after {
+      content: '|';
+      margin-left: 0.8rem;
+      font-size: max(1.6rem, 1vw);
+      line-height: 1.6;
     }
   }
 
@@ -125,13 +116,8 @@ export const info = css`
     gap: 0.4rem;
 
     li {
-      &:not(:first-of-type) {
-        margin-left: 0;
-        padding-left: 0;
-
-        &:before {
-          content: unset;
-        }
+      &:not(:last-of-type)::after {
+        content: unset;
       }
     }
   }
@@ -172,6 +158,8 @@ export const address = css`
       &:not(:last-of-type)::after {
         content: '|';
         margin-left: 0.8rem;
+        font-size: max(1.6rem, 1vw);
+        line-height: 1.6;
       }
     }
   }
