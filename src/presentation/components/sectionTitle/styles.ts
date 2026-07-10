@@ -11,6 +11,7 @@ export const container = css`
   justify-content: center;
   align-items: flex-start;
   gap: 2.6rem;
+  word-break: keep-all;
 
   @media ${breakPoints.lgDown} {
     padding-bottom: 5.2vmax;

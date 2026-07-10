@@ -1,5 +1,4 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
@@ -14,8 +13,7 @@ export const firebaseClientInitConfig = {
 };
 
 const firebaseApp = initializeApp(firebaseClientInitConfig);
-const firebaseAuth = getAuth(firebaseApp);
 const firebaseDB = getFirestore(firebaseApp);
 const firebaseStorage = getStorage(firebaseApp);
 
-export { firebaseApp, firebaseAuth, firebaseDB, firebaseStorage };
+export { firebaseApp, firebaseDB, firebaseStorage };

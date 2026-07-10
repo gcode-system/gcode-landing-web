@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { FieldErrors, SubmitHandler, useForm } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
 import dayjs from 'dayjs';
 import { addDoc, collection } from 'firebase/firestore';
 import { firebaseDB } from 'initFirebase';
-import { isMobile } from 'react-device-detect';
 import emailjs from '@emailjs/browser';
 import { toast } from 'react-toastify';
 import { TitleType } from '@infrastructure/dtos/common';
@@ -15,101 +14,214 @@ import { FadeInContent } from '@presentation/components/fadeInContent';
 import { FormErrorMessage } from './components/error';
 import { container, content, row, submit } from './styles';
 
-const ICODE_API_KEY = '6c92406fa0e0fc93adaf03d1692f8b2a';
-const ICODE_SEND_NUMBER = '16884388'; // 지정된 발신자
-const ICODE_RECEIVE_NUMBER = '01041411499'; // 수신자
-const ICODE_LMS_TITLE = '부경포스넷 상담 문의';
+type ContactFormValues = Pick<
+  ContactType,
+  'name' | 'location' | 'tel' | 'inquiry'
+>;
+
+type NotificationFailure = {
+  type: 'email' | 'sms';
+  message: string;
+};
+
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'text' in error &&
+    typeof error.text === 'string'
+  ) {
+    return error.text;
+  }
+
+  return '알 수 없는 오류가 발생했습니다.';
+}
 
 export function Contact({ title }: { title: TitleType }): React.ReactNode {
   const [isCreating, setIsCreating] = useState<boolean>(false);
+
   const {
     register,
     reset,
     setFocus,
     handleSubmit,
     formState: { errors, isValid },
-  } = useForm<ContactType>();
+  } = useForm<ContactFormValues>({
+    mode: 'onChange',
+  });
 
-  const emailSend = async (data: ContactType) => {
-    emailjs
-      .send(
-        'service_lgz6mgi',
-        'template_s4rie9o',
-        {
-          name: data.name,
-          location: data.location,
-          tel: data.tel,
-          inquiry: data.inquiry,
-          date: dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss'),
-        },
-        'FNcREWm03chZLFYSA',
-      )
-      .then(
-        (_response) => {},
-        (_error) => {},
-      );
+  const emailSend = async (data: ContactFormValues): Promise<void> => {
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      throw new Error('EmailJS 환경변수가 설정되지 않았습니다.');
+    }
+
+    const response = await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        name: data.name,
+        location: data.location,
+        tel: data.tel,
+        inquiry: data.inquiry,
+        date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
+      },
+      publicKey,
+    );
+
+    console.info('[EmailJS 전송 성공]', response.status, response.text);
   };
 
-  const smsSend = async (data: ContactType) => {
-    const currentDate = dayjs(new Date()).format('YYYY-MM-DD HH:mm:ss');
-    const messageContent = `부경포스넷 홈페이지에서 '${data.name}'님으로부터 문의가 접수되었습니다.\n(${currentDate})\n\n· 성함: ${data.name}\n· 지역: ${data.location}\n· 연락처: ${data.tel}\n· 문의내용: ${data.inquiry}`;
+  const smsSend = async (data: ContactFormValues): Promise<void> => {
+    const response = await fetch('/api/send-sms', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: data.name,
+        location: data.location,
+        tel: data.tel,
+        inquiry: data.inquiry,
+      }),
+    });
 
-    const messageData = {
-      key: ICODE_API_KEY,
-      tel: ICODE_RECEIVE_NUMBER,
-      cb: ICODE_SEND_NUMBER,
-      msg: messageContent,
-      title: ICODE_LMS_TITLE,
-      date: '',
-      charset: 'utf-8',
-    };
+    const result: {
+      message?: string;
+      responseCode?: string;
+      status?: string;
+    } | null = await response.json().catch(() => null);
 
-    try {
-      await fetch('/api/send-sms', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(messageData),
+    if (!response.ok) {
+      throw new Error(result?.message ?? '문자메시지 전송에 실패했습니다.');
+    }
+
+    console.info('[문자 전송 성공]', result);
+  };
+
+  const handleNotificationResults = (
+    results: PromiseSettledResult<void>[],
+  ): void => {
+    const [emailResult, smsResult] = results;
+    const failures: NotificationFailure[] = [];
+
+    if (emailResult.status === 'rejected') {
+      const message = getErrorMessage(emailResult.reason);
+
+      failures.push({
+        type: 'email',
+        message,
       });
-    } catch (_error) {}
+
+      console.error('[EmailJS 전송 실패]', emailResult.reason);
+    }
+
+    if (smsResult.status === 'rejected') {
+      const message = getErrorMessage(smsResult.reason);
+
+      failures.push({
+        type: 'sms',
+        message,
+      });
+
+      console.error('[문자 전송 실패]', smsResult.reason);
+    }
+
+    if (failures.length === 0) {
+      toast.success('상담 신청이 완료되었습니다.');
+
+      return;
+    }
+
+    if (failures.length === 2) {
+      toast.success('상담 신청은 정상적으로 접수되었습니다.');
+
+      toast.warning('관리자 메일과 문자 알림 전송에 실패했습니다.');
+
+      return;
+    }
+
+    const failure = failures[0];
+
+    toast.success('상담 신청은 정상적으로 접수되었습니다.');
+
+    if (failure.type === 'email') {
+      toast.warning(`관리자 메일 알림 전송에 실패했습니다. ${failure.message}`);
+
+      return;
+    }
+
+    toast.warning(`관리자 문자 알림 전송에 실패했습니다. ${failure.message}`);
   };
 
-  const onValid: SubmitHandler<ContactType> = async (data, event) => {
-    if (isCreating) return;
+  const onValid: SubmitHandler<ContactFormValues> = async (
+    data: ContactFormValues,
+  ): Promise<void> => {
+    if (isCreating) {
+      return;
+    }
 
     setIsCreating(true);
 
     try {
       const now = dayjs().toISOString();
+
       const newData: ContactType = {
         id: uuidv4(),
-        name: data.name,
-        location: data.location,
-        tel: data.tel,
-        inquiry: data.inquiry,
+        name: data.name.trim(),
+        location: data.location.trim(),
+        tel: data.tel.trim(),
+        inquiry: data.inquiry.trim(),
         createdAt: now,
         updatedAt: now,
       };
+
       await addDoc(collection(firebaseDB, CollectionEnum.CONTACTS), newData);
 
-      await emailSend(data);
+      console.info('[상담 문의 저장 성공]', newData.id);
 
-      await smsSend(data);
+      const notificationResults = await Promise.allSettled([
+        emailSend(data),
+        smsSend(data),
+      ]);
 
-      toast.success(`상담 신청이 완료되었습니다.`);
-      setFocus('name');
+      handleNotificationResults(notificationResults);
 
       reset();
+
+      requestAnimationFrame(() => {
+        setFocus('name');
+      });
     } catch (error) {
+      console.error('[상담 문의 저장 실패]', error);
+
+      toast.error(`상담 신청을 저장하지 못했습니다. ${getErrorMessage(error)}`);
     } finally {
       setIsCreating(false);
     }
   };
 
-  const onInValid = (errors: Record<string, any>): void => {
-    Object.values(errors).forEach((error): void => {
-      toast.error(error.message);
+  const onInvalid = (formErrors: FieldErrors<ContactFormValues>): void => {
+    const messages = [
+      formErrors.name?.message,
+      formErrors.location?.message,
+      formErrors.tel?.message,
+      formErrors.inquiry?.message,
+    ];
+
+    messages.forEach((message) => {
+      if (message) {
+        toast.error(String(message));
+      }
     });
   };
 
@@ -124,16 +236,20 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
       )}
 
       <FadeInContent>
-        <form css={content} onSubmit={handleSubmit(onValid, onInValid)}>
+        <form css={content} onSubmit={handleSubmit(onValid, onInvalid)}>
           <div css={row}>
             <label htmlFor="name">🏠 매장명</label>
+
             <input
               id="name"
               type="text"
-              {...register('name', { required: '매장명이 비어있습니다.' })}
+              {...register('name', {
+                required: '매장명이 비어있습니다.',
+              })}
               placeholder="매장명을 입력해주세요."
               autoFocus
             />
+
             {errors.name && (
               <FormErrorMessage message={errors.name.message || ''} />
             )}
@@ -141,12 +257,16 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
           <div css={row}>
             <label htmlFor="location">📍 지역</label>
+
             <input
               id="location"
               type="text"
-              {...register('location', { required: '지역이 비어있습니다.' })}
+              {...register('location', {
+                required: '지역이 비어있습니다.',
+              })}
               placeholder="지역을 입력해주세요."
             />
+
             {errors.location && (
               <FormErrorMessage message={errors.location.message || ''} />
             )}
@@ -154,12 +274,16 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
           <div css={row}>
             <label htmlFor="tel">📞 연락처</label>
+
             <input
               id="tel"
               type="tel"
-              {...register('tel', { required: '연락처이 비어있습니다.' })}
+              {...register('tel', {
+                required: '연락처가 비어있습니다.',
+              })}
               placeholder="연락처를 입력해주세요."
             />
+
             {errors.tel && (
               <FormErrorMessage message={errors.tel.message || ''} />
             )}
@@ -167,21 +291,23 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
           <div css={row}>
             <label htmlFor="inquiry">💬 문의 내용</label>
+
             <textarea
               id="inquiry"
               {...register('inquiry', {
                 required: '문의 내용이 비어있습니다.',
               })}
               placeholder="문의 내용을 입력해주세요."
-              rows={isMobile ? 14 : 12}
+              rows={12}
             />
+
             {errors.inquiry && (
               <FormErrorMessage message={errors.inquiry.message || ''} />
             )}
           </div>
 
-          <button type="submit" css={submit} disabled={!isValid}>
-            <span>상담 신청하기</span>
+          <button type="submit" css={submit} disabled={!isValid || isCreating}>
+            <span>{isCreating ? '전송 중...' : '상담 신청하기'}</span>
           </button>
         </form>
       </FadeInContent>

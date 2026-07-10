@@ -36,6 +36,7 @@ export const row = css`
   }
 
   textarea {
+    min-height: 26rem;
     line-height: 165%;
   }
 
@@ -43,6 +44,10 @@ export const row = css`
     input,
     textarea {
       padding: 1.3rem;
+    }
+
+    textarea {
+      min-height: 34rem;
     }
   }
 `;
@@ -61,9 +66,10 @@ export const submit = css`
 
   &:disabled {
     background: #dddddd;
+    cursor: not-allowed;
   }
 
-  &:hover {
+  &:not(:disabled):hover {
     transform: scale(0.992);
     opacity: 0.75;
   }
