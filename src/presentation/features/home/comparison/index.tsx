@@ -15,7 +15,7 @@ export function Comparison({
   return (
     <div css={container}>
       <Slide
-        title={<h1>🙌 안심케어 서비스 안내</h1>}
+        title={<h1>🙌 안심케어 렌탈 서비스</h1>}
         dataLength={data.length}
         useMobileCarousel={!isMobile}
         slidesPerView={slidesPerView}

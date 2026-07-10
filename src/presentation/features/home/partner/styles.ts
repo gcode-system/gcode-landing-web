@@ -1,9 +1,6 @@
 import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
-import {
-  desktopPaddingHorizontal,
-  mobilePaddingHorizontal,
-} from '@presentation/assets/styles/variables';
+import { mobilePaddingHorizontal } from '@presentation/assets/styles/variables';
 
 export const container = css`
   position: relative;
@@ -20,7 +17,6 @@ export const container = css`
 `;
 
 export const title = css`
-  padding: 0 ${desktopPaddingHorizontal};
   padding: 0 2rem;
   text-align: center;
   white-space: break-spaces;
@@ -29,18 +25,32 @@ export const title = css`
   font-weight: 600;
   font-size: max(2.2rem, 2.2vw);
 
-  span {
-    position: relative;
-    top: -0.25rem;
-    color: #bd2323 !important;
-  }
-
   @media ${breakPoints.lgDown} {
     padding: 0 ${mobilePaddingHorizontal};
+  }
+`;
 
-    span {
-      top: -0.2rem;
-    }
+export const brand = css`
+  position: relative;
+  top: -0.6rem;
+  color: #bd2323 !important;
+
+  @media ${breakPoints.lgDown} {
+    top: -0.24rem;
+  }
+`;
+
+export const desktopOnlySpace = css`
+  @media ${breakPoints.lgDown} {
+    display: none;
+  }
+`;
+
+export const mobileOnlyBreak = css`
+  display: none;
+
+  @media ${breakPoints.lgDown} {
+    display: block;
   }
 `;
 

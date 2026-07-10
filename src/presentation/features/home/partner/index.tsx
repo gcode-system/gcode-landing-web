@@ -1,7 +1,15 @@
-import Marquee from 'react-fast-marquee';
 import { HomePartnerType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
-import { container, items, marqueeItem, title } from './styles';
+import Marquee from 'react-fast-marquee';
+import {
+  brand,
+  container,
+  desktopOnlySpace,
+  items,
+  marqueeItem,
+  mobileOnlyBreak,
+  title,
+} from './styles';
 
 export function Partner({
   data,
@@ -34,9 +42,14 @@ export function Partner({
   return (
     <div css={container}>
       <h1 css={title}>
-        {'소형 매장부터 대형 프렌차이즈까지'}
+        {'소형 매장부터'}
+        <span css={desktopOnlySpace}> </span>
+        <br css={mobileOnlyBreak} />
+        {'대형 프랜차이즈까지'}
         <br />
-        <span className={TmonMonsori.className}>부경포스넷</span>
+        <span css={brand} className={TmonMonsori.className}>
+          부경포스넷
+        </span>
         {'과 함께하는 브랜드'}
       </h1>
       <div css={items}>{rows}</div>

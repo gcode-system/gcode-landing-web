@@ -13,22 +13,22 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeAdvantage',
         url: '/admin/home/advantage',
-        title: '🏆 BK 혜택',
+        title: '🏆 부경포스넷 혜택',
       },
       {
         id: 'homeSolutions',
         url: '/admin/home/solution',
-        title: '📦 BK 제품',
+        title: '📦 부경포스넷 제품',
       },
       {
         id: 'homeServices',
         url: '/admin/home/service',
-        title: '🛠️ BK 서비스',
+        title: '🛠️ 부경포스넷 서비스',
       },
       {
         id: 'homeMerits',
         url: '/admin/home/merit',
-        title: '👍 BK 장점',
+        title: '👍 부경포스넷 장점',
       },
       {
         id: 'homeComparisons',
@@ -38,7 +38,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeStores',
         url: '/admin/home/store',
-        title: '🤝 BK 가맹점',
+        title: '🤝 부경포스넷 가맹점',
       },
       {
         id: 'homeReviews',
@@ -48,12 +48,12 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homePartners',
         url: '/admin/home/partner',
-        title: '⭐️ BK 파트너',
+        title: '⭐️ 부경포스넷 파트너',
       },
       {
         id: 'homeVendors',
         url: '/admin/home/vendor',
-        title: '📌 BK 벤사',
+        title: '📌 부경포스넷 벤사',
       },
     ],
   },
@@ -64,7 +64,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'introduction',
         url: '/admin/introduction',
-        title: '🏢 BK소개',
+        title: '🏢 부경포스넷소개',
       },
       {
         id: 'productTypes',
