@@ -2,7 +2,7 @@ import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
-  padding-top: 10.4167vmax;
+  padding-top: 8.4rem;
   padding-bottom: 6.25vmax;
   padding-left: max(4.8rem, 4.1667vw);
   padding-right: max(4.8rem, 4.1667vw);
@@ -24,20 +24,17 @@ export const container = css`
 export const link = css`
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-
-  @media ${breakPoints.lgDown} {
-    gap: 0.2rem;
-  }
+  gap: 0.8rem;
 
   h1 {
-    font-size: max(1.6rem, 1.33vw);
+    font-weight: 800;
+    font-size: max(1.6rem, 5.8vw);
   }
 
   svg {
     position: relative;
     top: -0.1rem;
-    width: max(1.6rem, 1.6vw);
+    width: max(8.4vw, 3.3vw);
     aspect-ratio: 1 / 1;
     fill: none;
   }
@@ -47,6 +44,15 @@ export const link = css`
     stroke-width: 1.5;
     stroke-linecap: square;
   }
+
+  @media ${breakPoints.lgDown} {
+    gap: 0.2rem;
+
+    h1 {
+      font-weight: 800;
+      font-size: 9vw;
+    }
+  }
 `;
 
 export const desc = css`
@@ -54,12 +60,12 @@ export const desc = css`
   flex-direction: column;
 
   span {
-    font-weight: 500;
-    font-size: 3vw;
+    font-weight: 600;
+    font-size: 3.3vw;
     line-height: 1.4;
 
     @media ${breakPoints.lgDown} {
-      font-size: 4.95vw;
+      font-size: 5.2vw;
     }
   }
 `;

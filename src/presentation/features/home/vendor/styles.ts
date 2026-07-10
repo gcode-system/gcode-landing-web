@@ -7,14 +7,14 @@ import {
 
 export const container = css`
   position: relative;
-  padding: 14rem 0 11.2rem;
+  padding: 1.8rem 0 12.6rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10rem;
 
   @media ${breakPoints.lgDown} {
-    padding: 4.8rem 0 6.8rem;
+    padding: 0.4rem 0 7.2rem;
     gap: 4rem;
   }
 `;

@@ -6,7 +6,7 @@ import {
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
-  padding: 18rem ${desktopPaddingHorizontal} 1.2rem;
+  padding: 12.6rem ${desktopPaddingHorizontal} 1.2rem;
   background: #ffffff;
 
   .swiper {
@@ -15,7 +15,7 @@ export const container = css`
   }
 
   @media ${breakPoints.lgDown} {
-    padding: 9.6rem ${mobilePaddingHorizontal} 0;
+    padding: 7.2rem ${mobilePaddingHorizontal} 0;
 
     .swiper {
       margin-top: 1.6rem;

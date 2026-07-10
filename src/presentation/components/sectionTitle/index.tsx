@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { SectionTitleProps } from './types';
 import { container, desc, link } from './styles';
+import { Freesentation } from '@/pages/_app';
 
 export function SectionTitle(props: SectionTitleProps): React.ReactNode {
   const { title, desc_1, desc_2, desc_3, href = '/' } = props;
 
   return (
-    <div css={container}>
+    <div css={container} className={Freesentation.className}>
       <Link href={href} css={link}>
         <h1>{title}</h1>
         <svg viewBox="0 0 24 24">

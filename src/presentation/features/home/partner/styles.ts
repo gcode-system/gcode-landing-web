@@ -4,14 +4,14 @@ import { mobilePaddingHorizontal } from '@presentation/assets/styles/variables';
 
 export const container = css`
   position: relative;
-  padding: 18rem 0 10.8rem;
+  padding: 12.6rem 0 10.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10rem;
 
   @media ${breakPoints.lgDown} {
-    padding: 12rem 0 6.8rem;
+    padding: 7.2rem 0 6.8rem;
     gap: 4rem;
   }
 `;

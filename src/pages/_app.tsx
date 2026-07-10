@@ -99,6 +99,21 @@ const SCDream = localFont({
   ],
 });
 
+export const Freesentation = localFont({
+  src: [
+    {
+      path: '../../public/fonts/Freesentation/600.woff2',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../../public/fonts/Freesentation/800.woff2',
+      weight: '800',
+      style: 'normal',
+    },
+  ],
+});
+
 RecoilEnv.RECOIL_DUPLICATE_ATOM_KEY_CHECKING_ENABLED = false;
 
 export default function App({ Component, pageProps }: AppProps) {
