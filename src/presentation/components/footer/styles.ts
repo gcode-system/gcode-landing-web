@@ -12,80 +12,42 @@ import {
 const footerDesktopMargin = '8rem';
 const footerMobileMargin = '4.8rem';
 
-export const container = css`
+export const footerContainer = css`
   position: relative;
-  /* margin-top: ${footerDesktopMargin}; */
-  padding: ${footerDesktopMargin} ${desktopPaddingHorizontal} 12rem;
   width: 100vw;
-  display: flex;
-  flex-direction: column;
-  background: #484848;
-  color: #ffffff;
   animation-duration: ${mobileNavsAnimationDuration};
   animation-timing-function: ${mobileNavsAnimationTimingFunction};
   animation-fill-mode: ${mobileNavsAnimationFillMode};
-
-  @media ${breakPoints.lgDown} {
-    /* margin-top: ${footerMobileMargin}; */
-    padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 11.2rem;
-  }
 `;
 
 export const hiddenContainer = css`
   animation-name: ${translateXByMobileNavsWidth};
 `;
 
-export const company = css`
+export const container = css`
+  position: relative;
+  padding: ${footerDesktopMargin} ${desktopPaddingHorizontal} 12rem;
+  width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  flex-direction: column;
+  background: #484848;
+  color: #ffffff;
 
   @media ${breakPoints.lgDown} {
-    align-items: flex-end;
+    padding: ${footerMobileMargin} ${mobilePaddingHorizontal} 13.8rem;
   }
 `;
 
 export const logo = css`
   position: relative;
   width: max(15.2rem, 11.2vw);
-
-  img {
-    width: 100%;
-    aspect-ratio: 360 / 131;
-    object-fit: cover;
-    filter: brightness(100);
-  }
-`;
-
-export const tel = css`
-  display: flex;
-  flex-direction: column;
-  gap: 2.4rem;
-
-  a {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    font-weight: 600;
-    font-size: max(1.6rem, 1.4vw);
-  }
-
-  @media ${breakPoints.lgDown} {
-    gap: 1.4rem;
-
-    /* 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-     */
-
-    a {
-      gap: 0.6rem;
-    }
-  }
+  height: auto;
+  object-fit: contain;
+  filter: brightness(100);
 `;
 
 export const info = css`
-  margin-top: 3.2rem;
+  margin-top: 2rem;
   margin-bottom: 1.2rem;
   display: flex;
   gap: 0.8rem;
@@ -111,7 +73,6 @@ export const info = css`
   @media ${breakPoints.lgDown} {
     margin-top: 2.8rem;
     margin-bottom: 3.2rem;
-
     flex-direction: column;
     gap: 0.4rem;
 
@@ -141,7 +102,7 @@ export const address = css`
   }
 
   &.tiny {
-    margin-top: 3.2rem;
+    margin-top: 0.4rem;
   }
 
   &.center {
@@ -203,7 +164,6 @@ export const link = css`
 
   span {
     font-size: max(1.4rem, 0.65vw);
-
     opacity: 0.5;
     transition: opacity 0.15s ease;
 
@@ -219,7 +179,179 @@ export const link = css`
 `;
 
 export const copyright = css`
-  margin-top: 3.2rem;
-  font-size: max(1.3rem, 0.6vw);
-  opacity: 0.5;
+  display: flex;
+  flex-direction: column;
+  // justify-content: space-between;
+  // align-items: center;
+
+  > p {
+    margin-top: 3.2rem;
+    font-size: max(1.3rem, 0.6vw);
+    opacity: 0.5;
+  }
+`;
+
+export const inquiry = css`
+  position: relative;
+  width: 100%;
+  height: 6.4rem;
+  background: #1147b2;
+  display: flex;
+
+  &:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(40% + ${desktopPaddingHorizontal});
+    height: 100%;
+    border-top-right-radius: 3.2rem;
+    border-bottom-right-radius: 3.2rem;
+    background: #003191;
+  }
+
+  @media ${breakPoints.lgDown} {
+    height: auto;
+
+    &:before {
+      content: unset;
+    }
+  }
+`;
+
+export const inquiryMessage = css`
+  position: relative;
+  padding-left: ${desktopPaddingHorizontal};
+  flex: 4;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 18px;
+  color: #ffffff;
+
+  img {
+    width: 3.2rem;
+  }
+
+  strong {
+    font-weight: bold;
+  }
+
+  @media ${breakPoints.lgDown} {
+    display: none;
+  }
+`;
+
+export const inquiryTels = css`
+  flex: 6;
+  padding-right: ${desktopPaddingHorizontal};
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3.2rem;
+
+  .division {
+    width: 0.1rem;
+    height: 45%;
+    background: #ffffff;
+  }
+
+  > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+  }
+
+  > a p {
+    font-size: 18px;
+  }
+
+  > a div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  > a div span {
+    font-weight: bold;
+    font-size: 28px;
+  }
+
+  @media ${breakPoints.lgDown} {
+    padding: 0;
+    width: 100%;
+    gap: 0;
+
+    .division {
+      display: none;
+    }
+
+    > a {
+      position: relative;
+      flex: 1;
+      padding: 1.88rem 2.4rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.2rem;
+
+      &:nth-child(1) {
+        background: #003191;
+
+        &:before {
+          content: '';
+          position: absolute;
+          right: 8px;
+          top: 8px;
+          width: 40px;
+          height: 40px;
+          background: url('/images/common/footer/contact.png') no-repeat center
+            center/cover;
+          opacity: 0.3;
+        }
+      }
+
+      &:nth-child(3) {
+        background: #002368;
+
+        &:before {
+          content: '';
+          position: absolute;
+          right: 8px;
+          top: 8px;
+          width: 40px;
+          height: 40px;
+          background: url('/images/common/footer/cs.png') no-repeat center
+            center/cover;
+          opacity: 0.3;
+        }
+      }
+    }
+
+    > a p {
+      font-size: 16px;
+    }
+
+    > a div {
+      gap: 0.4rem;
+    }
+
+    > a div span {
+      font-size: 24px;
+    }
+  }
+`;
+
+export const navs = css`
+  margin-top: 3.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  > a {
+  }
+
+  > a img {
+    width: 4rem;
+  }
 `;

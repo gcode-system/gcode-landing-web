@@ -16,6 +16,12 @@ export function FloatingMenu(): React.ReactNode {
           alt="도입 문의"
         />
       </Link>
+      <Link href={`tel:1688-2283`}>
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/bnk-system-web.firebasestorage.app/o/_common%2Ftel.png?alt=media&token=6b1e3e2d-ae98-43d6-b22f-d5c30342ace5"
+          alt="전화 상담"
+        />
+      </Link>
     </div>
   );
 }

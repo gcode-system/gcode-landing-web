@@ -1,10 +1,8 @@
-import { COMPANY_NAME } from '@/constants/company';
 import { useScroll } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 // import { useLenis } from '@studio-freight/react-lenis';
 import { HomeSolutionType } from '@infrastructure/dtos/home';
-import { SectionTitle } from '@presentation/components/sectionTitle';
 import { container, content, item, row } from './styles';
 
 export function Solution({
@@ -87,14 +85,7 @@ export function Solution({
   }, []);
 
   return (
-    <div css={container}>
-      <SectionTitle
-        title={`${COMPANY_NAME} 라인업`}
-        desc_1={`매년 오르는 인건비와 매장 운영비, ${COMPANY_NAME}이 확실한 해답입니다.`}
-        desc_2="효율은 높이고 부담은 줄이는 업종별 맞춤형 결제 솔루션"
-        href="/introduction"
-      />
-
+    <div css={container} className="withMarginTop">
       <div ref={contentRef} css={content} className={isActive ? `active` : ``}>
         {chunkedData.map((group, groupIdx) => (
           <div key={groupIdx} css={row}>

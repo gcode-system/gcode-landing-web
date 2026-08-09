@@ -14,6 +14,16 @@ export const container = css`
   position: relative;
   background: #ffffff;
   z-index: 1;
+
+  &.withMarginTop {
+    margin-top: 12rem;
+  }
+
+  @media ${breakPoints.lgDown} {
+    &.withMarginTop {
+      margin-top: 6.4rem;
+    }
+  }
 `;
 
 export const content = css`
@@ -134,6 +144,11 @@ export const item = css`
     }
 
     div {
+      background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.8) 25%,
+        transparent
+      );
       color: #000000;
     }
 
