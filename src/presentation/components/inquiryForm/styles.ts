@@ -13,8 +13,8 @@ export const content = css`
 
 export const optionsSection = css`
   margin-top: 2rem;
-  padding-top: 6rem;
-  border-top: 0.1rem solid #e7e7e7;
+  padding-top: 3.2rem;
+  // border-top: 0.1rem solid #e7e7e7;
 
   @media ${breakPoints.lgDown} {
     margin-top: 0;

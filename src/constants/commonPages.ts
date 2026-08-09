@@ -5,6 +5,7 @@ export const COMMON_PAGE_KEYS: CommonPageKey[] = [
   'program',
   'store',
   'introduction',
+  'contact',
 ];
 
 export const COMMON_PAGE_NAMES: Record<CommonPageKey, string> = {
@@ -12,4 +13,5 @@ export const COMMON_PAGE_NAMES: Record<CommonPageKey, string> = {
   program: '프로그램소개',
   store: '설치사례',
   introduction: '회사소개',
+  contact: '상담신청',
 };

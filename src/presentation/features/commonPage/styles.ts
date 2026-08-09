@@ -2,9 +2,9 @@ import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
-  margin-top: 12rem;
-  padding-top: 10rem;
-  border-top: 0.1rem solid #e7e7e7;
+  margin-top: 6.4rem;
+  padding-top: 3.2rem;
+  // border-top: 0.1rem solid #e7e7e7;
 
   @media ${breakPoints.lgDown} {
     margin-top: 8rem;

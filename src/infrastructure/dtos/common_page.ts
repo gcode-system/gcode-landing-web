@@ -2,7 +2,8 @@ export type CommonPageKey =
   | 'product'
   | 'program'
   | 'store'
-  | 'introduction';
+  | 'introduction'
+  | 'contact';
 
 export type CommonPageFaq = {
   id: string;

@@ -8,15 +8,24 @@ import emailjs from '@emailjs/browser';
 import { toast } from 'react-toastify';
 import { TitleType } from '@infrastructure/dtos/common';
 import { ContactType } from '@infrastructure/dtos/contact';
+import { CommonPageType } from '@infrastructure/dtos/common_page';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { CommonPageFaqArea } from '@presentation/features/commonPage/faqArea';
+import { container as commonPageContainer } from '@presentation/features/commonPage/styles';
+import {
+  option,
+  options,
+  optionsSection,
+  optionsTitle,
+} from '@presentation/components/inquiryForm/styles';
 import { FormErrorMessage } from './components/error';
 import { container, content, row, submit } from './styles';
 
 type ContactFormValues = Pick<
   ContactType,
-  'name' | 'location' | 'tel' | 'inquiry'
+  'name' | 'location' | 'tel' | 'inquiry' | 'product'
 >;
 
 type NotificationFailure = {
@@ -41,8 +50,19 @@ function getErrorMessage(error: unknown): string {
   return '알 수 없는 오류가 발생했습니다.';
 }
 
-export function Contact({ title }: { title: TitleType }): React.ReactNode {
+export function Contact({
+  title,
+  commonPageData,
+}: {
+  title: TitleType;
+  commonPageData: CommonPageType;
+}): React.ReactNode {
   const [isCreating, setIsCreating] = useState<boolean>(false);
+  const sortedProducts = [...commonPageData.products].sort(
+    (a, b) => a.order - b.order,
+  );
+  const hasFaqs = commonPageData.faqs.length > 0;
+  const inquiryEnabled = commonPageData.inquiryEnabled !== false;
 
   const {
     register,
@@ -52,7 +72,18 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
     formState: { errors, isValid },
   } = useForm<ContactFormValues>({
     mode: 'onChange',
+    defaultValues: {
+      product: sortedProducts[0]?.label,
+    },
   });
+
+  const buildNotificationInquiry = (data: ContactFormValues): string => {
+    if (!data.product) {
+      return data.inquiry;
+    }
+
+    return `선택 상품: ${data.product}\n\n${data.inquiry}`;
+  };
 
   const emailSend = async (data: ContactFormValues): Promise<void> => {
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -72,7 +103,9 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         name: data.name,
         location: data.location,
         tel: data.tel,
-        inquiry: data.inquiry,
+        inquiry: buildNotificationInquiry(data),
+        sourcePage: '상담신청',
+        product: data.product || '',
         date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
       },
       publicKey,
@@ -92,6 +125,8 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         location: data.location,
         tel: data.tel,
         inquiry: data.inquiry,
+        sourcePage: '상담신청',
+        product: data.product,
       }),
     });
 
@@ -174,6 +209,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
     try {
       const now = dayjs().toISOString();
+      const product = data.product?.trim();
 
       const newData: ContactType = {
         id: uuidv4(),
@@ -181,6 +217,8 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         location: data.location.trim(),
         tel: data.tel.trim(),
         inquiry: data.inquiry.trim(),
+        sourcePage: '/contact',
+        ...(product ? { product } : {}),
         createdAt: now,
         updatedAt: now,
       };
@@ -212,6 +250,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
 
   const onInvalid = (formErrors: FieldErrors<ContactFormValues>): void => {
     const messages = [
+      formErrors.product?.message,
       formErrors.name?.message,
       formErrors.location?.message,
       formErrors.tel?.message,
@@ -235,82 +274,123 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         />
       )}
 
-      <FadeInContent>
-        <form css={content} onSubmit={handleSubmit(onValid, onInvalid)}>
-          <div css={row}>
-            <label htmlFor="name">🏠 매장명</label>
+      {hasFaqs && (
+        <section css={commonPageContainer}>
+          <FadeInContent>
+            <CommonPageFaqArea data={commonPageData} />
+          </FadeInContent>
+        </section>
+      )}
 
-            <input
-              id="name"
-              type="text"
-              {...register('name', {
-                required: '매장명이 비어있습니다.',
-              })}
-              placeholder="매장명을 입력해주세요."
-              autoFocus
-            />
+      {inquiryEnabled && (
+        <FadeInContent>
+          <form css={content} onSubmit={handleSubmit(onValid, onInvalid)}>
+            {sortedProducts.length > 0 && (
+              <div css={optionsSection}>
+                <h2 css={optionsTitle}>
+                  {commonPageData.productTitle || '문의 상품 선택'}
+                </h2>
 
-            {errors.name && (
-              <FormErrorMessage message={errors.name.message || ''} />
+                <div css={options}>
+                  {sortedProducts.map((product) => (
+                    <label key={product.id} css={option}>
+                      <input
+                        type="radio"
+                        value={product.label}
+                        {...register('product', {
+                          required: '문의 상품을 선택해주세요.',
+                        })}
+                      />
+                      <span>{product.label}</span>
+                    </label>
+                  ))}
+                </div>
+
+                {errors.product && (
+                  <FormErrorMessage message={errors.product.message || ''} />
+                )}
+              </div>
             )}
-          </div>
 
-          <div css={row}>
-            <label htmlFor="location">📍 지역</label>
+            <div css={row}>
+              <label htmlFor="name">🏠 매장명</label>
 
-            <input
-              id="location"
-              type="text"
-              {...register('location', {
-                required: '지역이 비어있습니다.',
-              })}
-              placeholder="지역을 입력해주세요."
-            />
+              <input
+                id="name"
+                type="text"
+                {...register('name', {
+                  required: '매장명이 비어있습니다.',
+                })}
+                placeholder="매장명을 입력해주세요."
+                autoFocus
+              />
 
-            {errors.location && (
-              <FormErrorMessage message={errors.location.message || ''} />
-            )}
-          </div>
+              {errors.name && (
+                <FormErrorMessage message={errors.name.message || ''} />
+              )}
+            </div>
 
-          <div css={row}>
-            <label htmlFor="tel">📞 연락처</label>
+            <div css={row}>
+              <label htmlFor="location">📍 지역</label>
 
-            <input
-              id="tel"
-              type="tel"
-              {...register('tel', {
-                required: '연락처가 비어있습니다.',
-              })}
-              placeholder="연락처를 입력해주세요."
-            />
+              <input
+                id="location"
+                type="text"
+                {...register('location', {
+                  required: '지역이 비어있습니다.',
+                })}
+                placeholder="지역을 입력해주세요."
+              />
 
-            {errors.tel && (
-              <FormErrorMessage message={errors.tel.message || ''} />
-            )}
-          </div>
+              {errors.location && (
+                <FormErrorMessage message={errors.location.message || ''} />
+              )}
+            </div>
 
-          <div css={row}>
-            <label htmlFor="inquiry">💬 문의 내용</label>
+            <div css={row}>
+              <label htmlFor="tel">📞 연락처</label>
 
-            <textarea
-              id="inquiry"
-              {...register('inquiry', {
-                required: '문의 내용이 비어있습니다.',
-              })}
-              placeholder="문의 내용을 입력해주세요."
-              rows={12}
-            />
+              <input
+                id="tel"
+                type="tel"
+                {...register('tel', {
+                  required: '연락처가 비어있습니다.',
+                })}
+                placeholder="연락처를 입력해주세요."
+              />
 
-            {errors.inquiry && (
-              <FormErrorMessage message={errors.inquiry.message || ''} />
-            )}
-          </div>
+              {errors.tel && (
+                <FormErrorMessage message={errors.tel.message || ''} />
+              )}
+            </div>
 
-          <button type="submit" css={submit} disabled={!isValid || isCreating}>
-            <span>{isCreating ? '전송 중...' : '상담 신청하기'}</span>
-          </button>
-        </form>
-      </FadeInContent>
+            <div css={row}>
+              <label htmlFor="inquiry">💬 문의 내용</label>
+
+              <textarea
+                id="inquiry"
+                {...register('inquiry', {
+                  required: '문의 내용이 비어있습니다.',
+                })}
+                placeholder="문의 내용을 입력해주세요."
+                rows={12}
+              />
+
+              {errors.inquiry && (
+                <FormErrorMessage message={errors.inquiry.message || ''} />
+              )}
+            </div>
+
+            <button
+              type="submit"
+              css={submit}
+              disabled={!isValid || isCreating}
+            >
+              <span>{isCreating ? '전송 중...' : '상담 신청하기'}</span>
+            </button>
+          </form>
+        </FadeInContent>
+      )}
     </div>
   );
 }
