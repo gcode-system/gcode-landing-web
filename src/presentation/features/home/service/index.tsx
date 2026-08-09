@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
 import { HomeServiceType } from '@infrastructure/dtos/home';
@@ -23,7 +24,7 @@ export function Service({
       <Slide
         title={
           <h1>
-            🙌 <span className={TmonMonsori.className}>부경포스넷</span>의
+            🙌 <span className={TmonMonsori.className}>{COMPANY_NAME}</span>의
             서비스
           </h1>
         }

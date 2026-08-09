@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useEffect } from 'react';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
@@ -32,7 +33,7 @@ export default function IntroductionPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>부경포스넷 | 회사소개</title>
+        <title>{COMPANY_NAME} | 회사소개</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

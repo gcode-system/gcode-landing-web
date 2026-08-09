@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { getSelectorsByUserAgent } from 'react-device-detect';
@@ -70,7 +71,7 @@ export default function HomePage({
       useLenis
     >
       <Head>
-        <title>부경포스넷</title>
+        <title>{COMPANY_NAME}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

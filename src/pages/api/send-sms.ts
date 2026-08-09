@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import net from 'net';
 import dayjs from 'dayjs';
@@ -164,7 +165,7 @@ export default async function handler(
   const currentDate = dayjs().format('YYYY-MM-DD HH:mm:ss');
 
   const messageContent =
-    `부경포스넷 홈페이지에서 '${name}'님으로부터 문의가 접수되었습니다.\n` +
+    `${COMPANY_NAME} 홈페이지에서 '${name}'님으로부터 문의가 접수되었습니다.\n` +
     `(${currentDate})\n\n` +
     `· 성함: ${name}\n` +
     `· 지역: ${location}\n` +
@@ -176,7 +177,7 @@ export default async function handler(
     tel: normalizedReceiveNumber,
     cb: normalizedSendNumber,
     msg: messageContent,
-    title: '부경포스넷 상담 문의',
+    title: `${COMPANY_NAME} 상담 문의`,
     date: '',
     charset: 'utf-8',
   };

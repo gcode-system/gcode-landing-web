@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { getTitleData } from '@application/firebase/services/common';
@@ -34,7 +35,7 @@ export default function ProductPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>부경포스넷 | 제품소개</title>
+        <title>{COMPANY_NAME} | 제품소개</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

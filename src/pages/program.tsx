@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useEffect } from 'react';
 import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
@@ -30,7 +31,7 @@ export default function ProgramPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>부경포스넷 | 프로그램소개</title>
+        <title>{COMPANY_NAME} | 프로그램소개</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useScroll } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -88,8 +89,8 @@ export function Solution({
   return (
     <div css={container}>
       <SectionTitle
-        title="부경포스넷 라인업"
-        desc_1="매년 오르는 인건비와 매장 운영비, 부경포스넷이 확실한 해답입니다."
+        title={`${COMPANY_NAME} 라인업`}
+        desc_1={`매년 오르는 인건비와 매장 운영비, ${COMPANY_NAME}이 확실한 해답입니다.`}
         desc_2="효율은 높이고 부담은 줄이는 업종별 맞춤형 결제 솔루션"
         href="/introduction"
       />

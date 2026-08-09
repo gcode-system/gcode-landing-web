@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import Marquee from 'react-fast-marquee';
 import { HomeVendorType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
@@ -30,7 +31,7 @@ export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
   return (
     <div css={container}>
       <h1 css={title}>
-        <span className={TmonMonsori.className}>부경포스넷</span>
+        <span className={TmonMonsori.className}>{COMPANY_NAME}</span>
         {'과 함께하는 파트너사'}
       </h1>
 

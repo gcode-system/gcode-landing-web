@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useEffect } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>부경포스넷 | 개인정보 처리방침</title>
+        <title>{COMPANY_NAME} | 개인정보 처리방침</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

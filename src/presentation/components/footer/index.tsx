@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { hamburgerState } from '@application/recoil/hamburger';
 import { css } from '@emotion/react';
 import Link from 'next/link';
@@ -117,7 +118,7 @@ export function Footer(): React.ReactNode {
       </ul>
 
       <p css={copyright}>
-        {`Copyright ${new Date().getFullYear()} 부경포스넷.co.LTD All right reserved.`}
+        {`Copyright ${new Date().getFullYear()} ${COMPANY_NAME}.co.LTD All right reserved.`}
       </p>
     </footer>
   );

@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { HomeStoreType } from '@infrastructure/dtos/home';
 import { Slide } from '@presentation/components/slide';
 import { TmonMonsori } from '@presentation/utils/font';
@@ -25,7 +26,7 @@ export function Store({
       <Slide
         title={
           <h1>
-            🤝 <span className={TmonMonsori.className}>부경포스넷</span>과
+            🤝 <span className={TmonMonsori.className}>{COMPANY_NAME}</span>과
             함께하는 매장들
           </h1>
         }

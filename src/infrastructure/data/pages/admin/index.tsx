@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { AdminPageTypes } from './types';
 
 export const adminPages: AdminPageTypes[] = [
@@ -13,22 +14,22 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeAdvantage',
         url: '/admin/home/advantage',
-        title: '🏆 부경포스넷 혜택',
+        title: `🏆 ${COMPANY_NAME} 혜택`,
       },
       {
         id: 'homeSolutions',
         url: '/admin/home/solution',
-        title: '📦 부경포스넷 제품',
+        title: `📦 ${COMPANY_NAME} 제품`,
       },
       {
         id: 'homeServices',
         url: '/admin/home/service',
-        title: '🛠️ 부경포스넷 서비스',
+        title: `🛠️ ${COMPANY_NAME} 서비스`,
       },
       {
         id: 'homeMerits',
         url: '/admin/home/merit',
-        title: '👍 부경포스넷 장점',
+        title: `👍 ${COMPANY_NAME} 장점`,
       },
       {
         id: 'homeComparisons',
@@ -38,7 +39,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homeStores',
         url: '/admin/home/store',
-        title: '🤝 부경포스넷 가맹점',
+        title: `🤝 ${COMPANY_NAME} 가맹점`,
       },
       {
         id: 'homeReviews',
@@ -48,12 +49,12 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'homePartners',
         url: '/admin/home/partner',
-        title: '⭐️ 부경포스넷 파트너',
+        title: `⭐️ ${COMPANY_NAME} 파트너`,
       },
       {
         id: 'homeVendors',
         url: '/admin/home/vendor',
-        title: '📌 부경포스넷 벤사',
+        title: `📌 ${COMPANY_NAME} 벤사`,
       },
     ],
   },
@@ -64,7 +65,7 @@ export const adminPages: AdminPageTypes[] = [
       {
         id: 'introduction',
         url: '/admin/introduction',
-        title: '🏢 부경포스넷소개',
+        title: `🏢 ${COMPANY_NAME}소개`,
       },
       {
         id: 'productTypes',

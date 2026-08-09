@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { Title } from '@presentation/components/title';
 import { TitleType } from '@infrastructure/dtos/common';
 import { IntroductionType } from '@infrastructure/dtos/introduction';
@@ -35,7 +36,7 @@ export function Introduction({
             pageTitle={introductionTitle.pageTitle}
             title_1={introductionTitle.title_1}
             // title_2={introductionTitle.title_2}
-            title_2={'부경포스넷을 소개합니다.'}
+            title_2={`${COMPANY_NAME}을 소개합니다.`}
           />
         )}
 

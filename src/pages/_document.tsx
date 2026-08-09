@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { Head, Html, Main, NextScript } from 'next/document';
 
 export default function Document() {
@@ -6,7 +7,7 @@ export default function Document() {
       <Head>
         <meta
           property="og:title"
-          content="부울경 사장님들의 압도적인 선택! 부경포스넷"
+          content={`부울경 사장님들의 압도적인 선택! ${COMPANY_NAME}`}
         />
         <meta
           property="og:description"

@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { useMedia } from 'react-use';
 import { SwiperSlide } from 'swiper/react';
 import { HomeMeritType } from '@infrastructure/dtos/home';
@@ -23,7 +24,7 @@ export function Merit({
       <Slide
         title={
           <h1>
-            👍 <span className={TmonMonsori.className}>부경포스넷</span>의 장점
+            👍 <span className={TmonMonsori.className}>{COMPANY_NAME}</span>의 장점
           </h1>
         }
         dataLength={data.length}
