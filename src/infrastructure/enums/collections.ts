@@ -1,6 +1,7 @@
 export enum CollectionEnum {
   BUSINESSES = 'businesses',
   CONTACTS = 'contacts',
+  COMMON_PAGES = 'commonPages',
   FAQS = 'faqs',
   HOME_BANNERS = 'homeBanners',
   HOME_ADVANTAGE = 'homeAdvantage',

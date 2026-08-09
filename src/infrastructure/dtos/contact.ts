@@ -5,6 +5,8 @@ export type ContactType = {
   email?: string;
   tel: string;
   inquiry: string;
+  sourcePage?: string;
+  product?: string;
   createdAt: string;
   updatedAt: string;
 };

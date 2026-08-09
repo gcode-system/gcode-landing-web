@@ -95,6 +95,17 @@ export const adminPages: AdminPageTypes[] = [
     ],
   },
   {
+    id: 'common',
+    title: '공통페이지',
+    children: [
+      {
+        id: 'commonPages',
+        url: '/admin/common',
+        title: '🧩 공통영역 관리',
+      },
+    ],
+  },
+  {
     id: 'pos',
     title: '포스기',
     children: [

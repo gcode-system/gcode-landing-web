@@ -8,6 +8,8 @@ type SmsRequestBody = {
   location?: string;
   tel?: string;
   inquiry?: string;
+  sourcePage?: string;
+  product?: string;
 };
 
 const ICODE_HOST = '211.172.232.124';
@@ -123,6 +125,8 @@ export default async function handler(
   const location = body.location?.trim();
   const tel = body.tel?.trim();
   const inquiry = body.inquiry?.trim();
+  const sourcePage = body.sourcePage?.trim();
+  const product = body.product?.trim();
 
   if (!name || !location || !tel || !inquiry) {
     return res.status(400).json({
@@ -167,6 +171,8 @@ export default async function handler(
   const messageContent =
     `${COMPANY_NAME} 홈페이지에서 '${name}'님으로부터 문의가 접수되었습니다.\n` +
     `(${currentDate})\n\n` +
+    `${sourcePage ? `· 유입페이지: ${sourcePage}\n` : ''}` +
+    `${product ? `· 선택상품: ${product}\n` : ''}` +
     `· 성함: ${name}\n` +
     `· 지역: ${location}\n` +
     `· 연락처: ${tel}\n` +
