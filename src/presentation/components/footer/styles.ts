@@ -282,6 +282,7 @@ export const inquiryTels = css`
     padding: 0;
     width: 100%;
     gap: 0;
+    word-break: break-all;
 
     .division {
       display: none;
@@ -290,7 +291,7 @@ export const inquiryTels = css`
     > a {
       position: relative;
       flex: 1;
-      padding: 1.88rem 2.4rem;
+      padding: 1.88rem 1.6rem;
       flex-direction: column;
       align-items: flex-start;
       gap: 1.2rem;
@@ -329,7 +330,7 @@ export const inquiryTels = css`
     }
 
     > a p {
-      font-size: 16px;
+      font-size: max(1.6rem, 3.8vw);
     }
 
     > a div {
@@ -337,7 +338,7 @@ export const inquiryTels = css`
     }
 
     > a div span {
-      font-size: 24px;
+      font-size: max(2.2rem, 6.4vw);
     }
   }
 `;
