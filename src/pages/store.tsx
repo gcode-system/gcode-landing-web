@@ -4,25 +4,20 @@ import { GetServerSideProps } from 'next';
 import { useRouter } from 'next/router';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
-import { getCommonPageData } from '@application/firebase/services/commonPage';
 import { getTitleData } from '@application/firebase/services/common';
 import { getStoresData } from '@application/firebase/services/store';
 import { TitleType } from '@infrastructure/dtos/common';
-import { CommonPageType } from '@infrastructure/dtos/common_page';
 import { StoreType } from '@infrastructure/dtos/store';
 import { BaseLayout } from '@presentation/layout/base';
-import { CommonPageSection } from '@presentation/features/commonPage';
 import { Store } from '@presentation/features/store';
 import Head from 'next/head';
 
 export default function StorePage({
   titleData,
   storesData,
-  commonPageData,
 }: {
   titleData: TitleType;
   storesData: StoreType[];
-  commonPageData: CommonPageType;
 }) {
   const router = useRouter();
   const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
@@ -43,24 +38,20 @@ export default function StorePage({
       </Head>
 
       <Store initialPage={page} title={titleData} data={storesData} />
-
-      <CommonPageSection data={commonPageData} />
     </BaseLayout>
   );
 }
 
 export const getServerSideProps: GetServerSideProps = async () => {
-  const [titleData, storesData, commonPageData] = await Promise.all([
+  const [titleData, storesData] = await Promise.all([
     getTitleData('store'),
     getStoresData(),
-    getCommonPageData('store'),
   ]);
 
   return {
     props: {
       titleData,
       storesData,
-      commonPageData,
     },
   };
 };

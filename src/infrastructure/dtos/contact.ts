@@ -7,6 +7,8 @@ export type ContactType = {
   inquiry: string;
   sourcePage?: string;
   product?: string;
+  productId?: string;
+  productIds?: string[];
   createdAt: string;
   updatedAt: string;
 };

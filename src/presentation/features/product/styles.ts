@@ -258,17 +258,6 @@ export const modalButtons = css`
   position: relative;
   display: flex;
   border-top: 0.1rem solid #eeeeee;
-
-  &::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 0.1rem;
-    height: 100%;
-    background: #eeeeee;
-  }
 `;
 
 export const modalButton = css`
@@ -293,13 +282,178 @@ export const modalButton = css`
 `;
 
 export const modalCloseButton = css`
+  background: #cccccc;
+`;
+
+export const faqSection = css`
+  padding: 6rem 4rem;
+  border-top: 0.1rem solid #eeeeee;
+
+  @media ${breakPoints.lgDown} {
+    padding: 4rem 2rem;
+  }
+`;
+
+export const faqTitle = css`
+  margin-bottom: 2.4rem;
+  font-weight: 700;
+  font-size: max(2.6rem, 2.1vw);
+  line-height: 130%;
+`;
+
+export const faqItems = css`
+  display: flex;
+  flex-direction: column;
+  border: 0.1rem solid #eeeeee;
+  border-radius: 0.5rem;
+  overflow: hidden;
+`;
+
+export const faqItem = css`
+  position: relative;
+  border: 0.2rem solid transparent;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  overflow: hidden;
+
+  &:nth-of-type(even) {
+    background: #f5f5f5;
+  }
+
+  summary {
+    padding: 2rem 2.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    span {
+      font-weight: 500;
+      line-height: 160%;
+      font-size: max(1.7rem, 1.2vw);
+    }
+
+    svg {
+      flex: 0 0 auto;
+      width: max(2.4rem, 1vw);
+      aspect-ratio: 1 / 1;
+      transition: all 0.15s ease;
+    }
+
+    path {
+      fill: #000000;
+    }
+  }
+
+  &[open] {
+    border-color: #2d5af0;
+
+    summary {
+      background: #2d5af0;
+      color: #ffffff;
+    }
+
+    svg {
+      transform: scaleY(-1);
+    }
+
+    path {
+      fill: #ffffff;
+    }
+  }
+`;
+
+export const answer = css`
+  padding: 2rem 2.4rem;
+  white-space: pre-wrap;
+  line-height: 165%;
+  font-size: max(1.6rem, 1.1vw);
   background: #ffffff;
 `;
 
-export const modalContactButton = css`
-  background: #2d5af0;
+export const inquirySection = css`
+  padding: 6rem 4rem;
+  border-top: 0.1rem solid #eeeeee;
+  scroll-margin-top: 2rem;
+
+  @media ${breakPoints.lgDown} {
+    padding: 4rem 2rem;
+  }
+`;
+
+export const inquiryTitle = css`
+  font-weight: 700;
+  font-size: max(2.6rem, 2.1vw);
+  line-height: 130%;
+`;
+
+export const inquiryDescription = css`
+  margin-top: 1rem;
+  color: #666666;
+  line-height: 160%;
+  font-size: max(1.4rem, 0.9vw);
+`;
+
+export const inquiryForm = css`
+  margin-top: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6rem;
+
+  small {
+    color: #777777;
+    line-height: 150%;
+    font-size: 1.3rem;
+  }
+`;
+
+export const inquiryRadioGroup = css`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  @media ${breakPoints.lgDown} {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+`;
+
+export const inquiryRadioOption = css`
+  padding: 1.4rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 0.1rem solid #dddddd;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+
+  input[type='radio'] {
+    flex: 0 0 auto;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    border: 0;
+    accent-color: #2d5af0;
+    cursor: pointer;
+  }
 
   span {
-    color: #ffffff;
+    font-weight: 600;
+    line-height: 150%;
+    font-size: max(1.5rem, 1vw);
+  }
+
+  &:has(input:checked) {
+    border-color: #2d5af0;
+    background: #f5f7ff;
   }
 `;

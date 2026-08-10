@@ -38,7 +38,7 @@ export const form = css`
     border-bottom: 0.1rem solid rgba(0, 0, 0, 0.1);
   }
 
-  select { 
+  select {
     width: 100%;
     border: 0.1rem solid rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
@@ -158,7 +158,7 @@ export const item = css`
     background: #eeeeee;
   }
 
-  select { 
+  select {
     width: 100%;
     border: 0.1rem solid rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
@@ -237,7 +237,7 @@ export const linkButton = css`
   padding: 1.2rem 0;
   width: 13.2rem;
   border-radius: 0.5rem;
-  background: #eeeeee;
+  background: #cccccc;
   text-align: center;
   transition: all 0.15s ease;
 

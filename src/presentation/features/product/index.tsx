@@ -10,6 +10,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import type { ParsedUrlQueryInput } from 'querystring';
 import { useEffect, useMemo, useState } from 'react';
+import { ProductFaq } from './faq';
+import { ProductInquiry } from './inquiry';
 import {
   activeTypeButton,
   categoryBackButton,
@@ -23,7 +25,6 @@ import {
   modalButton,
   modalButtons,
   modalCloseButton,
-  modalContactButton,
   modalContent,
   modalInner,
   typeButton,
@@ -380,12 +381,6 @@ export function Product({
     );
   };
 
-  const handleContactClick = () => {
-    document.body.style.overflow = '';
-    setSelectedProduct(null);
-    setIsModalOpen(false);
-  };
-
   return (
     <>
       <div css={container}>
@@ -484,6 +479,13 @@ export function Product({
                   dangerouslySetInnerHTML={{ __html: selectedProduct.content }}
                 />
               )}
+
+              <ProductFaq
+                title={selectedProduct.faqTitle}
+                faqs={selectedProduct.faqs}
+              />
+
+              <ProductInquiry product={selectedProduct} />
             </div>
 
             <div css={modalButtons}>
@@ -497,17 +499,6 @@ export function Product({
               >
                 <span>닫기</span>
               </button>
-
-              <Link
-                href="/contact"
-                css={css`
-                  ${modalButton};
-                  ${modalContactButton};
-                `}
-                onClick={handleContactClick}
-              >
-                <span>문의하기</span>
-              </Link>
             </div>
           </div>
         </div>

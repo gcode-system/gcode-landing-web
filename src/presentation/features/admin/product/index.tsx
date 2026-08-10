@@ -59,7 +59,7 @@ const headerTemplate =
   '6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 5.2rem auto';
 
 const tableTemplate =
-  '2.2rem 2.8rem 6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 4rem';
+  '2.2rem 2.8rem 6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 13.2rem 13.2rem 4rem';
 
 const selectInput = css`
   padding: 0.8rem 0;
@@ -80,7 +80,7 @@ const parentRow = css`
 const childRows = css`
   width: 100%;
   padding-left: 4rem;
-  background: #f8f9fb;
+  background: #eeeeee;
   border-top: 0.1rem solid #eeeeee;
 `;
 
@@ -810,6 +810,9 @@ export function AdminProduct({
         createdAt: dayjs().toISOString(),
         updatedAt: dayjs().toISOString(),
         thumbnailUrl: '',
+        faqTitle: 'FAQ',
+        faqs: [],
+        inquiryEnabled: true,
       };
 
       const nextData = [...data, preparedNewData];
@@ -1004,6 +1007,8 @@ export function AdminProduct({
             <span css={alignLeftLabel}>이름</span>
             <span css={alignLeftLabel}>설명</span>
             <span>상세 페이지 수정</span>
+            <span>FAQ 관리</span>
+            <span>문의 상품 관리</span>
             <span>순서</span>
           </Grid>
         </div>
@@ -1147,6 +1152,20 @@ export function AdminProduct({
                       css={linkButton}
                     >
                       <span>상세 페이지 수정</span>
+                    </Link>
+
+                    <Link
+                      href={`/admin/product/${product.id}/faq`}
+                      css={linkButton}
+                    >
+                      <span>FAQ 관리</span>
+                    </Link>
+
+                    <Link
+                      href={`/admin/product/${product.id}/inquiry`}
+                      css={linkButton}
+                    >
+                      <span>문의 상품 관리</span>
                     </Link>
 
                     <input
@@ -1300,6 +1319,20 @@ export function AdminProduct({
                               css={linkButton}
                             >
                               <span>상세 페이지 수정</span>
+                            </Link>
+
+                            <Link
+                              href={`/admin/product/${childProduct.id}/faq`}
+                              css={linkButton}
+                            >
+                              <span>FAQ 관리</span>
+                            </Link>
+
+                            <Link
+                              href={`/admin/product/${childProduct.id}/inquiry`}
+                              css={linkButton}
+                            >
+                              <span>문의 상품 관리</span>
                             </Link>
 
                             <input
