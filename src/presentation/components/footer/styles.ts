@@ -330,7 +330,7 @@ export const inquiryTels = css`
     }
 
     > a p {
-      font-size: max(1.6rem, 3.8vw);
+      font-size: max(1.5rem, 3.4vw);
     }
 
     > a div {
@@ -338,7 +338,7 @@ export const inquiryTels = css`
     }
 
     > a div span {
-      font-size: max(2.2rem, 6.4vw);
+      font-size: max(2rem, 6vw);
     }
   }
 `;

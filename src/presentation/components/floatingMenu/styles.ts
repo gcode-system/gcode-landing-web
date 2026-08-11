@@ -28,6 +28,6 @@ export const container = css`
     right: ${mobilePaddingHorizontal};
     bottom: 4.4rem;
     gap: 0.8rem;
-    width: 10.8rem;
+    width: 9.6rem;
   }
 `;
