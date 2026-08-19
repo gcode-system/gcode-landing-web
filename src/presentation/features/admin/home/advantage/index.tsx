@@ -216,8 +216,7 @@ export function AdminAdvantage({
     <div css={container}>
       <div css={header}>
         <p css={helpText}>
-          이미지 추가 버튼으로 여러 이미지를 넣거나 제목, 문단, 목록 등 원하는
-          형태로 자유롭게 구성할 수 있습니다.
+          {` `}
           {isLegacyMode && (
             <>
               <br />

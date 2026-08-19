@@ -1,20 +1,7 @@
-import { ChangeEvent, useMemo, useState } from 'react';
-import { css } from '@emotion/react';
-import dayjs from 'dayjs';
-import { doc, setDoc } from 'firebase/firestore';
-import {
-  deleteObject,
-  getDownloadURL,
-  ref,
-  uploadBytes,
-} from 'firebase/storage';
-import { BeatLoader } from 'react-spinners';
-import { toast } from 'react-toastify';
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
-import { firebaseDB, firebaseStorage } from 'initFirebase';
+import { css } from '@emotion/react';
 import { GreetingType } from '@infrastructure/dtos/greeting';
 import { CollectionEnum } from '@infrastructure/enums/collections';
-import { palette } from '@presentation/assets/styles/palette';
 import {
   button,
   buttons,
@@ -23,6 +10,19 @@ import {
   heightFixedButton,
   updateButton,
 } from '@presentation/assets/styles/common';
+import { palette } from '@presentation/assets/styles/palette';
+import dayjs from 'dayjs';
+import { doc, setDoc } from 'firebase/firestore';
+import {
+  deleteObject,
+  getDownloadURL,
+  ref,
+  uploadBytes,
+} from 'firebase/storage';
+import { firebaseDB, firebaseStorage } from 'initFirebase';
+import { ChangeEvent, useMemo, useState } from 'react';
+import { BeatLoader } from 'react-spinners';
+import { toast } from 'react-toastify';
 import {
   contentPanel,
   editorArea,
@@ -202,9 +202,7 @@ export function AdminGreeting({
     <div css={container}>
       <div css={header}>
         <div>
-          <p css={helpText}>
-            대표 이미지와 인사말 본문을 직접 수정할 수 있습니다.
-          </p>
+          <p css={helpText}>{` `}</p>
         </div>
 
         <div css={buttons}>
@@ -249,7 +247,10 @@ export function AdminGreeting({
 
           {desktopPreviewUrl ? (
             <div css={imagePreview('portrait')}>
-              <img src={desktopPreviewUrl} alt="데스크탑 대표 이미지 미리보기" />
+              <img
+                src={desktopPreviewUrl}
+                alt="데스크탑 대표 이미지 미리보기"
+              />
             </div>
           ) : (
             <div css={imagePreviewEmpty('portrait')}>
@@ -308,9 +309,7 @@ export function AdminGreeting({
           <div css={editorArea}>
             <SimpleEditor
               initialContent={data.content}
-              onUpdate={(content) =>
-                setData((prev) => ({ ...prev, content }))
-              }
+              onUpdate={(content) => setData((prev) => ({ ...prev, content }))}
             />
           </div>
         </section>
