@@ -63,9 +63,14 @@ export const adminPages: AdminPageTypes[] = [
     title: '상세페이지',
     children: [
       {
+        id: 'greeting',
+        url: '/admin/greeting',
+        title: '👋 대표인사말',
+      },
+      {
         id: 'introduction',
         url: '/admin/introduction',
-        title: `🏢 ${COMPANY_NAME}소개`,
+        title: '🏢 사업소개',
       },
       {
         id: 'productTypes',

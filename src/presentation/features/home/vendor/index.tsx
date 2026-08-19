@@ -1,14 +1,14 @@
 import { COMPANY_NAME } from '@/constants/company';
-import Marquee from 'react-fast-marquee';
 import { HomeVendorType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
+import Marquee from 'react-fast-marquee';
 import { container, items, marqueeItem, title } from './styles';
 
 export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
-  const rowItemLength = 11;
-  const numRows = Math.ceil(data.length / rowItemLength);
+  const rowCount = 1;
+  const rowItemLength = Math.ceil(data.length / rowCount);
 
-  const rows = Array.from({ length: numRows }, (_, rowIndex) => {
+  const rows = Array.from({ length: rowCount }, (_, rowIndex) => {
     const items = data.slice(
       rowIndex * rowItemLength,
       (rowIndex + 1) * rowItemLength,

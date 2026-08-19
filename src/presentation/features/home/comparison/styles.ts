@@ -1,6 +1,6 @@
 import { css } from '@emotion/react';
-import { breakPoints } from '@presentation/assets/styles/responsive';
 import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: relative;
@@ -14,6 +14,7 @@ export const title = css`
   padding: 0 0.4rem;
 
   h1 {
+    line-height: 1.5;
     font-weight: 500;
     font-size: max(2rem, 1.15vw);
   }

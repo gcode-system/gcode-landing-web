@@ -33,10 +33,10 @@ export function Introduction({
       <div css={introductionContainer}>
         {introductionTitle && (
           <Title
-            pageTitle={introductionTitle.pageTitle}
+            pageTitle="사업소개"
             title_1={introductionTitle.title_1}
             // title_2={introductionTitle.title_2}
-            title_2={`${COMPANY_NAME}을 소개합니다.`}
+            title_2={`${COMPANY_NAME}의 사업을 소개합니다.`}
           />
         )}
 

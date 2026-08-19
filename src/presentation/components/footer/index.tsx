@@ -133,16 +133,16 @@ export function Footer(): React.ReactNode {
             </p>
 
             <div css={navs}>
-              <Link target="_blank" href={`/`}>
+              <Link target="_blank" href={`https://m.blog.naver.com/gcodenet`}>
                 <img src="/images/common/footer/blog.png" alt="blog" />
               </Link>
-              <Link target="_blank" href={`/`}>
+              <Link target="_blank" href={`https://m.blog.naver.com/gcodenet`}>
                 <img src="/images/common/footer/youtube.png" alt="youtube" />
               </Link>
-              <Link target="_blank" href={`/`}>
+              <Link target="_blank" href={`https://m.blog.naver.com/gcodenet`}>
                 <img src="/images/common/footer/insta.png" alt="insta" />
               </Link>
-              <Link target="_blank" href={`/`}>
+              <Link target="_blank" href={`http://pf.kakao.com/_PrauK/chat`}>
                 <img src="/images/common/footer/channel.png" alt="channel" />
               </Link>
             </div>

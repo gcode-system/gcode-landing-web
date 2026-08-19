@@ -4,7 +4,7 @@ import { mobilePaddingHorizontal } from '@presentation/assets/styles/variables';
 
 export const container = css`
   position: relative;
-  padding: 12.6rem 0 10.8rem;
+  padding: 14.6rem 0 10.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,6 +13,48 @@ export const container = css`
   @media ${breakPoints.lgDown} {
     padding: 7.2rem 0 6.8rem;
     gap: 4rem;
+  }
+`;
+
+export const headingGroup = css`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6.8rem;
+
+  @media ${breakPoints.lgDown} {
+    gap: 4.2rem;
+  }
+`;
+
+export const headline = css`
+  padding: 0 2rem;
+  text-align: center;
+  white-space: break-spaces;
+  word-break: keep-all;
+  line-height: 1.35;
+  font-weight: 700;
+  font-size: max(3.2rem, 3.2vw);
+
+  @media ${breakPoints.lgDown} {
+    padding: 0 ${mobilePaddingHorizontal};
+    font-size: min(7.4vw, 2.6rem);
+  }
+`;
+
+export const headlineBrand = css`
+  color: #bd2323;
+
+  &.inMainPage {
+    position: relative;
+    top: -0.6rem;
+  }
+
+  @media ${breakPoints.lgDown} {
+    &.inMainPage {
+      top: -0.3rem;
+    }
   }
 `;
 

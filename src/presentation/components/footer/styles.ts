@@ -261,6 +261,25 @@ export const inquiryTels = css`
     align-items: center;
     gap: 12px;
     color: #ffffff;
+
+    &:before {
+      margin-right: -0.6rem;
+      content: '';
+      width: 3.2rem;
+      height: 3.2rem;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    &:nth-child(1):before {
+      background-image: url('/images/common/footer/contact.png');
+    }
+
+    &:nth-child(3):before {
+      background-image: url('/images/common/footer/cs.png');
+    }
   }
 
   > a p {
@@ -296,36 +315,21 @@ export const inquiryTels = css`
       align-items: flex-start;
       gap: 1.2rem;
 
+      &:before {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        width: 40px;
+        height: 40px;
+        opacity: 0.3;
+      }
+
       &:nth-child(1) {
         background: #003191;
-
-        &:before {
-          content: '';
-          position: absolute;
-          right: 8px;
-          top: 8px;
-          width: 40px;
-          height: 40px;
-          background: url('/images/common/footer/contact.png') no-repeat center
-            center/cover;
-          opacity: 0.3;
-        }
       }
 
       &:nth-child(3) {
         background: #002368;
-
-        &:before {
-          content: '';
-          position: absolute;
-          right: 8px;
-          top: 8px;
-          width: 40px;
-          height: 40px;
-          background: url('/images/common/footer/cs.png') no-repeat center
-            center/cover;
-          opacity: 0.3;
-        }
       }
     }
 

@@ -30,8 +30,9 @@ export type HomeMessageType = {
 
 export type HomeAdvantageType = {
   id: string;
-  desktopImgUrl: string;
-  mobileImgUrl: string;
+  content?: string;
+  desktopImgUrl?: string;
+  mobileImgUrl?: string;
   createdAt: string;
   updatedAt: string;
 };

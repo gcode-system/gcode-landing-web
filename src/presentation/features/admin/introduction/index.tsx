@@ -272,7 +272,7 @@ export function AdminIntroduction({
         <ul css={items}>
           {visibleData.map((data, index) => (
             <li
-              key={data.createdAt}
+              key={data.id}
               css={css`
                 ${item};
                 ${changedData[data.id] ? activeItem : ''}

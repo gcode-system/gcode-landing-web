@@ -10,7 +10,7 @@ export function Comparison({
   isMobile: boolean;
   data: HomeComparisonType[];
 }): React.ReactNode {
-  const slidesPerView = isMobile ? 1 : 2;
+  const slidesPerView = isMobile ? 1 : 1;
 
   return (
     <div css={container}>

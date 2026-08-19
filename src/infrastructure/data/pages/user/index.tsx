@@ -142,10 +142,14 @@ export const createUserPages = ({
     },
     {
       title: '회사소개',
-      link: '/introduction',
+      link: '/greeting',
       items: [
         {
-          title: '회사소개',
+          title: '대표인사말',
+          link: '/greeting',
+        },
+        {
+          title: '사업소개',
           link: '/introduction',
         },
       ],
