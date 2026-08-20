@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { isMobile } from 'react-device-detect';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { css } from '@emotion/react';
 import { AdminPageTypes } from '@infrastructure/data/pages/admin/types';
 import { adminPages } from '@infrastructure/data/pages/admin';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { DesktopPage } from '@presentation/components/desktopPage';
 import { AdminAuth } from '@presentation/features/admin/auth';
 import { AuthLayoutProps } from './types';
@@ -30,13 +30,9 @@ export function AuthLayout(props: AuthLayoutProps): React.ReactNode {
   const { children } = props;
   const router = useRouter();
   const { data: session, status } = useSession();
-  const [isClientSideMobile, setIsClientSideMobile] = useState(false);
+  const isMobile = useMediaQuery(breakPoints.lgDown);
 
-  useEffect(() => {
-    setIsClientSideMobile(isMobile);
-  }, []);
-
-  if (isClientSideMobile) {
+  if (isMobile) {
     return <DesktopPage />;
   }
 

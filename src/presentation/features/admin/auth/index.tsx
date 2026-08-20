@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { signIn } from 'next-auth/react';
 import MD5 from 'crypto-js/md5';
-import { isMobile } from 'react-device-detect';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { BeatLoader } from 'react-spinners';
 import { toast } from 'react-toastify';
 import { palette } from '@presentation/assets/styles/palette';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { container, form, logo } from './styles';
 
 export function AdminAuth(): React.ReactNode {
   const router = useRouter();
+  const isMobile = useMediaQuery(breakPoints.lgDown);
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);

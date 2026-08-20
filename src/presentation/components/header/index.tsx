@@ -8,8 +8,9 @@ import useDetectScroll from '@smakss/react-scroll-direction';
 import { Divide } from 'hamburger-react';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
-import { isDesktop } from 'react-device-detect';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { useRecoilState, useRecoilValue } from 'recoil';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import {
   activeMobileTelButton,
   appearContainer,
@@ -30,6 +31,7 @@ export function Header(): React.ReactNode {
   const [isShowHeader, setIsShowHeader] = useState<boolean>(false);
   const [isMouseOverHeader, setIsMouseOverHeader] = useState<boolean>(false);
   const isMainPage = router.pathname === '/';
+  const isDesktop = useMediaQuery('(min-width: 992px)');
 
   useEffect(() => {
     const shouldLockScroll = !isEndedIntroMotion || isHamburgerOpen;
@@ -116,6 +118,7 @@ export function Header(): React.ReactNode {
     isMouseOverHeader,
     scrollDir,
     scrollPosition,
+    isDesktop,
   ]);
 
   return headerContent;

@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { isMobile } from 'react-device-detect';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { Swiper, SwiperClass } from 'swiper/react';
 import { Autoplay, Grid } from 'swiper/modules';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { SlideProps } from './types';
 import { container, header, listItems, more, navigation } from './styles';
 
@@ -22,6 +23,7 @@ export function Slide(props: SlideProps): React.ReactNode {
   } = props;
 
   const swiperRef = useRef<SwiperClass | null>(null);
+  const isMobile = useMediaQuery(breakPoints.lgDown);
   const [isBeginning, setIsBeginning] = useState<boolean>(true);
   const [isEnd, setIsEnd] = useState<boolean>(false);
 

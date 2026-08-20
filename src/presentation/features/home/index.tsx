@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { useSetRecoilState } from 'recoil';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import {
@@ -15,6 +16,7 @@ import {
   HomeVendorType,
   HomeAdvantageType,
 } from '@infrastructure/dtos/home';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import { Banner } from './banner';
 import { Hero } from './hero';
 import { Advantage } from './advantage';
@@ -65,6 +67,7 @@ export function Home({
   isSkipIntroMotion: boolean;
 }): React.ReactNode {
   const setIsEndedIntroMotion = useSetRecoilState(introMotionState);
+  const isViewportMobile = useMediaQuery(breakPoints.lgDown, isMobile);
 
   useEffect(() => {
     setIsEndedIntroMotion(isSkipIntroMotion);
@@ -72,12 +75,12 @@ export function Home({
 
   return (
     <>
-      <Hero isMobile={isMobile} />
+      <Hero isMobile={isViewportMobile} />
 
       {/* 25.05.15 제거
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
         <Message
-          isMobile={isMobile}
+          isMobile={isViewportMobile}
           heroData={homeMessagesHeroData}
           messageData={homeMessagesData}
         />
@@ -87,30 +90,30 @@ export function Home({
       <Advantage data={homeAdvantageData} />
 
       {homeSolutionsData.length > 0 && (
-        <Solution isMobile={isMobile} data={homeSolutionsData} />
+        <Solution isMobile={isViewportMobile} data={homeSolutionsData} />
       )}
 
       {homeServicesData.length > 0 && (
-        <Service isMobile={isMobile} data={homeServicesData} />
+        <Service isMobile={isViewportMobile} data={homeServicesData} />
       )}
 
       {homeMeritsData.length > 0 && (
-        <Merit isMobile={isMobile} data={homeMeritsData} />
+        <Merit isMobile={isViewportMobile} data={homeMeritsData} />
       )}
 
       {homeComparisonsData.length > 0 && (
         <Comparison
-          isMobile={isMobile}
+          isMobile={isViewportMobile}
           data={homeComparisonsData.slice(0, 2)}
         />
       )}
 
       {homeStoresData.length > 0 && (
-        <Store isMobile={isMobile} data={homeStoresData} />
+        <Store isMobile={isViewportMobile} data={homeStoresData} />
       )}
 
       {homeReviewsData.length > 0 && (
-        <Review isMobile={isMobile} data={homeReviewsData} />
+        <Review isMobile={isViewportMobile} data={homeReviewsData} />
       )}
 
       {homePartnersData.length > 0 && <Partner data={homePartnersData} />}
@@ -120,7 +123,7 @@ export function Home({
       <Map />
 
       {homeBannersData.length > 0 && (
-        <Banner isMobile={isMobile} data={homeBannersData} />
+        <Banner isMobile={isViewportMobile} data={homeBannersData} />
       )}
     </>
   );
