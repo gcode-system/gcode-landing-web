@@ -47,7 +47,7 @@ export function Partner({
     <div css={container}>
       <div css={headingGroup}>
         <h2 css={headline}>
-          {'3만 5천 가맹점과'}
+          {'3만5천 가맹점과'}
           <br />
           {'부산,울산,경남 고객만족도 1위 기업'}
           <br />

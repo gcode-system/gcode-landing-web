@@ -195,7 +195,7 @@ export const inquiry = css`
   position: relative;
   width: 100%;
   height: 6.4rem;
-  background: #1147b2;
+  background: #c5121b;
   display: flex;
 
   &:before {
@@ -207,7 +207,7 @@ export const inquiry = css`
     height: 100%;
     border-top-right-radius: 3.2rem;
     border-bottom-right-radius: 3.2rem;
-    background: #003191;
+    background: #ae1017;
   }
 
   @media ${breakPoints.lgDown} {
@@ -325,11 +325,11 @@ export const inquiryTels = css`
       }
 
       &:nth-child(1) {
-        background: #003191;
+        background: #c01418;
       }
 
       &:nth-child(3) {
-        background: #002368;
+        background: #af0f11;
       }
     }
 

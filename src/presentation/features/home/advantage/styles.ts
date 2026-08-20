@@ -18,22 +18,6 @@ export const img = css`
   width: 100%;
 `;
 
-export const desktopImg = css`
-  display: block;
-
-  @media ${breakPoints.lgDown} {
-    display: none;
-  }
-`;
-
-export const mobileImg = css`
-  display: none;
-
-  @media ${breakPoints.lgDown} {
-    display: block;
-  }
-`;
-
 export const editorContent = css`
   width: 100%;
   color: #333333;

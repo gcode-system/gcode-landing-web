@@ -87,7 +87,7 @@ export function Home({
       )}
       */}
 
-      <Advantage data={homeAdvantageData} />
+      <Advantage isMobile={isViewportMobile} data={homeAdvantageData} />
 
       {homeSolutionsData.length > 0 && (
         <Solution isMobile={isViewportMobile} data={homeSolutionsData} />
