@@ -5,12 +5,14 @@ import Marquee from 'react-fast-marquee';
 import {
   brand,
   container,
+  desktopHeadline,
   desktopOnlySpace,
   headingGroup,
   headline,
   headlineBrand,
   items,
   marqueeItem,
+  mobileHeadline,
   mobileOnlyBreak,
   title,
 } from './styles';
@@ -46,29 +48,44 @@ export function Partner({
   return (
     <div css={container}>
       <div css={headingGroup}>
-        <h2 css={headline}>
+        <h2 css={[headline, desktopHeadline]}>
           <span
             css={headlineBrand}
             className={`${TmonMonsori.className} inMainPage`}
           >
-            {'3만5천 가맹점'}
+            {'부산,울산,경남'}
           </span>
+          {' 고객만족도 1위 기업'}
           <br />
           <span
             css={headlineBrand}
             className={`${TmonMonsori.className} inMainPage`}
           >
-            {'부산,울산,경남 고객만족도 1위'}
-          </span>
-          {' 기업'}
-          <br />
-          <span
-            css={headlineBrand}
-            className={`${TmonMonsori.className} inMainPage`}
-          >
+            {'3만5천 가맹점 '}
             {COMPANY_NAME}
           </span>
-          {'이 함께 합니다.'}
+          {'이 함께합니다'}
+        </h2>
+
+        <h2 css={[headline, mobileHeadline]}>
+          <span
+            css={headlineBrand}
+            className={`${TmonMonsori.className} inMainPage`}
+          >
+            {'부산,울산,경남'}
+          </span>
+          <br />
+          {'고객만족도 1위 기업'}
+          <br />
+          <span
+            css={headlineBrand}
+            className={`${TmonMonsori.className} inMainPage`}
+          >
+            {'3만5천 가맹점 '}
+            {COMPANY_NAME}
+          </span>
+          <br />
+          {'이 함께합니다'}
         </h2>
 
         <h1 css={title}>

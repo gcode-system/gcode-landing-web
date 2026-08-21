@@ -43,6 +43,22 @@ export const headline = css`
   }
 `;
 
+export const desktopHeadline = css`
+  display: block;
+
+  @media ${breakPoints.lgDown} {
+    display: none;
+  }
+`;
+
+export const mobileHeadline = css`
+  display: none;
+
+  @media ${breakPoints.lgDown} {
+    display: block;
+  }
+`;
+
 export const headlineBrand = css`
   color: #bd2323;
 
