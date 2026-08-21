@@ -61,7 +61,7 @@ export function Partner({
             css={headlineBrand}
             className={`${TmonMonsori.className} inMainPage`}
           >
-            {'3만5천 가맹점 '}
+            {'3만5천 가맹점과 '}
             {COMPANY_NAME}
           </span>
           {'이 함께합니다'}
@@ -81,7 +81,7 @@ export function Partner({
             css={headlineBrand}
             className={`${TmonMonsori.className} inMainPage`}
           >
-            {'3만5천 가맹점 '}
+            {'3만5천 가맹점과 '}
             {COMPANY_NAME}
           </span>
           <br />
