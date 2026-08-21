@@ -48,7 +48,7 @@ export const headlineBrand = css`
 
   &.inMainPage {
     position: relative;
-    top: -0.6rem;
+    top: -0.7rem;
   }
 
   @media ${breakPoints.lgDown} {

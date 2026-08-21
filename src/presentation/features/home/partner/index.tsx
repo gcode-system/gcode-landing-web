@@ -47,9 +47,20 @@ export function Partner({
     <div css={container}>
       <div css={headingGroup}>
         <h2 css={headline}>
-          {'3만5천 가맹점과'}
+          <span
+            css={headlineBrand}
+            className={`${TmonMonsori.className} inMainPage`}
+          >
+            {'3만5천 가맹점'}
+          </span>
           <br />
-          {'부산,울산,경남 고객만족도 1위 기업'}
+          <span
+            css={headlineBrand}
+            className={`${TmonMonsori.className} inMainPage`}
+          >
+            {'부산,울산,경남 고객만족도 1위'}
+          </span>
+          {' 기업'}
           <br />
           <span
             css={headlineBrand}
