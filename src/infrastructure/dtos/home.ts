@@ -103,7 +103,10 @@ export type HomeReviewType = {
   id: string;
   name: string;
   comment: string;
-  rating: string;
+  imgUrl?: string;
+  logoImgUrl?: string;
+  representative?: string;
+  rating?: string; // legacy field kept for existing Firestore documents
   order: number;
   createdAt: string;
   updatedAt: string;

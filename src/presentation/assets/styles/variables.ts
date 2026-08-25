@@ -11,7 +11,7 @@ export const introMaskHeight = 3;
 
 // mobile
 export const mobilePaddingHorizontal = '5.1282vw';
-export const mobileHeaderHeight = '7.6rem';
+export const mobileHeaderHeight = '6.8rem';
 export const mobileNavsWidth = `calc(100vw - ${commonFloatingMenuSize} - ${desktopPaddingHorizontal})`;
 export const mobileNavsAnimationDuration = '0.125s';
 export const mobileNavsAnimationTimingFunction = 'linear';

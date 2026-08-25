@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Editor } from '@tiptap/react';
+import { NodeSelection } from '@tiptap/pm/state';
 
 // --- Hooks ---
 import { useTiptapEditor } from '@/hooks/use-tiptap-editor';
@@ -8,11 +9,7 @@ import { useTiptapEditor } from '@/hooks/use-tiptap-editor';
 import { LinkIcon } from '@/components/tiptap-icons/link-icon';
 
 // --- Lib ---
-import {
-  isMarkInSchema,
-  isNodeTypeSelected,
-  sanitizeUrl,
-} from '@/lib/tiptap-utils';
+import { isMarkInSchema, sanitizeUrl } from '@/lib/tiptap-utils';
 
 /**
  * Configuration for the link popover functionality
@@ -47,15 +44,47 @@ export interface LinkHandlerProps {
   onSetLink?: () => void;
 }
 
+const getSelectedImageLinkMark = (editor: Editor | null) => {
+  if (!editor) return null;
+
+  const { selection } = editor.state;
+
+  if (!(selection instanceof NodeSelection)) return null;
+  if (selection.node.type.name !== 'image') return null;
+
+  return (
+    selection.node.marks.find((mark) => mark.type.name === 'link') ?? null
+  );
+};
+
+const getCurrentLinkHref = (editor: Editor | null): string => {
+  if (!editor) return '';
+
+  const imageLinkMark = getSelectedImageLinkMark(editor);
+  if (imageLinkMark) {
+    return String(imageLinkMark.attrs.href ?? '');
+  }
+
+  const { href } = editor.getAttributes('link');
+  return href || '';
+};
+
 /**
  * Checks if a link can be set in the current editor state
  */
 export function canSetLink(editor: Editor | null): boolean {
   if (!editor || !editor.isEditable) return false;
 
-  // The third argument 'true' checks whether the current selection is inside an image caption, and prevents setting a link there
-  // If the selection is inside an image caption, we can't set a link
-  if (isNodeTypeSelected(editor, ['image'], true)) return false;
+  const { selection } = editor.state;
+
+  // An image NodeSelection can receive the same link mark as selected text.
+  if (
+    selection instanceof NodeSelection &&
+    selection.node.type.name === 'image'
+  ) {
+    return isMarkInSchema('link', editor);
+  }
+
   return editor.can().setMark('link');
 }
 
@@ -64,6 +93,11 @@ export function canSetLink(editor: Editor | null): boolean {
  */
 export function isLinkActive(editor: Editor | null): boolean {
   if (!editor || !editor.isEditable) return false;
+
+  if (getSelectedImageLinkMark(editor)) {
+    return true;
+  }
+
   return editor.isActive('link');
 }
 
@@ -99,11 +133,10 @@ export function useLinkHandler(props: LinkHandlerProps) {
   useEffect(() => {
     if (!editor) return;
 
-    // Get URL immediately on mount
-    const { href } = editor.getAttributes('link');
+    const href = getCurrentLinkHref(editor);
 
     if (isLinkActive(editor) && url === null) {
-      setUrl(href || '');
+      setUrl(href);
     }
   }, [editor, url]);
 
@@ -111,13 +144,15 @@ export function useLinkHandler(props: LinkHandlerProps) {
     if (!editor) return;
 
     const updateLinkState = () => {
-      const { href } = editor.getAttributes('link');
-      setUrl(href || '');
+      setUrl(getCurrentLinkHref(editor));
     };
 
     editor.on('selectionUpdate', updateLinkState);
+    editor.on('transaction', updateLinkState);
+
     return () => {
       editor.off('selectionUpdate', updateLinkState);
+      editor.off('transaction', updateLinkState);
     };
   }, [editor]);
 
@@ -125,32 +160,47 @@ export function useLinkHandler(props: LinkHandlerProps) {
     if (!url || !editor) return;
 
     const { selection } = editor.state;
-    const isEmpty = selection.empty;
+    const isImageNodeSelection =
+      selection instanceof NodeSelection && selection.node.type.name === 'image';
 
     let chain = editor.chain().focus();
 
-    chain = chain.extendMarkRange('link').setLink({ href: url });
+    // extendMarkRange is useful for text links, but the image itself is the range
+    // when a NodeSelection is active.
+    if (!isImageNodeSelection) {
+      chain = chain.extendMarkRange('link');
+    }
 
-    if (isEmpty) {
+    chain = chain.setLink({ href: url });
+
+    if (selection.empty && !isImageNodeSelection) {
       chain = chain.insertContent({ type: 'text', text: url });
     }
 
     chain.run();
 
     setUrl(null);
-
     onSetLink?.();
   }, [editor, onSetLink, url]);
 
   const removeLink = useCallback(() => {
     if (!editor) return;
-    editor
-      .chain()
-      .focus()
-      .extendMarkRange('link')
+
+    const { selection } = editor.state;
+    const isImageNodeSelection =
+      selection instanceof NodeSelection && selection.node.type.name === 'image';
+
+    let chain = editor.chain().focus();
+
+    if (!isImageNodeSelection) {
+      chain = chain.extendMarkRange('link');
+    }
+
+    chain
       .unsetLink()
       .setMeta('preventAutolink', true)
       .run();
+
     setUrl('');
   }, [editor]);
 
@@ -219,40 +269,6 @@ export function useLinkState(props: {
 
 /**
  * Main hook that provides link popover functionality for Tiptap editor
- *
- * @example
- * ```tsx
- * // Simple usage
- * function MyLinkButton() {
- *   const { isVisible, canSet, isActive, Icon, label } = useLinkPopover()
- *
- *   if (!isVisible) return null
- *
- *   return <button disabled={!canSet}>Link</button>
- * }
- *
- * // Advanced usage with configuration
- * function MyAdvancedLinkButton() {
- *   const { isVisible, canSet, isActive, Icon, label } = useLinkPopover({
- *     editor: myEditor,
- *     hideWhenUnavailable: true,
- *     onSetLink: () => console.log('Link set!')
- *   })
- *
- *   if (!isVisible) return null
- *
- *   return (
- *     <MyButton
- *       disabled={!canSet}
- *       aria-label={label}
- *       aria-pressed={isActive}
- *     >
- *       <Icon />
- *       {label}
- *     </MyButton>
- *   )
- * }
- * ```
  */
 export function useLinkPopover(config?: UseLinkPopoverConfig) {
   const {

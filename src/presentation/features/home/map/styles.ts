@@ -1,9 +1,9 @@
 import { css } from '@emotion/react';
+import { breakPoints } from '@presentation/assets/styles/responsive';
 import {
   desktopPaddingHorizontal,
   mobilePaddingHorizontal,
 } from '@presentation/assets/styles/variables';
-import { breakPoints } from '@presentation/assets/styles/responsive';
 
 export const container = css`
   position: relative;
@@ -90,7 +90,7 @@ export const map = css`
   right: ${desktopPaddingHorizontal};
   height: 90%;
   transform: translateY(-50%);
-  aspect-ratio: 1 / 1.5573248408;
+  aspect-ratio: 1 / 1.4633758;
 
   img {
     width: 100%;

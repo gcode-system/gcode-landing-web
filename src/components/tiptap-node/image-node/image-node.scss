@@ -5,14 +5,101 @@
     display: block;
   }
 
-  > img:not([data-type='emoji'] img) {
+  .tiptap-editor-image {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
     margin: 2rem 0;
-    outline: 0.125rem solid transparent;
+    vertical-align: middle;
+    line-height: 0;
     border-radius: var(--tt-radius-xs, 0.25rem);
+    outline: 0.125rem solid transparent;
+    outline-offset: 0.2rem;
+
+    &.is-selected {
+      outline-color: var(--tt-brand-color-500);
+      box-shadow: 0 0 0 0.25rem rgba(98, 41, 255, 0.12);
+    }
   }
 
+  .tiptap-editor-image__media {
+    position: relative;
+    display: block;
+    max-width: 100%;
+    border-radius: inherit;
+    overflow: visible;
+
+    > img {
+      margin: 0;
+      border-radius: inherit;
+      cursor: pointer;
+    }
+  }
+
+  .tiptap-editor-image__link-badge {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: calc(100% - 1rem);
+    padding: 0.4rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.45rem;
+    background: rgba(24, 24, 27, 0.84);
+    color: #fff;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    transition:
+      transform 120ms ease,
+      background 120ms ease,
+      opacity 120ms ease;
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(24, 24, 27, 0.96);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    &.is-empty {
+      border-color: transparent;
+      background: var(--tt-brand-color-500);
+      font-weight: 650;
+      box-shadow: 0 0.35rem 1rem rgba(98, 41, 255, 0.24);
+    }
+
+    &.is-empty:hover,
+    &.is-empty:focus-visible {
+      background: var(--tt-brand-color-600, var(--tt-brand-color-500));
+    }
+  }
+
+  .tiptap-editor-image__badge-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+    flex: 0 0 auto;
+  }
+
+  // Keep the original fallback selection style for images rendered outside
+  // the custom NodeView (for example, during transient editor states).
   img:not([data-type='emoji'] img).ProseMirror-selectednode {
-    outline-color: var(--tt-brand-color-500);
+    outline: 0.125rem solid var(--tt-brand-color-500);
+    outline-offset: 0.2rem;
   }
 
   // Thread image handling
@@ -27,5 +114,141 @@
 
   .tiptap-thread img {
     margin: 0;
+  }
+}
+
+// The link editor is rendered through a portal into document.body, so these
+// styles intentionally live outside `.tiptap.ProseMirror`.
+.tiptap-editor-image__menu {
+  position: fixed;
+  z-index: 80;
+  width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.75rem;
+  border: 1px solid var(--tt-gray-light-a-200, rgba(0, 0, 0, 0.12));
+  border-radius: 0.75rem;
+  background: var(--tt-bg-color, #fff);
+  color: var(--tt-gray-light-900, #18181b);
+  line-height: normal;
+  text-align: left;
+  box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.18);
+
+  form {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.7rem;
+    border: 1px solid var(--tt-gray-light-a-300, rgba(0, 0, 0, 0.16));
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1;
+    outline: none;
+
+    &:focus {
+      border-color: var(--tt-brand-color-500);
+      box-shadow: 0 0 0 0.16rem rgba(98, 41, 255, 0.12);
+    }
+  }
+}
+
+.tiptap-editor-image__menu-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tiptap-editor-image__menu-title-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.tiptap-editor-image__menu-shortcut {
+  margin-left: auto;
+  color: var(--tt-gray-light-500, #71717a);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.tiptap-editor-image__menu-primary {
+  height: 2.35rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--tt-brand-color-500);
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.tiptap-editor-image__menu-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.tiptap-editor-image__menu-actions {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--tt-gray-light-a-200, rgba(0, 0, 0, 0.1));
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 2.2rem;
+    padding: 0 0.55rem;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8rem;
+    text-align: left;
+    cursor: pointer;
+
+    svg,
+    .tiptap-editor-image__copy-icon {
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 1rem;
+    }
+
+    &:hover {
+      background: var(--tt-gray-light-a-100, rgba(0, 0, 0, 0.05));
+    }
+
+    &.is-danger {
+      color: #dc2626;
+    }
+  }
+}
+
+.dark .tiptap-editor-image__menu,
+[data-theme='dark'] .tiptap-editor-image__menu {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: #1f1f22;
+  color: #f4f4f5;
+
+  input {
+    border-color: rgba(255, 255, 255, 0.16);
   }
 }

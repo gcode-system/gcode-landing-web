@@ -1,9 +1,23 @@
-import { useRef } from 'react';
-import { useMediaQuery } from '@/hooks/use-media-query';
-import { SwiperSlide } from 'swiper/react';
+import { TmonMonsori } from '@/presentation/utils/font';
 import { HomeReviewType } from '@infrastructure/dtos/home';
-import { Slide } from '@presentation/components/slide';
-import { container, rating, slide } from './styles';
+import { useRef } from 'react';
+import { Autoplay, Pagination } from 'swiper/modules';
+import { Swiper, SwiperClass, SwiperSlide } from 'swiper/react';
+import {
+  comment,
+  container,
+  customerInfo,
+  imagePlaceholder,
+  interviewCard,
+  logo,
+  logoFallback,
+  navigationButton,
+  photo,
+  photoWrap,
+  slideContent,
+  sliderWrap,
+  titleWrap,
+} from './styles';
 
 export function Review({
   isMobile,
@@ -12,37 +26,125 @@ export function Review({
   isMobile: boolean;
   data: HomeReviewType[];
 }): React.ReactNode {
-  const isTablet = useMediaQuery(
-    '(min-width: 992px) and (max-width: 1199px)',
-  );
-  const slidesPerView = isMobile ? 1.25 : isTablet ? 3 : 4;
-  const swiperRef = useRef<HTMLDivElement | null>(null);
+  const swiperRef = useRef<SwiperClass | null>(null);
+  const hasMultipleSlides = data.length > 1;
 
   return (
-    <div css={container} ref={swiperRef}>
-      <Slide
-        title={<h1>💬 실제 사용 후기</h1>}
-        dataLength={data.length}
-        slidesPerView={slidesPerView}
-        useAutoplay
-        delay={2700}
-        useLoop
-        useNavigation={data.length > slidesPerView}
-      >
-        {data.map((item) => (
-          <SwiperSlide key={item.id}>
-            <div css={slide}>
-              <ul css={rating}>
-                <li>
-                  <span>{item.rating}</span>
-                </li>
-              </ul>
-              <h1>{item.name}</h1>
-              <p>{item.comment}</p>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Slide>
-    </div>
+    <section css={container}>
+      <div css={titleWrap}>
+        <p>Customer Interview</p>
+
+        <h2>
+          <span className="title-line">
+            <span className={`${TmonMonsori.className} title-highlight`}>
+              부.울.경
+            </span>{' '}
+            사장님들이
+          </span>{' '}
+          <span className="title-line">
+            <span className={`${TmonMonsori.className} title-highlight`}>
+              포스넷
+            </span>
+            에 만족하시는 이유
+          </span>
+        </h2>
+      </div>
+
+      <div css={sliderWrap}>
+        <Swiper
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          modules={[Autoplay, Pagination]}
+          spaceBetween={isMobile ? 16 : 80}
+          slidesPerView={1}
+          slidesPerGroup={1}
+          centeredSlides
+          loop={hasMultipleSlides}
+          loopAdditionalSlides={2}
+          speed={1000}
+          autoplay={
+            hasMultipleSlides
+              ? {
+                  delay: 200000,
+                  disableOnInteraction: false,
+                }
+              : false
+          }
+          pagination={
+            hasMultipleSlides
+              ? {
+                  clickable: true,
+                }
+              : false
+          }
+        >
+          {data.map((item) => (
+            <SwiperSlide key={item.id}>
+              <article css={interviewCard}>
+                <div css={photoWrap}>
+                  {item.imgUrl ? (
+                    <img
+                      src={item.imgUrl}
+                      alt={`${item.name} 인터뷰`}
+                      css={photo}
+                    />
+                  ) : (
+                    <div css={imagePlaceholder}>
+                      <span>{item.name.slice(0, 1)}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div css={slideContent}>
+                  {item.logoImgUrl ? (
+                    <img
+                      src={item.logoImgUrl}
+                      alt={`${item.name} 로고`}
+                      css={logo}
+                    />
+                  ) : (
+                    <strong css={logoFallback}>{item.name}</strong>
+                  )}
+
+                  <p css={comment}>{item.comment}</p>
+
+                  <div css={customerInfo}>
+                    <p>{item.name}</p>
+                    <p>{item.representative || '대표님'}</p>
+                  </div>
+                </div>
+              </article>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+
+        {hasMultipleSlides && (
+          <>
+            <button
+              type="button"
+              aria-label="이전 인터뷰"
+              css={navigationButton('prev')}
+              onClick={() => swiperRef.current?.slidePrev()}
+            >
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M30 8L14 24L30 40" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              aria-label="다음 인터뷰"
+              css={navigationButton('next')}
+              onClick={() => swiperRef.current?.slideNext()}
+            >
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M18 8L34 24L18 40" />
+              </svg>
+            </button>
+          </>
+        )}
+      </div>
+    </section>
   );
 }
