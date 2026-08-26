@@ -13,7 +13,7 @@ export const globalStyles = () => css`
 
   /*
    * Version: v1.0.0
-   * Updated: 2023-09-05
+   * Updated: 2026-08-26
    */
 
   * {
