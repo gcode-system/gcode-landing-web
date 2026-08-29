@@ -19,6 +19,15 @@ import {
   titleWrap,
 } from './styles';
 
+const getReviewHref = (href?: string) => {
+  const trimmedHref = href?.trim();
+  if (!trimmedHref) return '';
+
+  return /^https?:\/\//i.test(trimmedHref)
+    ? trimmedHref
+    : `https://${trimmedHref}`;
+};
+
 export function Review({
   isMobile,
   data,
@@ -79,8 +88,9 @@ export function Review({
               : false
           }
         >
-          {data.map((item) => (
-            <SwiperSlide key={item.id}>
+          {data.map((item) => {
+            const reviewHref = getReviewHref(item.href);
+            const reviewCard = (
               <article css={interviewCard}>
                 <div css={photoWrap}>
                   {item.imgUrl ? (
@@ -115,8 +125,31 @@ export function Review({
                   </div>
                 </div>
               </article>
-            </SwiperSlide>
-          ))}
+            );
+
+            return (
+              <SwiperSlide key={item.id}>
+                {reviewHref ? (
+                  <a
+                    href={reviewHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.name} 리뷰 바로가기`}
+                    style={{
+                      display: 'block',
+                      color: 'inherit',
+                      textDecoration: 'none',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {reviewCard}
+                  </a>
+                ) : (
+                  reviewCard
+                )}
+              </SwiperSlide>
+            );
+          })}
         </Swiper>
 
         {hasMultipleSlides && (

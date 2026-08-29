@@ -46,6 +46,7 @@ export function Home({
   homeComparisonsData,
   homeStoresData,
   homeReviewsData,
+  isHomeReviewSectionVisible,
   homePartnersData,
   homeVendorsData,
   isMobile,
@@ -61,6 +62,7 @@ export function Home({
   homeComparisonsData: HomeComparisonType[];
   homeStoresData: HomeStoreType[];
   homeReviewsData: HomeReviewType[];
+  isHomeReviewSectionVisible: boolean;
   homePartnersData: HomePartnerType[];
   homeVendorsData: HomeVendorType[];
   isMobile: boolean;
@@ -112,7 +114,7 @@ export function Home({
         <Store isMobile={isViewportMobile} data={homeStoresData} />
       )}
 
-      {homeReviewsData.length > 0 && (
+      {isHomeReviewSectionVisible && homeReviewsData.length > 0 && (
         <Review isMobile={isViewportMobile} data={homeReviewsData} />
       )}
 

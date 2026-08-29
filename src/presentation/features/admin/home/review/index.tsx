@@ -1,5 +1,8 @@
 import { css } from '@emotion/react';
-import { HomeReviewType } from '@infrastructure/dtos/home';
+import {
+  HOME_REVIEW_SETTINGS_DOC_ID,
+  HomeReviewType,
+} from '@infrastructure/dtos/home';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import {
   activeItem,
@@ -31,8 +34,10 @@ import {
   addDoc,
   collection,
   deleteDoc,
+  doc,
   getDocs,
   query,
+  setDoc,
   updateDoc,
   where,
 } from 'firebase/firestore';
@@ -52,9 +57,9 @@ import { v4 as uuidv4 } from 'uuid';
 
 const itemsPerPage = 10;
 const headerTemplate =
-  '6rem 6rem minmax(12rem, 1fr) minmax(14rem, 1fr) minmax(24rem, 2fr) 5.2rem auto';
+  '6rem 6rem minmax(12rem, 1fr) minmax(14rem, 1fr) minmax(24rem, 2fr) minmax(18rem, 1.4fr) 5.2rem auto';
 const tableTemplate =
-  '2.2rem 2.8rem 6rem 6rem minmax(12rem, 1fr) minmax(14rem, 1fr) minmax(24rem, 2fr) 4rem';
+  '2.2rem 2.8rem 6rem 6rem minmax(12rem, 1fr) minmax(14rem, 1fr) minmax(24rem, 2fr) minmax(18rem, 1.4fr) 4rem';
 
 type ReviewImageKind = 'images' | 'logos';
 
@@ -92,10 +97,36 @@ const removeImageButton = css`
   }
 `;
 
+const visibilityControl = css`
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 0.1rem solid #eeeeee;
+  background: #ffffff;
+  font-weight: 700;
+
+  input {
+    width: 1.8rem;
+    height: 1.8rem;
+    cursor: pointer;
+  }
+
+  span {
+    color: #777777;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+`;
+
 export function AdminHomeReview({
   initialData,
+  initialIsSectionVisible,
 }: {
   initialData: HomeReviewType[];
+  initialIsSectionVisible: boolean;
 }): React.ReactNode {
   const [data, setData] = useState<HomeReviewType[]>(initialData);
   const [changedData, setChangedData] = useState<
@@ -122,6 +153,10 @@ export function AdminHomeReview({
   const [isCreating, setIsCreating] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(
+    initialIsSectionVisible,
+  );
+  const [isVisibilityUpdating, setIsVisibilityUpdating] = useState(false);
   const { register, reset, handleSubmit, setFocus, watch } =
     useForm<HomeReviewType>();
   const watchedFields = watch();
@@ -166,6 +201,40 @@ export function AdminHomeReview({
 
   const confirmAction = (message: string): boolean => {
     return window.confirm(message);
+  };
+
+  const handleSectionVisibilityChange = async (isVisible: boolean) => {
+    if (isVisibilityUpdating) return;
+
+    const previousValue = isSectionVisible;
+    setIsSectionVisible(isVisible);
+    setIsVisibilityUpdating(true);
+
+    try {
+      await setDoc(
+        doc(
+          firebaseDB,
+          CollectionEnum.HOME_REVIEWS,
+          HOME_REVIEW_SETTINGS_DOC_ID,
+        ),
+        {
+          isSectionVisible: isVisible,
+          updatedAt: dayjs().toISOString(),
+        },
+        { merge: true },
+      );
+
+      toast.success(
+        isVisible
+          ? '홈페이지 리뷰 영역을 표시합니다.'
+          : '홈페이지 리뷰 영역을 숨깁니다.',
+      );
+    } catch (_error) {
+      setIsSectionVisible(previousValue);
+      toast.error('리뷰 영역 표시 설정 저장에 실패했습니다.');
+    } finally {
+      setIsVisibilityUpdating(false);
+    }
   };
 
   const handleInputChange = (
@@ -577,6 +646,19 @@ export function AdminHomeReview({
 
   return (
     <div css={container}>
+      <label css={visibilityControl}>
+        <input
+          type="checkbox"
+          checked={isSectionVisible}
+          disabled={isVisibilityUpdating}
+          onChange={(event) =>
+            handleSectionVisibilityChange(event.target.checked)
+          }
+        />
+        홈페이지 리뷰 영역 보이기
+        <span>체크 해제 시 메인 홈페이지에서 리뷰 영역 전체가 숨겨집니다.</span>
+      </label>
+
       <div css={header}>
         <form css={form} onSubmit={handleSubmit(handleAddReview)}>
           <Grid template={headerTemplate} isWithPaddingHorizontal={false}>
@@ -658,6 +740,11 @@ export function AdminHomeReview({
             />
 
             <input
+              {...register('href')}
+              placeholder="리뷰 URL (예: https://blog.naver.com/...)"
+            />
+
+            <input
               type="number"
               {...register('order', { required: true, valueAsNumber: true })}
               placeholder="순서"
@@ -729,6 +816,7 @@ export function AdminHomeReview({
               <span css={alignLeftLabel}>매장명</span>
               <span css={alignLeftLabel}>대표자</span>
               <span css={alignLeftLabel}>인터뷰 내용</span>
+              <span css={alignLeftLabel}>리뷰 URL</span>
               <span>순서</span>
             </Grid>
           </div>
@@ -860,6 +948,15 @@ export function AdminHomeReview({
                     type="text"
                     name="comment"
                     defaultValue={review.comment}
+                    onChange={(event) => handleInputChange(event, review.id)}
+                    css={alignLeftInput}
+                  />
+
+                  <input
+                    type="text"
+                    name="href"
+                    defaultValue={review.href || ''}
+                    placeholder="https://blog.naver.com/..."
                     onChange={(event) => handleInputChange(event, review.id)}
                     css={alignLeftInput}
                   />

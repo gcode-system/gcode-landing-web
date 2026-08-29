@@ -9,6 +9,7 @@ import {
   getHomeComparisonsData,
   getHomeStoresData,
   getHomeReviewsData,
+  getHomeReviewSectionVisibility,
   getHomePartnersData,
   getHomeMessagesHeroData,
   getHomeMessagesData,
@@ -44,6 +45,7 @@ export default function HomePage({
   homeComparisonsData,
   homeStoresData,
   homeReviewsData,
+  isHomeReviewSectionVisible,
   homePartnersData,
   homeVendorsData,
   isMobile,
@@ -59,6 +61,7 @@ export default function HomePage({
   homeComparisonsData: HomeComparisonType[];
   homeStoresData: HomeStoreType[];
   homeReviewsData: HomeReviewType[];
+  isHomeReviewSectionVisible: boolean;
   homePartnersData: HomePartnerType[];
   homeVendorsData: HomeVendorType[];
   isMobile: boolean;
@@ -86,6 +89,7 @@ export default function HomePage({
         homeComparisonsData={homeComparisonsData}
         homeStoresData={homeStoresData}
         homeReviewsData={homeReviewsData}
+        isHomeReviewSectionVisible={isHomeReviewSectionVisible}
         homePartnersData={homePartnersData}
         homeVendorsData={homeVendorsData}
         isMobile={isMobile}
@@ -107,6 +111,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homeComparisonsData,
     homeStoresData,
     homeReviewsData,
+    isHomeReviewSectionVisible,
     homePartnersData,
     homeVendorsData,
   ] = await Promise.all([
@@ -120,6 +125,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     getHomeComparisonsData(),
     getHomeStoresData(),
     getHomeReviewsData(),
+    getHomeReviewSectionVisibility(),
     getHomePartnersData(),
     getHomeVendorsData(),
   ]);
@@ -141,6 +147,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       homeComparisonsData,
       homeStoresData,
       homeReviewsData,
+      isHomeReviewSectionVisible,
       homePartnersData,
       homeVendorsData,
       isMobile,

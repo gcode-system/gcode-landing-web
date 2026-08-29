@@ -99,10 +99,13 @@ export type HomeStoreType = {
   updatedAt: string;
 };
 
+export const HOME_REVIEW_SETTINGS_DOC_ID = 'review-section-settings';
+
 export type HomeReviewType = {
   id: string;
   name: string;
   comment: string;
+  href?: string;
   imgUrl?: string;
   logoImgUrl?: string;
   representative?: string;

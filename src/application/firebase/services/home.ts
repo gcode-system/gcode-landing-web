@@ -13,6 +13,7 @@ import {
   HomeBannerType,
   HomeVendorType,
   HomeAdvantageType,
+  HOME_REVIEW_SETTINGS_DOC_ID,
 } from '@infrastructure/dtos/home';
 
 export async function getHomeBannersData(): Promise<HomeBannerType[]> {
@@ -106,6 +107,22 @@ export async function getHomeReviewsData(): Promise<HomeReviewType[]> {
     .get();
 
   return dataRef.docs.map((doc) => doc.data() as HomeReviewType);
+}
+
+export async function getHomeReviewSectionVisibility(): Promise<boolean> {
+  try {
+    const settingsRef = await firebaseAdminDB
+      .collection(CollectionEnum.HOME_REVIEWS)
+      .doc(HOME_REVIEW_SETTINGS_DOC_ID)
+      .get();
+
+    if (!settingsRef.exists) return true;
+
+    return settingsRef.data()?.isSectionVisible !== false;
+  } catch (error) {
+    console.error('Failed to load home review visibility settings:', error);
+    return true;
+  }
 }
 
 export async function getHomePartnersData(): Promise<HomePartnerType[]> {
