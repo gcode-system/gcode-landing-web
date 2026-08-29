@@ -10,7 +10,7 @@ import { useLenis } from '@studio-freight/react-lenis';
 import { motion, useAnimation, useMotionValue, Variants } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useRecoilState } from 'recoil';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import {
   chevron,
@@ -211,12 +211,19 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
     >
       <div css={content} style={{ clipPath: 'url(#contentMask)' }}>
         <Swiper
-          pagination={true}
+          pagination={{
+            clickable: true,
+            renderBullet: (index, className) =>
+              `<span class="${className}">${String(index + 1).padStart(2, '0')}</span>`,
+          }}
           autoplay={{
-            delay: 4000,
+            delay: 5000,
             disableOnInteraction: false,
           }}
-          modules={[Autoplay]}
+          speed={2500}
+          parallax={true}
+          watchOverflow={true}
+          modules={[Autoplay, Pagination]}
           loop={true}
           className="swiper"
         >

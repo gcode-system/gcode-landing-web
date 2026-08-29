@@ -1,4 +1,4 @@
-import { css } from '@emotion/react';
+import { css, keyframes } from '@emotion/react';
 import { chevronUpDown } from '@presentation/assets/styles/keyframes';
 import { palette } from '@presentation/assets/styles/palette';
 import { breakPoints } from '@presentation/assets/styles/responsive';
@@ -7,6 +7,16 @@ import {
   mobileIntroScaleUpSize,
   mobileMaskGap,
 } from '@presentation/assets/styles/variables';
+
+const heroPaginationProgress = keyframes`
+  from {
+    transform: translateY(-50%) scaleX(0);
+  }
+
+  to {
+    transform: translateY(-50%) scaleX(1);
+  }
+`;
 
 export const container = css`
   position: relative;
@@ -126,6 +136,66 @@ export const content = css`
     }
   }
 
+  .swiper-pagination {
+    position: absolute;
+    top: 7.2rem;
+    right: 4rem;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    height: 6rem;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    z-index: 3;
+  }
+
+  .swiper-pagination-bullet {
+    position: relative;
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: 400;
+    opacity: 1;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .swiper-pagination-bullet-active {
+    margin-right: 8.8rem !important;
+  }
+
+  .swiper-pagination-bullet-active::before,
+  .swiper-pagination-bullet-active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.8rem);
+    width: 8rem;
+    height: 0.2rem;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  .swiper-pagination-bullet-active::before {
+    background: #d7d7d7;
+  }
+
+  .swiper-pagination-bullet-active::after {
+    background: #ffffff;
+    animation: ${heroPaginationProgress} 5s linear forwards;
+  }
+
   .desktopImage {
     display: block;
   }
@@ -134,6 +204,32 @@ export const content = css`
   }
 
   @media ${breakPoints.lgDown} {
+    .swiper-pagination {
+      top: 7rem;
+      right: auto;
+      left: 50%;
+      height: 5.2rem;
+      max-width: calc(100vw - 3.2rem);
+      padding: 0 1.6rem;
+      gap: 0.7rem;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .swiper-pagination-bullet {
+      font-size: 1.4rem;
+    }
+
+    .swiper-pagination-bullet-active {
+      margin-right: 6.1rem !important;
+    }
+
+    .swiper-pagination-bullet-active::before,
+    .swiper-pagination-bullet-active::after {
+      left: calc(100% + 0.7rem);
+      width: 5.4rem;
+    }
+
     .desktopImage {
       display: none;
     }
