@@ -61,17 +61,6 @@ export const mobileHeadline = css`
 
 export const headlineBrand = css`
   color: #bd2323;
-
-  &.inMainPage {
-    position: relative;
-    top: -0.7rem;
-  }
-
-  @media ${breakPoints.lgDown} {
-    &.inMainPage {
-      top: -0.3rem;
-    }
-  }
 `;
 
 export const title = css`

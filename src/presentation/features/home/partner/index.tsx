@@ -3,18 +3,14 @@ import { HomePartnerType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
 import Marquee from 'react-fast-marquee';
 import {
-  brand,
   container,
   desktopHeadline,
-  desktopOnlySpace,
   headingGroup,
   headline,
   headlineBrand,
   items,
   marqueeItem,
   mobileHeadline,
-  mobileOnlyBreak,
-  title,
 } from './styles';
 
 export function Partner({
@@ -49,45 +45,26 @@ export function Partner({
     <div css={container}>
       <div css={headingGroup}>
         <h2 css={[headline, desktopHeadline]}>
-          <span
-            css={headlineBrand}
-            className={`${TmonMonsori.className} inMainPage`}
-          >
-            {'부산,울산,경남'}
-          </span>
-          {' 고객만족도 1위 기업'}
+          {'소형 매장부터 대형 프랜차이즈까지'}
           <br />
-          <span
-            css={headlineBrand}
-            className={`${TmonMonsori.className} inMainPage`}
-          >
-            {'3만5천 가맹점과 '}
+          <span css={headlineBrand} className={`${TmonMonsori.className}`}>
+            {'3만5천 가맹점이 선택한 '}
             {COMPANY_NAME}
           </span>
-          {'이 함께합니다'}
         </h2>
 
         <h2 css={[headline, mobileHeadline]}>
-          <span
-            css={headlineBrand}
-            className={`${TmonMonsori.className} inMainPage`}
-          >
-            {'부산,울산,경남'}
-          </span>
+          {'소형 매장부터'}
           <br />
-          {'고객만족도 1위 기업'}
+          {'대형 프랜차이즈까지'}
           <br />
-          <span
-            css={headlineBrand}
-            className={`${TmonMonsori.className} inMainPage`}
-          >
-            {'3만5천 가맹점과 '}
+          <span css={headlineBrand} className={`${TmonMonsori.className}`}>
+            {'3만5천 가맹점이 선택한 '}
             {COMPANY_NAME}
           </span>
-          <br />
-          {'이 함께합니다'}
         </h2>
 
+        {/* 
         <h1 css={title}>
           {'소형 매장부터'}
           <span css={desktopOnlySpace}> </span>
@@ -99,6 +76,7 @@ export function Partner({
           </span>
           {'과 함께하는 브랜드'}
         </h1>
+         */}
       </div>
 
       <div css={items}>{rows}</div>

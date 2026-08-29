@@ -31,7 +31,7 @@ export const title = css`
 
   span {
     position: relative;
-    top: -0.25rem;
+    top: -0.42rem;
     color: #bd2323 !important;
   }
 

@@ -32,7 +32,7 @@ export function Vendor({ data }: { data: HomeVendorType[] }): React.ReactNode {
     <div css={container}>
       <h1 css={title}>
         <span className={TmonMonsori.className}>{COMPANY_NAME}</span>
-        {'과 함께하는 파트너사'}
+        {' 파트너사'}
       </h1>
 
       <div css={items}>{rows}</div>
