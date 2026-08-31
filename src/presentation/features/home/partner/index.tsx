@@ -1,4 +1,3 @@
-import { COMPANY_NAME } from '@/constants/company';
 import { HomePartnerType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
 import Marquee from 'react-fast-marquee';
@@ -45,23 +44,38 @@ export function Partner({
     <div css={container}>
       <div css={headingGroup}>
         <h2 css={[headline, desktopHeadline]}>
-          {'소형 매장부터 대형 프랜차이즈까지'}
-          <br />
           <span css={headlineBrand} className={`${TmonMonsori.className}`}>
-            {'3만5천 가맹점이 선택한 '}
-            {COMPANY_NAME}
+            {'부산.울산.경남.'}
           </span>
+          <br />
+          {'고객만족도 1위 기업 '}
+          <span css={headlineBrand} className={`${TmonMonsori.className}`}>
+            {'부경포스넷'}
+          </span>
+          <br />
+          <br />
+          {'소형 매장부터 대형프렌차이즈까지'}
+          <br />
+          {'함께 합니다.'}
         </h2>
 
         <h2 css={[headline, mobileHeadline]}>
-          {'소형 매장부터'}
+          <span css={headlineBrand} className={`${TmonMonsori.className}`}>
+            {'부산.울산.경남.'}
+          </span>
           <br />
-          {'대형 프랜차이즈까지'}
+          {'고객만족도 1위 기업'}
           <br />
           <span css={headlineBrand} className={`${TmonMonsori.className}`}>
-            {'3만5천 가맹점이 선택한 '}
-            {COMPANY_NAME}
+            {'부경포스넷'}
           </span>
+          <br />
+          <br />
+          {'소형 매장부터'}
+          <br />
+          {'대형프렌차이즈까지'}
+          <br />
+          {'함께 합니다.'}
         </h2>
 
         {/* 

@@ -60,7 +60,13 @@ export const mobileHeadline = css`
 `;
 
 export const headlineBrand = css`
+  position: relative;
+  top: -0.7rem;
   color: #bd2323;
+
+  @media ${breakPoints.lgDown} {
+    top: 0;
+  }
 `;
 
 export const title = css`
