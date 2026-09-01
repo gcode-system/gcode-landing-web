@@ -54,7 +54,7 @@ export function Partner({
           </span>
           <br />
           <br />
-          {'소형 매장부터 대형프렌차이즈까지'}
+          {'개인 매장부터 대형프렌차이즈까지'}
           <br />
           {'함께 합니다.'}
         </h2>
@@ -71,7 +71,7 @@ export function Partner({
           </span>
           <br />
           <br />
-          {'소형 매장부터'}
+          {'개인 매장부터'}
           <br />
           {'대형프렌차이즈까지'}
           <br />
@@ -80,7 +80,7 @@ export function Partner({
 
         {/* 
         <h1 css={title}>
-          {'소형 매장부터'}
+          {'개인 매장부터'}
           <span css={desktopOnlySpace}> </span>
           <br css={mobileOnlyBreak} />
           {'대형 프랜차이즈까지'}
