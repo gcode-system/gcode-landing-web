@@ -1,78 +1,131 @@
 import { COMPANY_NAME } from '@/constants/company';
 import { css } from '@emotion/react';
-import { HomeAdvantageType } from '@infrastructure/dtos/home';
-import { container, editorContent, img } from './styles';
+import { HomeAdvantageType, HomeReviewType } from '@infrastructure/dtos/home';
+import { Review } from '../review';
+import { container, continuationContainer, editorContent, img } from './styles';
 
 const isEmptyEditorContent = (content: string): boolean => {
   const normalized = content.trim();
   return !normalized || normalized === '<p></p>';
 };
 
-export function Advantage({
-  data,
-  isMobile,
-}: {
-  data: HomeAdvantageType[];
-  isMobile: boolean;
-}): React.ReactNode {
-  const current = data[0];
+const hasSplitContentFields = (data: HomeAdvantageType): boolean =>
+  data.desktopContentBeforeReview !== undefined ||
+  data.desktopContentAfterReview !== undefined ||
+  data.mobileContentBeforeReview !== undefined ||
+  data.mobileContentAfterReview !== undefined;
 
-  if (!current) return null;
+const getContentByViewport = (
+  current: HomeAdvantageType,
+  isMobile: boolean,
+): { beforeReview: string; afterReview: string; imageUrl: string } => {
+  if (hasSplitContentFields(current)) {
+    return {
+      beforeReview: isMobile
+        ? current.mobileContentBeforeReview ?? ''
+        : current.desktopContentBeforeReview ?? '',
+      afterReview: isMobile
+        ? current.mobileContentAfterReview ?? ''
+        : current.desktopContentAfterReview ?? '',
+      imageUrl: '',
+    };
+  }
 
-  // 데스크탑/모바일 개별 에디터 데이터가 저장된 경우 현재 viewport에 맞는
-  // 콘텐츠 하나만 선택해서 렌더링합니다.
   if (
     current.desktopContent !== undefined ||
     current.mobileContent !== undefined
   ) {
-    const content = isMobile
-      ? current.mobileContent ?? ''
-      : current.desktopContent ?? '';
-
-    if (isEmptyEditorContent(content)) return null;
-
-    return (
-      <section css={container}>
-        <div
-          css={editorContent}
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
-      </section>
-    );
+    return {
+      beforeReview: isMobile
+        ? current.mobileContent ?? ''
+        : current.desktopContent ?? '',
+      afterReview: '',
+      imageUrl: '',
+    };
   }
 
-  // 이전 단일 에디터 데이터는 마이그레이션 전까지 양쪽 화면에 동일하게
-  // 노출되도록 유지합니다.
   if (current.content !== undefined) {
-    if (isEmptyEditorContent(current.content)) return null;
-
-    return (
-      <section css={container}>
-        <div
-          css={editorContent}
-          dangerouslySetInnerHTML={{ __html: current.content }}
-        />
-      </section>
-    );
+    return {
+      beforeReview: current.content,
+      afterReview: '',
+      imageUrl: '',
+    };
   }
 
-  // 가장 오래된 PC/모바일 이미지 데이터도 기존 문서가 저장되기 전까지
-  // 현재 viewport에 맞는 이미지를 사용합니다.
-  const imageUrl = isMobile
-    ? current.mobileImgUrl || current.desktopImgUrl
-    : current.desktopImgUrl || current.mobileImgUrl;
+  return {
+    beforeReview: '',
+    afterReview: '',
+    imageUrl: isMobile
+      ? current.mobileImgUrl || current.desktopImgUrl || ''
+      : current.desktopImgUrl || current.mobileImgUrl || '',
+  };
+};
 
-  if (!imageUrl) return null;
+export function Advantage({
+  data,
+  isMobile,
+  reviewData,
+  isReviewVisible,
+}: {
+  data: HomeAdvantageType[];
+  isMobile: boolean;
+  reviewData: HomeReviewType[];
+  isReviewVisible: boolean;
+}): React.ReactNode {
+  const current = data[0];
+  const shouldShowReview = isReviewVisible && reviewData.length > 0;
+
+  if (!current) {
+    return shouldShowReview ? (
+      <Review isMobile={isMobile} data={reviewData} />
+    ) : null;
+  }
+
+  const { beforeReview, afterReview, imageUrl } = getContentByViewport(
+    current,
+    isMobile,
+  );
+  const hasBeforeEditorContent = !isEmptyEditorContent(beforeReview);
+  const hasAfterEditorContent = !isEmptyEditorContent(afterReview);
+  const hasBeforeContent = hasBeforeEditorContent || Boolean(imageUrl);
+
+  if (!hasBeforeContent && !hasAfterEditorContent && !shouldShowReview) {
+    return null;
+  }
 
   return (
-    <section css={container}>
-      <img
-        src={imageUrl}
-        alt={`${COMPANY_NAME} 주요 안내`}
-        css={css`
-          ${img};
-        `}
-      />
-    </section>
+    <>
+      {hasBeforeContent && (
+        <section css={container}>
+          {hasBeforeEditorContent ? (
+            <div
+              css={editorContent}
+              dangerouslySetInnerHTML={{ __html: beforeReview }}
+            />
+          ) : (
+            <img
+              src={imageUrl}
+              alt={`${COMPANY_NAME} 주요 안내`}
+              css={css`
+                ${img};
+              `}
+            />
+          )}
+        </section>
+      )}
+
+      {shouldShowReview && <Review isMobile={isMobile} data={reviewData} />}
+
+      {hasAfterEditorContent && (
+        <section
+          css={shouldShowReview || !hasBeforeContent ? container : continuationContainer}
+        >
+          <div
+            css={editorContent}
+            dangerouslySetInnerHTML={{ __html: afterReview }}
+          />
+        </section>
+      )}
+    </>
   );
 }

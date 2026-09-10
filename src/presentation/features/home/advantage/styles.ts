@@ -14,6 +14,15 @@ export const container = css`
   }
 `;
 
+export const continuationContainer = css`
+  padding: 0 ${desktopPaddingHorizontal} 1.2rem;
+  background: #ffffff;
+
+  @media ${breakPoints.lgDown} {
+    padding: 0 ${mobilePaddingHorizontal};
+  }
+`;
+
 export const img = css`
   width: 100%;
 `;

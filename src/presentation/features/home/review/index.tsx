@@ -4,9 +4,9 @@ import { useRef } from 'react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperClass, SwiperSlide } from 'swiper/react';
 import {
+  brandInfo,
   comment,
   container,
-  brandInfo,
   imagePlaceholder,
   interviewCard,
   logo,
@@ -75,7 +75,7 @@ export function Review({
           autoplay={
             hasMultipleSlides
               ? {
-                  delay: 200000,
+                  delay: 5000,
                   disableOnInteraction: false,
                 }
               : false

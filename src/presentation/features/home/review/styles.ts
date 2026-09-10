@@ -9,7 +9,7 @@ const desktopSlideWidth = '87.4rem';
 export const container = css`
   position: relative;
   min-height: 96.3rem;
-  margin-top: 12.6rem;
+  margin-top: 0;
   padding: 12.5rem 0 9.6rem;
   overflow: hidden;
   background: #f7f7f5;
@@ -133,7 +133,7 @@ export const sliderWrap = css`
   }
 
   @media ${breakPoints.lgDown} {
-    margin-top: 4.2rem;
+    margin-top: 5.2rem;
 
     .swiper {
       width: calc(100vw - 4rem);
@@ -309,7 +309,7 @@ export const brandInfo = css`
     gap: 1.2rem;
 
     > p {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
     }
   }
 `;

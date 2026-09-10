@@ -34,13 +34,25 @@ import { palette } from '@presentation/assets/styles/palette';
 import { firebaseDB, firebaseStorage } from 'initFirebase';
 import {
   editorArea,
+  editorDescription,
   editorGrid,
   editorHeader,
   editorPanel,
   helpText,
 } from './styles';
 
-type EditorTarget = 'desktop' | 'mobile';
+type EditorTarget =
+  | 'desktop-before-review'
+  | 'desktop-after-review'
+  | 'mobile-before-review'
+  | 'mobile-after-review';
+
+type EditorContents = {
+  desktopBeforeReview: string;
+  desktopAfterReview: string;
+  mobileBeforeReview: string;
+  mobileAfterReview: string;
+};
 
 const getImgSrcList = (html: string, regex: RegExp): string[] => {
   const result: string[] = [];
@@ -87,30 +99,60 @@ const getLegacyImageHtml = (url?: string): string => {
   return `<p><img src="${escapeHtmlAttribute(url)}" alt="" /></p>`;
 };
 
+const hasSplitEditorFields = (data: HomeAdvantageType): boolean =>
+  data.desktopContentBeforeReview !== undefined ||
+  data.desktopContentAfterReview !== undefined ||
+  data.mobileContentBeforeReview !== undefined ||
+  data.mobileContentAfterReview !== undefined;
+
 const getInitialEditorContents = (
   data: HomeAdvantageType | null,
-): { desktop: string; mobile: string } => {
+): EditorContents => {
   if (!data) {
-    return { desktop: '', mobile: '' };
+    return {
+      desktopBeforeReview: '',
+      desktopAfterReview: '',
+      mobileBeforeReview: '',
+      mobileAfterReview: '',
+    };
+  }
+
+  if (hasSplitEditorFields(data)) {
+    return {
+      desktopBeforeReview: data.desktopContentBeforeReview ?? '',
+      desktopAfterReview: data.desktopContentAfterReview ?? '',
+      mobileBeforeReview: data.mobileContentBeforeReview ?? '',
+      mobileAfterReview: data.mobileContentAfterReview ?? '',
+    };
   }
 
   if (data.desktopContent !== undefined || data.mobileContent !== undefined) {
     return {
-      desktop: data.desktopContent ?? '',
-      mobile: data.mobileContent ?? '',
+      desktopBeforeReview: data.desktopContent ?? '',
+      desktopAfterReview: '',
+      mobileBeforeReview: data.mobileContent ?? '',
+      mobileAfterReview: '',
     };
   }
 
   if (data.content !== undefined) {
     return {
-      desktop: data.content,
-      mobile: data.content,
+      desktopBeforeReview: data.content,
+      desktopAfterReview: '',
+      mobileBeforeReview: data.content,
+      mobileAfterReview: '',
     };
   }
 
   return {
-    desktop: getLegacyImageHtml(data.desktopImgUrl || data.mobileImgUrl),
-    mobile: getLegacyImageHtml(data.mobileImgUrl || data.desktopImgUrl),
+    desktopBeforeReview: getLegacyImageHtml(
+      data.desktopImgUrl || data.mobileImgUrl,
+    ),
+    desktopAfterReview: '',
+    mobileBeforeReview: getLegacyImageHtml(
+      data.mobileImgUrl || data.desktopImgUrl,
+    ),
+    mobileAfterReview: '',
   };
 };
 
@@ -123,28 +165,48 @@ export function AdminAdvantage({
   const initialContents = getInitialEditorContents(currentData);
 
   const [data, setData] = useState<HomeAdvantageType | null>(currentData);
-  const [originalDesktopHtml, setOriginalDesktopHtml] = useState<string>(
-    initialContents.desktop,
+  const [originalContents, setOriginalContents] =
+    useState<EditorContents>(initialContents);
+  const [desktopBeforeReviewHtml, setDesktopBeforeReviewHtml] =
+    useState<string>(initialContents.desktopBeforeReview);
+  const [desktopAfterReviewHtml, setDesktopAfterReviewHtml] = useState<string>(
+    initialContents.desktopAfterReview,
   );
-  const [originalMobileHtml, setOriginalMobileHtml] = useState<string>(
-    initialContents.mobile,
+  const [mobileBeforeReviewHtml, setMobileBeforeReviewHtml] = useState<string>(
+    initialContents.mobileBeforeReview,
   );
-  const [desktopHtml, setDesktopHtml] = useState<string>(
-    initialContents.desktop,
+  const [mobileAfterReviewHtml, setMobileAfterReviewHtml] = useState<string>(
+    initialContents.mobileAfterReview,
   );
-  const [mobileHtml, setMobileHtml] = useState<string>(initialContents.mobile);
   const [editorKey, setEditorKey] = useState<number>(0);
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
+  const currentContents = useMemo<EditorContents>(
+    () => ({
+      desktopBeforeReview: desktopBeforeReviewHtml,
+      desktopAfterReview: desktopAfterReviewHtml,
+      mobileBeforeReview: mobileBeforeReviewHtml,
+      mobileAfterReview: mobileAfterReviewHtml,
+    }),
+    [
+      desktopAfterReviewHtml,
+      desktopBeforeReviewHtml,
+      mobileAfterReviewHtml,
+      mobileBeforeReviewHtml,
+    ],
+  );
+
   const isDirty = useMemo(
     () =>
-      originalDesktopHtml !== desktopHtml || originalMobileHtml !== mobileHtml,
-    [desktopHtml, mobileHtml, originalDesktopHtml, originalMobileHtml],
+      originalContents.desktopBeforeReview !==
+        currentContents.desktopBeforeReview ||
+      originalContents.desktopAfterReview !== currentContents.desktopAfterReview ||
+      originalContents.mobileBeforeReview !== currentContents.mobileBeforeReview ||
+      originalContents.mobileAfterReview !== currentContents.mobileAfterReview,
+    [currentContents, originalContents],
   );
-  const isLegacyMode =
-    data !== null &&
-    data.desktopContent === undefined &&
-    data.mobileContent === undefined;
+
+  const isLegacyMode = data !== null && !hasSplitEditorFields(data);
 
   const deleteFirebaseStorageImage = async (
     storagePath: string,
@@ -204,20 +266,48 @@ export function AdminAdvantage({
     try {
       const now = dayjs().toISOString();
       const advantageId = data?.id || uuidv4();
-      const [updatedDesktopHtml, updatedMobileHtml] = await Promise.all([
-        uploadEditorImages(desktopHtml, advantageId, 'desktop'),
-        uploadEditorImages(mobileHtml, advantageId, 'mobile'),
+      const [
+        updatedDesktopBeforeReviewHtml,
+        updatedDesktopAfterReviewHtml,
+        updatedMobileBeforeReviewHtml,
+        updatedMobileAfterReviewHtml,
+      ] = await Promise.all([
+        uploadEditorImages(
+          desktopBeforeReviewHtml,
+          advantageId,
+          'desktop-before-review',
+        ),
+        uploadEditorImages(
+          desktopAfterReviewHtml,
+          advantageId,
+          'desktop-after-review',
+        ),
+        uploadEditorImages(
+          mobileBeforeReviewHtml,
+          advantageId,
+          'mobile-before-review',
+        ),
+        uploadEditorImages(
+          mobileAfterReviewHtml,
+          advantageId,
+          'mobile-after-review',
+        ),
       ]);
 
-      // 양쪽 에디터 모두에서 제거된 기존 Storage 이미지만 정리합니다.
-      const originalPaths = [
-        ...getFirebaseImagePathListFromHtml(originalDesktopHtml),
-        ...getFirebaseImagePathListFromHtml(originalMobileHtml),
-      ];
-      const currentPaths = [
-        ...getFirebaseImagePathListFromHtml(updatedDesktopHtml),
-        ...getFirebaseImagePathListFromHtml(updatedMobileHtml),
-      ];
+      const updatedContents: EditorContents = {
+        desktopBeforeReview: updatedDesktopBeforeReviewHtml,
+        desktopAfterReview: updatedDesktopAfterReviewHtml,
+        mobileBeforeReview: updatedMobileBeforeReviewHtml,
+        mobileAfterReview: updatedMobileAfterReviewHtml,
+      };
+
+      // 네 에디터 전체를 기준으로 실제로 제거된 기존 Storage 이미지만 정리합니다.
+      const originalPaths = Object.values(originalContents).flatMap((html) =>
+        getFirebaseImagePathListFromHtml(html),
+      );
+      const currentPaths = Object.values(updatedContents).flatMap((html) =>
+        getFirebaseImagePathListFromHtml(html),
+      );
       const currentPathSet = new Set(currentPaths);
       const safePrefix = `${CollectionEnum.HOME_ADVANTAGE}/${advantageId}/editor/`;
       const deletedPaths = Array.from(new Set(originalPaths)).filter(
@@ -227,6 +317,13 @@ export function AdminAdvantage({
       await Promise.all(
         deletedPaths.map((path) => deleteFirebaseStorageImage(path)),
       );
+
+      const contentFields = {
+        desktopContentBeforeReview: updatedDesktopBeforeReviewHtml,
+        desktopContentAfterReview: updatedDesktopAfterReviewHtml,
+        mobileContentBeforeReview: updatedMobileBeforeReviewHtml,
+        mobileContentAfterReview: updatedMobileAfterReviewHtml,
+      };
 
       if (data) {
         const q = query(
@@ -241,22 +338,19 @@ export function AdminAdvantage({
         }
 
         await updateDoc(targetDoc.ref, {
-          desktopContent: updatedDesktopHtml,
-          mobileContent: updatedMobileHtml,
+          ...contentFields,
           updatedAt: now,
         });
 
         setData({
           ...data,
-          desktopContent: updatedDesktopHtml,
-          mobileContent: updatedMobileHtml,
+          ...contentFields,
           updatedAt: now,
         });
       } else {
         const newData: HomeAdvantageType = {
           id: advantageId,
-          desktopContent: updatedDesktopHtml,
-          mobileContent: updatedMobileHtml,
+          ...contentFields,
           desktopImgUrl: '',
           mobileImgUrl: '',
           createdAt: now,
@@ -270,10 +364,11 @@ export function AdminAdvantage({
         setData(newData);
       }
 
-      setOriginalDesktopHtml(updatedDesktopHtml);
-      setOriginalMobileHtml(updatedMobileHtml);
-      setDesktopHtml(updatedDesktopHtml);
-      setMobileHtml(updatedMobileHtml);
+      setOriginalContents(updatedContents);
+      setDesktopBeforeReviewHtml(updatedDesktopBeforeReviewHtml);
+      setDesktopAfterReviewHtml(updatedDesktopAfterReviewHtml);
+      setMobileBeforeReviewHtml(updatedMobileBeforeReviewHtml);
+      setMobileAfterReviewHtml(updatedMobileAfterReviewHtml);
       setEditorKey((prev) => prev + 1);
       toast.success('메인페이지 혜택 영역이 수정되었습니다.');
     } catch (error) {
@@ -288,12 +383,14 @@ export function AdminAdvantage({
     <div css={container}>
       <div css={header}>
         <p css={helpText}>
-          데스크탑과 모바일에서 보여줄 내용을 각각 편집할 수 있습니다.
+          데스크탑과 모바일 콘텐츠를 각각 리뷰 위/아래 두 영역으로 나눠
+          편집할 수 있습니다.
           {isLegacyMode && (
             <>
               <br />
-              기존 콘텐츠는 두 에디터의 시작 내용으로 불러왔습니다. 저장하면
-              데스크탑/모바일 개별 콘텐츠 방식으로 전환됩니다.
+              기존 콘텐츠는 각 기기의 &apos;리뷰 위&apos; 에디터에
+              불러왔습니다. 리뷰 아래에 표시할 내용을 두 번째 에디터로 옮긴 뒤
+              저장해주세요.
             </>
           )}
         </p>
@@ -321,26 +418,56 @@ export function AdminAdvantage({
       <div css={editorGrid}>
         <section css={editorPanel}>
           <div css={editorHeader}>
-            <strong>데스크탑</strong>
+            <strong>데스크탑 · 리뷰 위</strong>
+            <p css={editorDescription}>리뷰 영역보다 먼저 노출됩니다.</p>
           </div>
           <div css={editorArea}>
             <SimpleEditor
-              key={`desktop-${editorKey}`}
-              onUpdate={setDesktopHtml}
-              initialContent={desktopHtml}
+              key={`desktop-before-review-${editorKey}`}
+              onUpdate={setDesktopBeforeReviewHtml}
+              initialContent={desktopBeforeReviewHtml}
             />
           </div>
         </section>
 
         <section css={editorPanel}>
           <div css={editorHeader}>
-            <strong>모바일</strong>
+            <strong>데스크탑 · 리뷰 아래</strong>
+            <p css={editorDescription}>리뷰 영역 다음에 노출됩니다.</p>
           </div>
           <div css={editorArea}>
             <SimpleEditor
-              key={`mobile-${editorKey}`}
-              onUpdate={setMobileHtml}
-              initialContent={mobileHtml}
+              key={`desktop-after-review-${editorKey}`}
+              onUpdate={setDesktopAfterReviewHtml}
+              initialContent={desktopAfterReviewHtml}
+            />
+          </div>
+        </section>
+
+        <section css={editorPanel}>
+          <div css={editorHeader}>
+            <strong>모바일 · 리뷰 위</strong>
+            <p css={editorDescription}>리뷰 영역보다 먼저 노출됩니다.</p>
+          </div>
+          <div css={editorArea}>
+            <SimpleEditor
+              key={`mobile-before-review-${editorKey}`}
+              onUpdate={setMobileBeforeReviewHtml}
+              initialContent={mobileBeforeReviewHtml}
+            />
+          </div>
+        </section>
+
+        <section css={editorPanel}>
+          <div css={editorHeader}>
+            <strong>모바일 · 리뷰 아래</strong>
+            <p css={editorDescription}>리뷰 영역 다음에 노출됩니다.</p>
+          </div>
+          <div css={editorArea}>
+            <SimpleEditor
+              key={`mobile-after-review-${editorKey}`}
+              onUpdate={setMobileAfterReviewHtml}
+              initialContent={mobileAfterReviewHtml}
             />
           </div>
         </section>

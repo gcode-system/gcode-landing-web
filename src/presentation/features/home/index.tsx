@@ -26,7 +26,6 @@ import { Service } from './service';
 import { Merit } from './merit';
 import { Comparison } from './comparison';
 import { Store } from './store';
-import { Review } from './review';
 import { Partner } from './partner';
 import { Vendor } from './vendor';
 import { Map } from './map';
@@ -89,7 +88,12 @@ export function Home({
       )}
       */}
 
-      <Advantage isMobile={isViewportMobile} data={homeAdvantageData} />
+      <Advantage
+        isMobile={isViewportMobile}
+        data={homeAdvantageData}
+        reviewData={homeReviewsData}
+        isReviewVisible={isHomeReviewSectionVisible}
+      />
 
       {homeSolutionsData.length > 0 && (
         <Solution isMobile={isViewportMobile} data={homeSolutionsData} />
@@ -112,10 +116,6 @@ export function Home({
 
       {homeStoresData.length > 0 && (
         <Store isMobile={isViewportMobile} data={homeStoresData} />
-      )}
-
-      {isHomeReviewSectionVisible && homeReviewsData.length > 0 && (
-        <Review isMobile={isViewportMobile} data={homeReviewsData} />
       )}
 
       {homePartnersData.length > 0 && <Partner data={homePartnersData} />}

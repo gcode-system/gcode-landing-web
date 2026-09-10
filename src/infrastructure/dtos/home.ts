@@ -30,6 +30,10 @@ export type HomeMessageType = {
 
 export type HomeAdvantageType = {
   id: string;
+  desktopContentBeforeReview?: string;
+  desktopContentAfterReview?: string;
+  mobileContentBeforeReview?: string;
+  mobileContentAfterReview?: string;
   desktopContent?: string;
   mobileContent?: string;
   content?: string;
