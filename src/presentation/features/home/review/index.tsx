@@ -75,7 +75,7 @@ export function Review({
           autoplay={
             hasMultipleSlides
               ? {
-                  delay: 5000,
+                  delay: 6000,
                   disableOnInteraction: false,
                 }
               : false
