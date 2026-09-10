@@ -6,7 +6,7 @@ import { Swiper, SwiperClass, SwiperSlide } from 'swiper/react';
 import {
   comment,
   container,
-  customerInfo,
+  brandInfo,
   imagePlaceholder,
   interviewCard,
   logo,
@@ -90,39 +90,40 @@ export function Review({
         >
           {data.map((item) => {
             const reviewHref = getReviewHref(item.href);
+            const brandName = item.representative || item.name;
             const reviewCard = (
               <article css={interviewCard}>
                 <div css={photoWrap}>
                   {item.imgUrl ? (
                     <img
                       src={item.imgUrl}
-                      alt={`${item.name} 인터뷰`}
+                      alt={`${brandName} 인터뷰`}
                       css={photo}
                     />
                   ) : (
                     <div css={imagePlaceholder}>
-                      <span>{item.name.slice(0, 1)}</span>
+                      <span>{brandName.slice(0, 1)}</span>
                     </div>
                   )}
                 </div>
 
                 <div css={slideContent}>
-                  {item.logoImgUrl ? (
-                    <img
-                      src={item.logoImgUrl}
-                      alt={`${item.name} 로고`}
-                      css={logo}
-                    />
-                  ) : (
-                    <strong css={logoFallback}>{item.name}</strong>
-                  )}
+                  <div css={brandInfo}>
+                    {item.logoImgUrl ? (
+                      <>
+                        <img
+                          src={item.logoImgUrl}
+                          alt={`${brandName} 로고`}
+                          css={logo}
+                        />
+                        <p>{brandName}</p>
+                      </>
+                    ) : (
+                      <strong css={logoFallback}>{brandName}</strong>
+                    )}
+                  </div>
 
                   <p css={comment}>{item.comment}</p>
-
-                  <div css={customerInfo}>
-                    <p>{item.name}</p>
-                    <p>{item.representative || '대표님'}</p>
-                  </div>
                 </div>
               </article>
             );
@@ -134,7 +135,7 @@ export function Review({
                     href={reviewHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${item.name} 리뷰 바로가기`}
+                    aria-label={`${brandName} 리뷰 바로가기`}
                     style={{
                       display: 'block',
                       color: 'inherit',

@@ -78,7 +78,7 @@ export const titleWrap = css`
 
 export const sliderWrap = css`
   position: relative;
-  margin-top: 7.2rem;
+  margin-top: 10.6rem;
 
   .swiper {
     width: ${desktopSlideWidth};
@@ -103,8 +103,13 @@ export const sliderWrap = css`
   }
 
   .swiper-pagination {
-    position: static;
-    margin-top: 4.6rem;
+    position: absolute;
+    top: -4rem;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -136,7 +141,7 @@ export const sliderWrap = css`
     }
 
     .swiper-pagination {
-      margin-top: 1.6rem;
+      top: -2.8rem;
       gap: 0.8rem;
     }
 
@@ -236,7 +241,7 @@ export const slideContent = css`
   }
 
   @media ${breakPoints.lgDown} {
-    min-height: 31rem;
+    min-height: 28rem;
     padding: 3.2rem 2.6rem 3rem;
   }
 
@@ -284,6 +289,31 @@ export const logoFallback = css`
   }
 `;
 
+export const brandInfo = css`
+  min-height: 6.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+
+  > p {
+    font-size: max(1.45rem, 0.78vw);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    color: #777777;
+    word-break: keep-all;
+  }
+
+  @media ${breakPoints.lgDown} {
+    min-height: 5rem;
+    gap: 1.2rem;
+
+    > p {
+      font-size: 1.35rem;
+    }
+  }
+`;
+
 export const comment = css`
   width: 100%;
   margin-top: 4.2rem;
@@ -300,48 +330,6 @@ export const comment = css`
     margin-top: 2.8rem;
     font-size: 1.55rem;
     line-height: 1.7;
-  }
-`;
-
-export const customerInfo = css`
-  margin-top: 3.2rem;
-  display: flex;
-  align-items: center;
-  gap: 1.4rem;
-  font-size: max(1.45rem, 0.78vw);
-  line-height: 1.4;
-  letter-spacing: -0.025em;
-
-  p:first-of-type {
-    font-weight: 600;
-    color: #111111;
-  }
-
-  p:last-of-type {
-    position: relative;
-    padding-left: 1.5rem;
-    color: #777777;
-  }
-
-  p:last-of-type::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 0.1rem;
-    height: 1.2rem;
-    background: #d2d2d2;
-    transform: translateY(-50%);
-  }
-
-  @media ${breakPoints.lgDown} {
-    margin-top: 2.6rem;
-    gap: 1rem;
-    font-size: 1.35rem;
-
-    p:last-of-type {
-      padding-left: 1.1rem;
-    }
   }
 `;
 
