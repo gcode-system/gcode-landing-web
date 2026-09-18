@@ -128,8 +128,8 @@ export const items = css`
 
   @media ${breakPoints.lgDown} {
     margin-top: 4vw;
-    grid-template-columns: repeat(1, 1fr);
-    gap: 4vw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5vw;
   }
 `;
 
@@ -174,19 +174,27 @@ export const item = css`
   }
 
   @media ${breakPoints.lgDown} {
-    padding: 6vw;
+    padding: 3vw;
 
     &:hover {
       transform: unset;
       opacity: unset;
     }
 
+    &:nth-of-type(even) {
+      background: transparent;
+    }
+
     h1 {
-      margin-top: 6vw;
+      margin-top: 3vw;
+      font-size: 1.6rem;
+      line-height: 135%;
     }
 
     p {
-      margin-top: 2.5vw;
+      margin-top: 1.5vw;
+      font-size: 1.2rem;
+      line-height: 155%;
     }
   }
 `;
@@ -202,7 +210,9 @@ export const childBadge = css`
   font-size: max(1.5rem, 0.75vw);
 
   @media ${breakPoints.lgDown} {
-    margin-top: 3vw;
+    margin-top: 2vw;
+    padding: 0.7rem 1rem;
+    font-size: 1.2rem;
   }
 `;
 
