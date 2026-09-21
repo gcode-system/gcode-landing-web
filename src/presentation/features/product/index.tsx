@@ -381,6 +381,9 @@ export function Product({
     );
   };
 
+  const isMobileTwoColumnType =
+    validatedType === 'pos' || validatedType === 'card';
+
   return (
     <>
       <div css={container}>
@@ -442,7 +445,7 @@ export function Product({
           )}
 
           {visibleProducts.length > 0 ? (
-            <div css={items}>
+            <div css={items(isMobileTwoColumnType)}>
               {visibleProducts.map((product) => {
                 const childCount = getChildCount(product);
 

@@ -120,7 +120,7 @@ export const categoryTitle = css`
   }
 `;
 
-export const items = css`
+export const items = (isMobileTwoColumn: boolean) => css`
   margin-top: 1.8vw;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -128,8 +128,12 @@ export const items = css`
 
   @media ${breakPoints.lgDown} {
     margin-top: 4vw;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5vw;
+
+    grid-template-columns: ${isMobileTwoColumn
+      ? 'repeat(2, minmax(0, 1fr))'
+      : 'repeat(1, minmax(0, 1fr))'};
+
+    gap: ${isMobileTwoColumn ? '2.5vw' : '4vw'};
   }
 `;
 
