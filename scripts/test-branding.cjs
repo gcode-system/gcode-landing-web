@@ -7,25 +7,25 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 const source = read('src/constants/company.ts');
-assert.doesNotMatch(source, /NEXT_PUBLIC_COMPANY_NAME|process\.env|DEFAULT_COMPANY_NAME/, 'Brand name must be local to each repository');
+assert.doesNotMatch(source, /NEXT_PUBLIC_COMPANY_NAME|process\.env|DEFAULT_COMPANY_NAME|COMPANY_REVIEW_NAME/, 'One local brand constant only');
 assert.match(source, /export const COMPANY_NAME = '부경포스넷';/);
 
-function resolveBrand(config) {
-  const executable = `${config.replaceAll('export const ', 'const ')}\n({ COMPANY_NAME, COMPANY_REVIEW_NAME })`;
+function getCompanyName(config) {
+  const executable = `${config.replace('export const COMPANY_NAME', 'const COMPANY_NAME')}\nCOMPANY_NAME`;
   return vm.runInNewContext(executable);
 }
-assert.equal(resolveBrand(source).COMPANY_NAME, '부경포스넷');
-assert.equal(resolveBrand(source).COMPANY_REVIEW_NAME, '포스넷');
+assert.equal(getCompanyName(source), '부경포스넷');
 const newName = '새로운상호명';
 const modified = source.replace("export const COMPANY_NAME = '부경포스넷';", `export const COMPANY_NAME = '${newName}';`);
 assert.notEqual(modified, source);
-assert.equal(resolveBrand(modified).COMPANY_NAME, newName);
-assert.equal(resolveBrand(modified).COMPANY_REVIEW_NAME, newName);
+assert.equal(getCompanyName(modified), newName);
 
 const partner = read('src/presentation/features/home/partner/index.tsx');
 const review = read('src/presentation/features/home/review/index.tsx');
 assert.equal((partner.match(/\{COMPANY_NAME\}/g) || []).length, 3);
-assert.match(review, /\{COMPANY_REVIEW_NAME\}/);
+assert.match(review, /import \{ COMPANY_NAME \} from ['"]@\/constants\/company['"]/);
+assert.match(review, /\{COMPANY_NAME\}/);
+assert.doesNotMatch(review, /COMPANY_REVIEW_NAME|포스넷/);
 for (const component of [partner, review]) {
   assert(!component.includes('부경포스넷'), 'Hardcoded brand remains in home components');
 }
@@ -41,5 +41,4 @@ const hardcoded = list(path.join(root, 'src')).filter((f) => {
     && fs.readFileSync(f, 'utf8').includes('부경포스넷');
 });
 assert.deepEqual(hardcoded, [], `Hardcoded company name outside config: ${hardcoded.join(', ')}`);
-// The patch should preserve the existing CSS, cards, and pages (only branding components change).
-console.log('PASS: independent repository branding, legacy heading, one-variable rename, no branding environment variable');
+console.log('PASS: one full company name used in all source-backed branding, no nickname or brand environment variable');

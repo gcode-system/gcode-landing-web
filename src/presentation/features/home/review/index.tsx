@@ -1,4 +1,4 @@
-import { COMPANY_REVIEW_NAME } from '@/constants/company';
+import { COMPANY_NAME } from '@/constants/company';
 import { TmonMonsori } from '@/presentation/utils/font';
 import { HomeReviewType } from '@infrastructure/dtos/home';
 import { useRef } from 'react';
@@ -53,7 +53,7 @@ export function Review({
           </span>{' '}
           <span className="title-line">
             <span className={`${TmonMonsori.className} title-highlight`}>
-              {COMPANY_REVIEW_NAME}
+              {COMPANY_NAME}
             </span>
             에 만족하시는 이유
           </span>
