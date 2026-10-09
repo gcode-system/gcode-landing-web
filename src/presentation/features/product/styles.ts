@@ -488,6 +488,6 @@ export const inquiryRadioOption = css`
 
   &:has(input:checked) {
     border-color: #2d5af0;
-    background: #f5f7ff;
+    background: #e6ebff;
   }
 `;
