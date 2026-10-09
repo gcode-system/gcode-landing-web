@@ -4,6 +4,7 @@ import { TitleType } from '@infrastructure/dtos/common';
 import { IntroductionType } from '@infrastructure/dtos/introduction';
 import { BusinessType } from '@infrastructure/dtos/business';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { hasIntroductionContent } from './model';
 import {
   businessBackgroundImage,
   businessContainer,
@@ -28,6 +29,8 @@ export function Introduction({
   businessTitle: TitleType;
   businessesData: BusinessType[];
 }): React.ReactNode {
+  const visibleIntroductions = introductionsData.filter(hasIntroductionContent);
+
   return (
     <>
       <div css={introductionContainer}>
@@ -41,8 +44,8 @@ export function Introduction({
         )}
 
         <FadeInContent>
-          <div css={introductionItems}>
-            {introductionsData.map((d) => (
+          <div css={introductionItems(visibleIntroductions.length)}>
+            {visibleIntroductions.map((d) => (
               <div key={d.id} css={introductionItem}>
                 <h1>{d.title}</h1>
                 <div css={introductionSub}>

@@ -1,13 +1,14 @@
 import { css } from '@emotion/react';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import { getIntroductionColumnCount } from './model';
 
 export const introductionContainer = css``;
 
-export const introductionItems = css`
+export const introductionItems = (visibleCount: number) => css`
   position: relative;
   margin-top: 1.8vw;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(${getIntroductionColumnCount(visibleCount)}, 1fr);
   column-gap: 4rem;
   row-gap: 4rem;
   z-index: 1;
