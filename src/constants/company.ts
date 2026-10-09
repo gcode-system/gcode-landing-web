@@ -1,14 +1,14 @@
 /**
- * Set NEXT_PUBLIC_COMPANY_NAME independently in each Vercel project.
- * The fallback preserves the existing site's name when the variable is unset.
+ * Each independent Git repository owns its own company name.
+ * To rebrand a copied repository, change ONLY COMPANY_NAME below.
+ * No Vercel brand environment variable is required.
  */
-const DEFAULT_COMPANY_NAME = '부경포스넷';
+export const COMPANY_NAME = '부경포스넷';
 
-export const COMPANY_NAME =
-  process.env.NEXT_PUBLIC_COMPANY_NAME?.trim() || DEFAULT_COMPANY_NAME;
-
-/** Keep the original site's shortened interview heading unchanged.
- * For a new brand, display the complete configured company name.
+/**
+ * Preserve the current site's legacy shortened customer-review heading.
+ * When COMPANY_NAME is changed in a copied repository, that heading
+ * automatically uses the new full company name.
  */
 export const COMPANY_REVIEW_NAME =
-  COMPANY_NAME === DEFAULT_COMPANY_NAME ? '포스넷' : COMPANY_NAME;
+  COMPANY_NAME === '부경포스넷' ? '포스넷' : COMPANY_NAME;
