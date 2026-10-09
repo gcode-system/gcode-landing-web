@@ -6,7 +6,7 @@ import { Footer } from '@presentation/components/footer';
 import { Header } from '@presentation/components/header';
 import { MobileNavs } from '@presentation/components/nav/mobile';
 import { ReactLenis } from '@studio-freight/react-lenis';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRecoilValue } from 'recoil';
 import {
   container,
@@ -16,6 +16,7 @@ import {
   widthPaddingVertical,
 } from './styles';
 import { BaseLayoutProps } from './types';
+import { LenisResizeSync } from './LenisResizeSync';
 
 const lenisOptions = {
   lerp: 0.1,
@@ -33,6 +34,7 @@ export function BaseLayout(props: BaseLayoutProps) {
     children,
   } = props;
 
+  const contentRef = useRef<HTMLDivElement>(null);
   const isHamburgerOpen = useRecoilValue(hamburgerState);
   const isEndedIntroMotion = useRecoilValue(introMotionState);
 
@@ -75,7 +77,8 @@ export function BaseLayout(props: BaseLayoutProps) {
   }, []);
 
   const content = (
-    <div css={container}>
+    <div ref={useLenis ? contentRef : undefined} css={container}>
+      {useLenis && <LenisResizeSync contentRef={contentRef} />}
       {useHeader && <Header />}
 
       {isHamburgerOpen && <MobileNavs />}
