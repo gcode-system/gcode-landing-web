@@ -462,7 +462,7 @@ export const inquiryRadioOption = css`
   display: flex;
   align-items: center;
   gap: 1rem;
-  border: 0.1rem solid #dddddd;
+  border: 0.1rem solid #000000;
   border-radius: 0.5rem;
   background: #ffffff;
   cursor: pointer;
