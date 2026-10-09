@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:program": "node scripts/test-program-model.cjs"
   },
   "dependencies": {
     "@emailjs/browser": "4.3.3",

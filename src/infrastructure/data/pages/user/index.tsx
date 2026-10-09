@@ -1,5 +1,7 @@
 import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import type { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
+import type { ProgramTypeRenewType } from '@/infrastructure/dtos/program_type_renew';
+import { programTypeOptions } from '@presentation/features/program/model';
 import { UserPageTypes } from './types';
 
 type UserPageItemType = {
@@ -10,6 +12,7 @@ type UserPageItemType = {
 type CreateUserPagesParams = {
   productTypes?: ProductTypeRenewType[];
   programs?: ProgramRenewTypes[];
+  programTypes?: ProgramTypeRenewType[];
 };
 
 const fallbackProductItems: UserPageItemType[] = [
@@ -97,23 +100,24 @@ const createProductItems = (
 
 const createProgramItems = (
   programs: ProgramRenewTypes[] = [],
+  programTypes: ProgramTypeRenewType[] = [],
 ): UserPageItemType[] => {
-  const items = sortByOrder(programs)
-    .filter((program) => program.title && program.type)
-    .map((program) => ({
-      title: program.title,
-      link: `/program?type=${encodeURIComponent(program.type)}`,
+  const items = programTypeOptions(programs, programTypes)
+    .filter((programType) => programType.title && programType.type)
+    .map((programType) => ({
+      title: programType.title,
+      link: `/program?type=${encodeURIComponent(programType.type)}`,
     }));
-
-  return items.length > 0 ? items : [...fallbackProgramItems];
+  return items.length ? items : [...fallbackProgramItems];
 };
 
 export const createUserPages = ({
   productTypes = [],
   programs = [],
+  programTypes = [],
 }: CreateUserPagesParams = {}): UserPageTypes[] => {
   const productItems = createProductItems(productTypes);
-  const programItems = createProgramItems(programs);
+  const programItems = createProgramItems(programs, programTypes);
 
   return [
     {

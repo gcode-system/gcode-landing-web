@@ -22,6 +22,8 @@ import {
 
 import { SimpleEditor } from '@/components/tiptap-templates/simple/simple-editor';
 import { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
+import { programEditorHtml, programName } from '@presentation/features/program/model';
+import { BeatLoader } from 'react-spinners';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { firebaseDB, firebaseStorage } from 'initFirebase';
 import { container } from '@presentation/assets/styles/common';
@@ -97,9 +99,9 @@ export function AdminProgramDetail({
   const initialHtml = useMemo<string>(() => {
     switch (true) {
       case !!data?.content:
-        return data.content as string;
+        return programEditorHtml(data!);
       default:
-        return '';
+        return data ? programEditorHtml(data) : '';
     }
   }, [data]);
 
@@ -108,8 +110,8 @@ export function AdminProgramDetail({
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const isDirty = useMemo<boolean>(() => {
-    return originalHtml !== html;
-  }, [originalHtml, html]);
+    return originalHtml !== html || (!!data && programEditorHtml(data) !== (data.content || ""));
+  }, [originalHtml, html, data]);
 
   if (!data) return <></>;
 
@@ -201,10 +203,6 @@ export function AdminProgramDetail({
         (path) => path.indexOf(safePrefix) === 0,
       );
 
-      await Promise.all(
-        safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path)),
-      );
-
       /**
        * 3. Firestore 업데이트
        */
@@ -213,12 +211,18 @@ export function AdminProgramDetail({
         where('id', '==', data.id),
       );
       const snapshot = await getDocs(q);
-      const refDoc = snapshot.docs[0].ref;
+      const refDoc = snapshot.docs[0]?.ref;
+      if (!refDoc) throw new Error('프로그램 문서를 찾을 수 없습니다.');
 
       await updateDoc(refDoc, {
         content: updatedHtml,
         updatedAt: dayjs().toISOString(),
       });
+
+      // Never delete the original image before the Firestore update succeeds.
+      await Promise.all(
+        safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path)),
+      );
 
       /**
        * 4. 기준값 갱신
@@ -229,6 +233,7 @@ export function AdminProgramDetail({
       toast.success('상세페이지 내용이 수정되었습니다.');
       router.push('/admin/program');
     } catch (error) {
+      toast.error('상세페이지 저장에 실패했습니다.');
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -242,11 +247,11 @@ export function AdminProgramDetail({
           <Link href={`/admin/program`}>
             <ChevronLeft />
           </Link>
-          <h1>{data.title}</h1>
+          <h1>{programName(data)}</h1>
         </section>
 
-        <button onClick={handleSave} disabled={!isDirty || isSaving}>
-          저장하기
+        <button type="button" onClick={handleSave} disabled={!isDirty || isSaving}>
+          {isSaving ? <BeatLoader margin={2.2} size={5} color="#ffffff" /> : '저장하기'}
         </button>
       </div>
 

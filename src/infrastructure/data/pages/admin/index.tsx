@@ -83,6 +83,11 @@ export const adminPages: AdminPageTypes[] = [
         title: '💡 제품소개',
       },
       {
+        id: 'programTypes',
+        url: '/admin/program-type',
+        title: '🗂️ 프로그램구분',
+      },
+      {
         id: 'programs',
         url: '/admin/program',
         title: '⚙️ 프로그램소개',
