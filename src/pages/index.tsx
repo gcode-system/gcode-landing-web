@@ -11,8 +11,6 @@ import {
   getHomeReviewsData,
   getHomeReviewSectionVisibility,
   getHomePartnersData,
-  getHomeMessagesHeroData,
-  getHomeMessagesData,
   getHomeBannersData,
   getHomeVendorsData,
   getHomeAdvantageData,
@@ -25,8 +23,6 @@ import {
   HomeStoreType,
   HomeReviewType,
   HomePartnerType,
-  HomeMessageType,
-  HomeMessageHeroType,
   HomeBannerType,
   HomeVendorType,
   HomeAdvantageType,
@@ -37,8 +33,6 @@ import { Home } from '@presentation/features/home';
 export default function HomePage({
   homeBannersData,
   homeAdvantageData,
-  homeMessagesHeroData,
-  homeMessagesData,
   homeSolutionsData,
   homeServicesData,
   homeMeritsData,
@@ -53,8 +47,6 @@ export default function HomePage({
 }: {
   homeBannersData: HomeBannerType[];
   homeAdvantageData: HomeAdvantageType[];
-  homeMessagesHeroData: HomeMessageHeroType[];
-  homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
   homeServicesData: HomeServiceType[];
   homeMeritsData: HomeMeritType[];
@@ -74,6 +66,20 @@ export default function HomePage({
       useLenis
     >
       <Head>
+        {/* Preload only the first visible hero image for each viewport. Image
+            elements, styles and Swiper animation remain unchanged. */}
+        <link
+          rel="preload"
+          as="image"
+          href="/images/home/hero/desktop/01.png"
+          media="(min-width: 992px)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/home/hero/mobile/01.png"
+          media="(max-width: 991px)"
+        />
         <title>{COMPANY_NAME}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
@@ -81,8 +87,6 @@ export default function HomePage({
       <Home
         homeBannersData={homeBannersData}
         homeAdvantageData={homeAdvantageData}
-        homeMessagesHeroData={homeMessagesHeroData}
-        homeMessagesData={homeMessagesData}
         homeSolutionsData={homeSolutionsData}
         homeServicesData={homeServicesData}
         homeMeritsData={homeMeritsData}
@@ -103,8 +107,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
     homeBannersData,
     homeAdvantageData,
-    homeMessagesHeroData,
-    homeMessagesData,
     homeSolutionsData,
     homeServicesData,
     homeMeritsData,
@@ -117,8 +119,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   ] = await Promise.all([
     getHomeBannersData(),
     getHomeAdvantageData(),
-    getHomeMessagesHeroData(),
-    getHomeMessagesData(),
     getHomeSolutionsData(),
     getHomeServicesData(),
     getHomeMeritsData(),
@@ -139,8 +139,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     props: {
       homeBannersData,
       homeAdvantageData,
-      homeMessagesHeroData,
-      homeMessagesData,
       homeSolutionsData,
       homeServicesData,
       homeMeritsData,

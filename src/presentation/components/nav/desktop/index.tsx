@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/react';
 import Link from 'next/link';
-import { collection, getDocs, orderBy, query } from 'firebase/firestore';
-import { firebaseDB } from 'initFirebase';
-import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
-import type { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
-import type { ProgramTypeRenewType } from '@/infrastructure/dtos/program_type_renew';
-import { CollectionEnum } from '@infrastructure/enums/collections';
-import { createUserPages, userPages } from '@infrastructure/data/pages/user';
+import { userPages } from '@infrastructure/data/pages/user';
+import { loadUserNavigationPages } from '../loadUserPages';
 import {
   container,
   content,
@@ -77,43 +72,8 @@ export function DesktopNavs(): React.ReactNode {
 
     const fetchNavData = async () => {
       try {
-        const [productTypesSnapshot, programsSnapshot, programTypesSnapshot] = await Promise.all([
-          getDocs(
-            query(
-              collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW),
-              orderBy('order', 'asc'),
-            ),
-          ),
-          getDocs(
-            query(
-              collection(firebaseDB, CollectionEnum.PROGRAMS_RENEW),
-              orderBy('order', 'asc'),
-            ),
-          ),
-          getDocs(query(collection(firebaseDB, CollectionEnum.PROGRAM_TYPES_RENEW), orderBy('order', 'asc'))),
-        ]);
-
-        const productTypes = productTypesSnapshot.docs.map(
-          (doc) => doc.data() as ProductTypeRenewType,
-        );
-
-        const programs = programsSnapshot.docs.map(
-          (doc) => doc.data() as ProgramRenewTypes,
-        );
-
-        const programTypes = programTypesSnapshot.docs.map(
-          (doc) => doc.data() as ProgramTypeRenewType,
-        );
-
-        if (!isMounted) return;
-
-        setPages(
-          createUserPages({
-            productTypes,
-            programs,
-            programTypes,
-          }),
-        );
+        const nextPages = await loadUserNavigationPages();
+        if (isMounted) setPages(nextPages);
       } catch (_error) {
         if (!isMounted) return;
 

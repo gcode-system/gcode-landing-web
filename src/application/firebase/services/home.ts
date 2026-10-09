@@ -50,6 +50,9 @@ export async function getHomeMessagesData(): Promise<HomeMessageType[]> {
 export async function getHomeAdvantageData(): Promise<HomeAdvantageType[]> {
   const dataRef = await firebaseAdminDB
     .collection(CollectionEnum.HOME_ADVANTAGE)
+    // The public home uses data[0] only. Keep the first document in the
+    // original Firestore document-ID order while avoiding unused reads.
+    .limit(1)
     .get();
 
   return dataRef.docs.map((doc) => doc.data() as HomeAdvantageType);
@@ -86,6 +89,8 @@ export async function getHomeComparisonsData(): Promise<HomeComparisonType[]> {
   const dataRef = await firebaseAdminDB
     .collection(CollectionEnum.HOME_COMPARISONS)
     .orderBy('order', 'asc')
+    // Home renders only the first two items (data.slice(0, 2)).
+    .limit(2)
     .get();
 
   return dataRef.docs.map((doc) => doc.data() as HomeComparisonType);

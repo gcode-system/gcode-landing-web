@@ -17,7 +17,7 @@ export function Map(): React.ReactNode {
       </div>
 
       <div css={map}>
-        <img src="/images/home/map/map.png" alt="map" />
+        <img src="/images/home/map/map.png" alt="map" loading="lazy" />
       </div>
     </div>
   );

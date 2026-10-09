@@ -5,6 +5,13 @@ export default function Document() {
   return (
     <Html lang="ko">
       <Head>
+        {/* Warm up the existing Firebase Storage image origin; no image markup or
+            dimensions are changed. */}
+        <link
+          rel="preconnect"
+          href="https://firebasestorage.googleapis.com"
+          crossOrigin="anonymous"
+        />
         <meta
           property="og:title"
           content={`부울경 사장님들의 압도적인 선택! ${COMPANY_NAME}`}

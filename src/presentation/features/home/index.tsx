@@ -10,8 +10,6 @@ import {
   HomeStoreType,
   HomeReviewType,
   HomePartnerType,
-  HomeMessageType,
-  HomeMessageHeroType,
   HomeBannerType,
   HomeVendorType,
   HomeAdvantageType,
@@ -37,8 +35,6 @@ import 'swiper/css/navigation';
 export function Home({
   homeBannersData,
   homeAdvantageData,
-  homeMessagesHeroData,
-  homeMessagesData,
   homeSolutionsData,
   homeServicesData,
   homeMeritsData,
@@ -53,8 +49,6 @@ export function Home({
 }: {
   homeBannersData: HomeBannerType[];
   homeAdvantageData: HomeAdvantageType[];
-  homeMessagesHeroData: HomeMessageHeroType[];
-  homeMessagesData: HomeMessageType[];
   homeSolutionsData: HomeSolutionType[];
   homeServicesData: HomeServiceType[];
   homeMeritsData: HomeMeritType[];
