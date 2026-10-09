@@ -11,13 +11,24 @@ import { ContactType } from '@infrastructure/dtos/contact';
 import { CollectionEnum } from '@infrastructure/enums/collections';
 import { Title } from '@presentation/components/title';
 import { FadeInContent } from '@presentation/components/fadeInContent';
+import { inquiryRadioGroup, inquiryRadioOption } from '@presentation/features/product/styles';
 import { FormErrorMessage } from './components/error';
 import { container, content, row, submit } from './styles';
 
 type ContactFormValues = Pick<
   ContactType,
   'name' | 'location' | 'tel' | 'inquiry'
->;
+> & {
+  product: string;
+};
+
+const CONTACT_INQUIRY_PRODUCTS: readonly string[] = [
+  '포스',
+  '카드단말기',
+  '테이블오더',
+  '키오스크',
+  '기타',
+];
 
 type NotificationFailure = {
   type: 'email' | 'sms';
@@ -52,6 +63,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
     formState: { errors, isValid },
   } = useForm<ContactFormValues>({
     mode: 'onChange',
+    defaultValues: { product: '' },
   });
 
   const emailSend = async (data: ContactFormValues): Promise<void> => {
@@ -70,9 +82,9 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         name: data.name,
         location: data.location,
         tel: data.tel,
-        inquiry: data.inquiry,
+        inquiry: `문의 상품 선택: ${data.product}\n\n${data.inquiry}`,
         sourcePage: '상담신청',
-        product: '',
+        product: data.product,
         date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
       },
       publicKey,
@@ -93,7 +105,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         tel: data.tel,
         inquiry: data.inquiry,
         sourcePage: '상담신청',
-        product: '',
+        product: data.product,
       }),
     });
 
@@ -157,6 +169,12 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
   ): Promise<void> => {
     if (isCreating) return;
 
+    const selectedProduct = data.product.trim();
+    if (!CONTACT_INQUIRY_PRODUCTS.includes(selectedProduct)) {
+      toast.error('문의 상품을 선택해주세요.');
+      return;
+    }
+
     setIsCreating(true);
 
     try {
@@ -167,6 +185,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
         location: data.location.trim(),
         tel: data.tel.trim(),
         inquiry: data.inquiry.trim(),
+        product: selectedProduct,
         sourcePage: '/contact',
         createdAt: now,
         updatedAt: now,
@@ -198,6 +217,7 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
       formErrors.name?.message,
       formErrors.location?.message,
       formErrors.tel?.message,
+      formErrors.product?.message,
       formErrors.inquiry?.message,
     ];
 
@@ -254,6 +274,32 @@ export function Contact({ title }: { title: TitleType }): React.ReactNode {
               placeholder="연락처를 입력해주세요."
             />
             {errors.tel && <FormErrorMessage message={errors.tel.message || ''} />}
+          </div>
+
+          <div css={row}>
+            <label>📦 문의 상품 선택</label>
+            <div css={inquiryRadioGroup}>
+              {CONTACT_INQUIRY_PRODUCTS.map((product) => (
+                <label
+                  key={product}
+                  css={inquiryRadioOption}
+                  htmlFor={`contact-product-${product}`}
+                >
+                  <input
+                    id={`contact-product-${product}`}
+                    type="radio"
+                    value={product}
+                    {...register('product', {
+                      required: '문의 상품을 선택해주세요.',
+                    })}
+                  />
+                  <span>{product}</span>
+                </label>
+              ))}
+            </div>
+            {errors.product && (
+              <FormErrorMessage message={errors.product.message || ''} />
+            )}
           </div>
 
           <div css={row}>
