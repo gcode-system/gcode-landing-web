@@ -305,32 +305,6 @@ export function ProductInquiry({
 
       <form css={inquiryForm} onSubmit={handleSubmit(onValid, onInvalid)}>
         <div css={row}>
-          <label>📦 문의 상품 선택</label>
-          <div css={inquiryRadioGroup}>
-            {inquiryProducts.map((inquiryProduct) => (
-              <label
-                key={inquiryProduct.id}
-                css={inquiryRadioOption}
-                htmlFor={`${fieldPrefix}-product-${inquiryProduct.id}`}
-              >
-                <input
-                  id={`${fieldPrefix}-product-${inquiryProduct.id}`}
-                  type="radio"
-                  value={inquiryProduct.id}
-                  {...register('inquiryProductId', {
-                    required: '문의 상품을 선택해주세요.',
-                  })}
-                />
-                <span>{inquiryProduct.name}</span>
-              </label>
-            ))}
-          </div>
-          {errors.inquiryProductId && (
-            <FormErrorMessage message={errors.inquiryProductId.message || ''} />
-          )}
-        </div>
-
-        <div css={row}>
           <label htmlFor={`${fieldPrefix}-name`}>🏠 매장명</label>
           <input
             id={`${fieldPrefix}-name`}
@@ -363,6 +337,32 @@ export function ProductInquiry({
             placeholder="연락처를 입력해주세요."
           />
           {errors.tel && <FormErrorMessage message={errors.tel.message || ''} />}
+        </div>
+
+        <div css={row}>
+          <label>📦 문의 상품 선택</label>
+          <div css={inquiryRadioGroup}>
+            {inquiryProducts.map((inquiryProduct) => (
+              <label
+                key={inquiryProduct.id}
+                css={inquiryRadioOption}
+                htmlFor={`${fieldPrefix}-product-${inquiryProduct.id}`}
+              >
+                <input
+                  id={`${fieldPrefix}-product-${inquiryProduct.id}`}
+                  type="radio"
+                  value={inquiryProduct.id}
+                  {...register('inquiryProductId', {
+                    required: '문의 상품을 선택해주세요.',
+                  })}
+                />
+                <span>{inquiryProduct.name}</span>
+              </label>
+            ))}
+          </div>
+          {errors.inquiryProductId && (
+            <FormErrorMessage message={errors.inquiryProductId.message || ''} />
+          )}
         </div>
 
         <div css={row}>
