@@ -1,16 +1,7 @@
-import { firebaseAdminDB } from 'initFirebaseAdmin';
-import { CollectionEnum } from '@infrastructure/enums/collections';
 import { TitleType } from '@infrastructure/dtos/common';
+import { STATIC_PAGE_TITLES } from '@/constants/pageTitles.generated';
 
+/** Page headings are a one-time snapshot. No Firestore read on page visits. */
 export async function getTitleData(name: string): Promise<TitleType | null> {
-  const dataRef = await firebaseAdminDB
-    .collection(CollectionEnum.TITLES)
-    .where('name', '==', name)
-    .get();
-
-  if (dataRef.empty) {
-    return null;
-  }
-
-  return dataRef.docs[0].data() as TitleType;
+  return STATIC_PAGE_TITLES[name] ?? null;
 }
