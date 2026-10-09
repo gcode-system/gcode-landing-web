@@ -61,7 +61,7 @@ export const STATIC_PAGE_TITLES: Readonly<Record<string, TitleType>> = {
   "greeting": {
     "id": "0f5339ab-755b-421e-8bbc-611c03056c52",
     "name": "greeting",
-    "pageTitle": "대표인사말",
+    "pageTitle": "💬 대표인사말",
     "title_1": COMPANY_NAME + "을 찾아주셔서",
     "title_2": "진심으로 감사합니다.",
     "order": 8,
@@ -71,7 +71,7 @@ export const STATIC_PAGE_TITLES: Readonly<Record<string, TitleType>> = {
   "business": {
     "id": "45a17a10-10a0-46b0-856e-44fc41cb0e5a",
     "name": "business",
-    "pageTitle": "💼 사업소개",
+    "pageTitle": "🏢 사업소개",
     "title_1": "25년의 현장 노하우와 독보적 기술력으로,",
     "title_2": "업종별 가장 완벽한 맞춤형 결제 시스템을 제안합니다.",
     "order": 5,

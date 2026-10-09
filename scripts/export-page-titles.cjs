@@ -9,6 +9,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
+const { decoratePageTitles } = require('./update-page-title-emojis.cjs');
 
 const PAGE_NAMES = Object.freeze([
   'product', 'program', 'store', 'faq', 'contact', 'greeting', 'business', 'introduction',
@@ -70,7 +71,8 @@ function readTitles(docs) {
 }
 
 function renderModule(docs, originalBrand = SOURCE_COMPANY_NAME) {
-  const byName = readTitles(docs);
+  const original = readTitles(docs);
+  const byName = new Map(decoratePageTitles([...original.values()]).map(doc => [doc.name, doc]));
   const lines = [
     '/**',
     ' * AUTO-GENERATED from the original Firestore `titles` collection.',
