@@ -137,14 +137,20 @@ export const items = (isMobileTwoColumn: boolean) => css`
   }
 `;
 
-// Keep the text padding on the card, but let the media span its full width on mobile.
-// The shared rule is also used by the program card's empty thumbnail.
-const mobileSquareMedia = css`
-  width: calc(100% + 6vw);
+// Media fills the card's inner border edge on all screen sizes while text keeps
+// the original card padding. Shared with program cards without a thumbnail.
+const fullBleedSquareMedia = css`
+  display: block;
+  width: calc(100% + 4.6vw);
   max-width: none;
-  margin: -3vw -3vw 0;
+  margin: -2.3vw -2.3vw 0;
   aspect-ratio: 1 / 1;
   border-radius: 1.5rem 1.5rem 0 0;
+
+  @media ${breakPoints.lgDown} {
+    width: calc(100% + 6vw);
+    margin: -3vw -3vw 0;
+  }
 `;
 
 export const item = css`
@@ -167,9 +173,8 @@ export const item = css`
   }
 
   img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
+    ${fullBleedSquareMedia};
+    object-fit: cover;
   }
 
   h1 {
@@ -199,10 +204,6 @@ export const item = css`
       background: transparent;
     }
 
-    img {
-      ${mobileSquareMedia};
-    }
-
     h1 {
       margin-top: 3vw;
       font-size: 1.6rem;
@@ -217,16 +218,9 @@ export const item = css`
   }
 `;
 
-// Keep the original desktop fallback appearance in the program cards.
 export const itemPlaceholder = css`
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  ${fullBleedSquareMedia};
   background: #e8e9eb;
-  border-radius: 0.4rem;
-
-  @media ${breakPoints.lgDown} {
-    ${mobileSquareMedia};
-  }
 `;
 
 export const childBadge = css`
