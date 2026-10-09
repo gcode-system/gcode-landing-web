@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from '@/constants/company';
 import { HomePartnerType } from '@infrastructure/dtos/home';
 import { TmonMonsori } from '@presentation/utils/font';
 import Marquee from 'react-fast-marquee';
@@ -50,7 +51,7 @@ export function Partner({
           <br />
           {'고객만족도 1위 기업 '}
           <span css={headlineBrand} className={`${TmonMonsori.className}`}>
-            {'부경포스넷'}
+            {COMPANY_NAME}
           </span>
           <br />
           <br />
@@ -67,7 +68,7 @@ export function Partner({
           {'고객만족도 1위 기업'}
           <br />
           <span css={headlineBrand} className={`${TmonMonsori.className}`}>
-            {'부경포스넷'}
+            {COMPANY_NAME}
           </span>
           <br />
           <br />
