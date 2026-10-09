@@ -13,7 +13,7 @@ import { FadeInContent } from '@presentation/components/fadeInContent';
 import { Title } from '@presentation/components/title';
 import {
   activeTypeButton, categoryBackButton, categoryInfo, categoryTitle,
-  childBadge, container, item, items, modal, modalButton, modalButtons,
+  childBadge, container, item, itemPlaceholder, items, modal, modalButton, modalButtons,
   modalCloseButton, modalContent, modalInner, typeButton, types,
 } from '../product/styles';
 import {
@@ -121,7 +121,7 @@ export function Program({ type, title, data, programTypesData }: {
                 return (
                   <button key={program.id} type="button" css={item} onClick={() => openCard(program)}>
                     {thumbnail ? <img src={thumbnail} alt={programName(program)} /> : (
-                      <div css={css`width:100%;aspect-ratio:16/9;background:#e8e9eb;border-radius:0.4rem;`} aria-hidden="true" />
+                      <div css={itemPlaceholder} aria-hidden="true" />
                     )}
                     <h1>{programName(program)}</h1>
                     {program.desc && <p>{program.desc}</p>}

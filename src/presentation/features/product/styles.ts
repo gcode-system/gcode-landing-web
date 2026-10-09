@@ -137,6 +137,16 @@ export const items = (isMobileTwoColumn: boolean) => css`
   }
 `;
 
+// Keep the text padding on the card, but let the media span its full width on mobile.
+// The shared rule is also used by the program card's empty thumbnail.
+const mobileSquareMedia = css`
+  width: calc(100% + 6vw);
+  max-width: none;
+  margin: -3vw -3vw 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 1.5rem 1.5rem 0 0;
+`;
+
 export const item = css`
   width: 100%;
   padding: 2.3vw 2.3vw 3.2vw;
@@ -189,6 +199,10 @@ export const item = css`
       background: transparent;
     }
 
+    img {
+      ${mobileSquareMedia};
+    }
+
     h1 {
       margin-top: 3vw;
       font-size: 1.6rem;
@@ -200,6 +214,18 @@ export const item = css`
       font-size: 1.2rem;
       line-height: 155%;
     }
+  }
+`;
+
+// Keep the original desktop fallback appearance in the program cards.
+export const itemPlaceholder = css`
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #e8e9eb;
+  border-radius: 0.4rem;
+
+  @media ${breakPoints.lgDown} {
+    ${mobileSquareMedia};
   }
 `;
 
