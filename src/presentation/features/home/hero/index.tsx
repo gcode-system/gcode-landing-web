@@ -299,6 +299,18 @@ export function Hero({ isMobile }: { isMobile: boolean }): React.ReactNode {
               className="mobileImage"
             />
           </SwiperSlide>
+          <SwiperSlide>
+            <img
+              src="/images/home/hero/desktop/07.png"
+              alt="desktop_07"
+              className="desktopImage"
+            />
+            <img
+              src="/images/home/hero/mobile/07.png"
+              alt="mobile_07"
+              className="mobileImage"
+            />
+          </SwiperSlide>
         </Swiper>
         {/* 
         <video css={videoBackground} autoPlay muted loop>

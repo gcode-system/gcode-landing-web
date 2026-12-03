@@ -57,8 +57,8 @@ const fallbackProductItems: UserPageItemType[] = [
     link: '/product?type=region',
   },
   {
-    title: '서빙로봇',
-    link: '/product?type=robot',
+    title: '프로모션',
+    link: '/product?type=promotion',
   },
 ];
 
