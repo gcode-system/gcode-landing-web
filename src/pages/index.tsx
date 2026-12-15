@@ -1,3 +1,5 @@
+import { getIndustryTypes } from '@/application/industry/server';
+import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { COMPANY_NAME } from '@/constants/company';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
@@ -31,6 +33,7 @@ import { BaseLayout } from '@presentation/layout/base';
 import { Home } from '@presentation/features/home';
 
 export default function HomePage({
+  industryTypesData,
   homeBannersData,
   homeAdvantageData,
   homeSolutionsData,
@@ -45,6 +48,7 @@ export default function HomePage({
   isMobile,
   isSkipIntroMotion,
 }: {
+  industryTypesData: ProductTypeRenewType[];
   homeBannersData: HomeBannerType[];
   homeAdvantageData: HomeAdvantageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -85,6 +89,7 @@ export default function HomePage({
       </Head>
 
       <Home
+        industryTypesData={industryTypesData}
         homeBannersData={homeBannersData}
         homeAdvantageData={homeAdvantageData}
         homeSolutionsData={homeSolutionsData}
@@ -105,6 +110,7 @@ export default function HomePage({
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const [
+    industryTypesData,
     homeBannersData,
     homeAdvantageData,
     homeSolutionsData,
@@ -117,6 +123,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     homePartnersData,
     homeVendorsData,
   ] = await Promise.all([
+    getIndustryTypes(),
     getHomeBannersData(),
     getHomeAdvantageData(),
     getHomeSolutionsData(),
@@ -137,6 +144,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   return {
     props: {
+      industryTypesData,
       homeBannersData,
       homeAdvantageData,
       homeSolutionsData,

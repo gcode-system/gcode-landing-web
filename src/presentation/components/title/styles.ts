@@ -35,6 +35,7 @@ export const title = css`
 
   span {
     display: inline-block;
+    word-break: keep-all;
     font-weight: 500;
     line-height: 1.4;
     font-size: 3vw;

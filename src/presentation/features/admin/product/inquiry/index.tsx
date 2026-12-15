@@ -1,3 +1,4 @@
+import { industryAdminRequest } from '@/application/industry/adminClient';
 import { useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import {
@@ -59,7 +60,9 @@ const createInitialInquiryProducts = (
 
 export function AdminProductInquiry({
   initialData,
+  industry = false,
 }: {
+  industry?: boolean;
   initialData: ProductRenewType;
 }): React.ReactNode {
   const initialInquiryProducts = useMemo(
@@ -136,6 +139,8 @@ export function AdminProductInquiry({
     setIsSaving(true);
 
     try {
+      if (industry) await industryAdminRequest({ action: 'inquiry', entity: 'card', id: initialData.id, data: { inquiryEnabled, inquiryProducts: normalizedInquiryProducts } });
+      else {
       const q = query(
         collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
         where('id', '==', initialData.id),
@@ -155,6 +160,7 @@ export function AdminProductInquiry({
         inquiryProductIds: deleteField(),
         updatedAt: dayjs().toISOString(),
       });
+      }
 
       setInquiryProducts(normalizedInquiryProducts);
       toast.success(`${initialData.name} 문의 상품이 저장되었습니다.`);
@@ -174,7 +180,7 @@ export function AdminProductInquiry({
     <div css={container}>
       <div css={header}>
         <section>
-          <Link href="/admin/product" aria-label="제품소개로 돌아가기">
+          <Link href={industry ? "/admin/industry" : "/admin/product"} aria-label={industry ? "업종소개로 돌아가기" : "제품소개로 돌아가기"}>
             <ChevronLeft />
           </Link>
           <h1>{initialData.name} · 문의 상품 관리</h1>

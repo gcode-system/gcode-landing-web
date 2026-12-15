@@ -31,7 +31,7 @@ export default function FAQPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>{COMPANY_NAME} | 자주묻는질문</title>
+        <title>{`${COMPANY_NAME} | 자주묻는질문`}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

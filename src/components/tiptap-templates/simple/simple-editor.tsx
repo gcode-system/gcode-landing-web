@@ -158,9 +158,13 @@ const MobileToolbarContent = ({
 export function SimpleEditor({
   onUpdate,
   initialContent,
+  imageMaxSize = MAX_FILE_SIZE,
+  imageAccept = 'image/*',
 }: {
   onUpdate?: (html: string) => void;
   initialContent?: string;
+  imageMaxSize?: number;
+  imageAccept?: string;
 }) {
   const isMobile = useIsBreakpoint();
   const { height } = useWindowSize();
@@ -200,8 +204,8 @@ export function SimpleEditor({
       Typography,
       Selection,
       ImageUploadNode.configure({
-        accept: 'image/*',
-        maxSize: MAX_FILE_SIZE,
+        accept: imageAccept,
+        maxSize: imageMaxSize,
         limit: 10,
         upload: handleImageUpload,
         onError: (error) => console.error('Upload failed:', error),

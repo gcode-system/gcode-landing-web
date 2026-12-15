@@ -1,3 +1,5 @@
+import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
+import { IndustrySelector } from './industrySelector';
 import { useEffect } from 'react';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import { useSetRecoilState } from 'recoil';
@@ -33,6 +35,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 export function Home({
+  industryTypesData,
   homeBannersData,
   homeAdvantageData,
   homeSolutionsData,
@@ -47,6 +50,7 @@ export function Home({
   isMobile,
   isSkipIntroMotion,
 }: {
+  industryTypesData: ProductTypeRenewType[];
   homeBannersData: HomeBannerType[];
   homeAdvantageData: HomeAdvantageType[];
   homeSolutionsData: HomeSolutionType[];
@@ -71,6 +75,7 @@ export function Home({
   return (
     <>
       <Hero isMobile={isViewportMobile} />
+      <IndustrySelector types={industryTypesData} />
 
       {/* 25.05.15 제거
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (

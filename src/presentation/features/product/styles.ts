@@ -13,7 +13,7 @@ export const types = css`
   gap: 1.2vw;
 
   @media ${breakPoints.lgDown} {
-    gap: 2vw;
+    gap: 0.8rem;
   }
 `;
 
@@ -29,7 +29,7 @@ export const typeButton = css`
   }
 
   span {
-    font-size: max(1.6rem, 1vw);
+    font-size: max(1.4rem, 1vw);
     transition: inherit;
   }
 

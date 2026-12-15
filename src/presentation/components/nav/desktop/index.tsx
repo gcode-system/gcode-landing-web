@@ -145,7 +145,7 @@ export function DesktopNavs(): React.ReactNode {
                 css={subItems}
               >
                 {item.items.map((listItem) => (
-                  <li key={`${item.title}-${listItem.title}`} css={subItem}>
+                  <li key={`${item.title}-${listItem.link}`} css={subItem}>
                     <Link
                       href={listItem.link}
                       target={

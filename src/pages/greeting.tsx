@@ -28,9 +28,7 @@ export default function GreetingPage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>
-          {COMPANY_NAME} | {pageTitle}
-        </title>
+        <title>{`${COMPANY_NAME} | ${pageTitle}`}</title>
         <meta name="description" content={`${COMPANY_NAME} ${pageTitle}`} />
       </Head>
 

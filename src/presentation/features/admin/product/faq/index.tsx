@@ -1,3 +1,4 @@
+import { industryAdminRequest } from '@/application/industry/adminClient';
 import { useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { collection, getDocs, query, updateDoc, where } from 'firebase/firestore';
@@ -30,7 +31,9 @@ import {
 
 export function AdminProductFaq({
   initialData,
+  industry = false,
 }: {
+  industry?: boolean;
   initialData: ProductRenewType;
 }): React.ReactNode {
   const initialFaqs = useMemo(
@@ -98,6 +101,8 @@ export function AdminProductFaq({
     setIsSaving(true);
 
     try {
+      if (industry) await industryAdminRequest({ action: 'faq', entity: 'card', id: initialData.id, data: { faqTitle: normalizedTitle, faqs: normalizedFaqs } });
+      else {
       const q = query(
         collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
         where('id', '==', initialData.id),
@@ -115,6 +120,7 @@ export function AdminProductFaq({
         faqs: normalizedFaqs,
         updatedAt: dayjs().toISOString(),
       });
+      }
 
       setFaqTitle(normalizedTitle);
       setFaqs(normalizedFaqs);
@@ -133,7 +139,7 @@ export function AdminProductFaq({
     <div css={container}>
       <div css={header}>
         <section>
-          <Link href="/admin/product" aria-label="제품소개로 돌아가기">
+          <Link href={industry ? "/admin/industry" : "/admin/product"} aria-label={industry ? "업종소개로 돌아가기" : "제품소개로 돌아가기"}>
             <ChevronLeft />
           </Link>
           <h1>{initialData.name} · FAQ 관리</h1>

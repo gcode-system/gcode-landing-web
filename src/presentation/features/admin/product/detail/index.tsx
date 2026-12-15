@@ -1,3 +1,4 @@
+import { industryAdminRequest, uploadIndustryImage } from '@/application/industry/adminClient';
 import { css } from '@emotion/react';
 import dayjs from 'dayjs';
 import {
@@ -88,10 +89,13 @@ const getFirebaseImagePathListFromHtml = (html: string): string[] => {
 
 export function AdminProductDetail({
   initialData,
+  industry = false,
 }: {
+  industry?: boolean;
   initialData: ProductRenewType | null;
 }): React.ReactNode {
   const router = useRouter();
+  const adminPath = industry ? '/admin/industry' : '/admin/product';
 
   const [data] = useState<ProductRenewType | null>(initialData);
 
@@ -130,6 +134,7 @@ export function AdminProductDetail({
    * Firebase Storage 이미지 업로드
    */
   const uploadImage = async (file: File, path: string): Promise<string> => {
+    if (industry) return uploadIndustryImage(file);
     const storageRef = ref(firebaseStorage, path);
     await uploadBytes(storageRef, file);
     return await getDownloadURL(storageRef);
@@ -213,24 +218,18 @@ export function AdminProductDetail({
         (path) => path.indexOf(safePrefix) === 0,
       );
 
-      await Promise.all(
-        safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path)),
-      );
+      if (!industry) await Promise.all(safeDeletedPaths.map((path) => deleteFirebaseStorageImage(path)));
 
       /**
        * 3. Firestore 업데이트
        */
-      const q = query(
-        collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
-        where('id', '==', data.id),
-      );
-      const snapshot = await getDocs(q);
-      const refDoc = snapshot.docs[0].ref;
-
-      await updateDoc(refDoc, {
-        content: updatedHtml,
-        updatedAt: dayjs().toISOString(),
-      });
+      if (industry) await industryAdminRequest({ action: 'content', entity: 'card', id: data.id, data: { content: updatedHtml } });
+      else {
+        const q = query(collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW), where('id', '==', data.id));
+        const snapshot = await getDocs(q);
+        const refDoc = snapshot.docs[0].ref;
+        await updateDoc(refDoc, { content: updatedHtml, updatedAt: dayjs().toISOString() });
+      }
 
       /**
        * 4. 기준값 갱신
@@ -239,9 +238,9 @@ export function AdminProductDetail({
       setHtml(updatedHtml);
 
       toast.success('상세페이지 내용이 수정되었습니다.');
-      router.push('/admin/product');
+      router.push(adminPath);
     } catch (error) {
-      toast.error('상세페이지 수정 중 오류가 발생했습니다.');
+      toast.error(industry && error instanceof Error ? error.message : '상세페이지 수정 중 오류가 발생했습니다.');
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -252,7 +251,7 @@ export function AdminProductDetail({
     <div css={container}>
       <div css={editorHeader}>
         <section>
-          <Link href={`/admin/product`}>
+          <Link href={adminPath}>
             <ChevronLeft />
           </Link>
           <h1>{data.name}</h1>
@@ -272,7 +271,8 @@ export function AdminProductDetail({
         </button>
       </div>
 
-      <SimpleEditor onUpdate={setHtml} initialContent={html} />
+      {industry && <p>이미지는 PNG, JPEG, WebP, GIF (한 장당 3MB 이하)를 사용해주세요.</p>}
+      <SimpleEditor onUpdate={setHtml} initialContent={html} imageMaxSize={industry ? 3 * 1024 * 1024 : undefined} imageAccept={industry ? "image/png,image/jpeg,image/webp,image/gif" : undefined} />
     </div>
   );
 }

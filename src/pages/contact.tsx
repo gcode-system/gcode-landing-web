@@ -19,7 +19,7 @@ export default function ContactPage({ titleData }: { titleData: TitleType }) {
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>{COMPANY_NAME} | 상담신청</title>
+        <title>{`${COMPANY_NAME} | 상담신청`}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

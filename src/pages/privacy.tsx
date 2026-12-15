@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>{COMPANY_NAME} | 개인정보 처리방침</title>
+        <title>{`${COMPANY_NAME} | 개인정보 처리방침`}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

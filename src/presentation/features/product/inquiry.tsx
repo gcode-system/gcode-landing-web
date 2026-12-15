@@ -55,7 +55,9 @@ function getErrorMessage(error: unknown): string {
 
 export function ProductInquiry({
   product,
+  industry = false,
 }: {
+  industry?: boolean;
   product: ProductRenewType;
 }): React.ReactNode {
   const [isCreating, setIsCreating] = useState(false);
@@ -111,7 +113,7 @@ export function ProductInquiry({
     data: ProductInquiryFormValues,
     selectedProductName: string,
   ): string => {
-    return `제품: ${product.name}\n문의 상품 선택: ${selectedProductName}\n\n${data.inquiry.trim()}`;
+    return `${industry ? "업종 소개" : "제품"}: ${product.name}\n문의 상품 선택: ${selectedProductName}\n\n${data.inquiry.trim()}`;
   };
 
   const emailSend = async (
@@ -134,7 +136,7 @@ export function ProductInquiry({
         location: data.location,
         tel: data.tel,
         inquiry: buildInquiryText(data, selectedProductName),
-        sourcePage: `제품소개 > ${product.name}`,
+        sourcePage: `${industry ? "업종선택" : "제품소개"} > ${product.name}`,
         product: selectedProductName,
         date: dayjs().format('YYYY-MM-DD HH:mm:ss'),
       },
@@ -158,7 +160,7 @@ export function ProductInquiry({
         location: data.location,
         tel: data.tel,
         inquiry: buildInquiryText(data, selectedProductName),
-        sourcePage: `제품소개 > ${product.name}`,
+        sourcePage: `${industry ? "업종선택" : "제품소개"} > ${product.name}`,
         product: selectedProductName,
       }),
     });
@@ -244,7 +246,7 @@ export function ProductInquiry({
         location: data.location.trim(),
         tel: data.tel.trim(),
         inquiry: inquiryText,
-        sourcePage: '/product',
+        sourcePage: industry ? '/industry' : '/product',
         productId: product.id,
         product: selectedProductName,
         createdAt: now,

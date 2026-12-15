@@ -1,3 +1,4 @@
+import { DEFAULT_INDUSTRY_TYPES, industryLink, sortIndustryTypes } from '@/application/industry/model';
 import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import type { ProgramRenewTypes } from '@/infrastructure/dtos/program_renew';
 import type { ProgramTypeRenewType } from '@/infrastructure/dtos/program_type_renew';
@@ -10,6 +11,7 @@ type UserPageItemType = {
 };
 
 type CreateUserPagesParams = {
+  industryTypes?: ProductTypeRenewType[];
   productTypes?: ProductTypeRenewType[];
   programs?: ProgramRenewTypes[];
   programTypes?: ProgramTypeRenewType[];
@@ -112,6 +114,7 @@ const createProgramItems = (
 };
 
 export const createUserPages = ({
+  industryTypes = DEFAULT_INDUSTRY_TYPES,
   productTypes = [],
   programs = [],
   programTypes = [],
@@ -119,7 +122,9 @@ export const createUserPages = ({
   const productItems = createProductItems(productTypes);
   const programItems = createProgramItems(programs, programTypes);
 
+  const industryItems = sortIndustryTypes(industryTypes).map((item) => ({ title: item.title, link: industryLink(item.type) }));
   return [
+    { title: '업종선택', link: industryItems[0]?.link || industryLink(), items: industryItems },
     {
       title: '제품소개',
       link: productItems[0]?.link || '/product?type=pos',

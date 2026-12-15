@@ -118,7 +118,9 @@ export function Product({
   title,
   data,
   productTypesData,
+  industry = false,
 }: {
+  industry?: boolean;
   type: string;
   title: TitleType;
   data: ProductRenewType[];
@@ -131,7 +133,8 @@ export function Product({
     product: queryProduct,
   } = router.query;
 
-  const validatedType = getQueryString(queryType, type || 'pos');
+  const requestedType = getQueryString(queryType, type || (industry ? '' : 'pos'));
+  const validatedType = industry && !productTypesData.some((item) => item.type === requestedType) ? (productTypesData[0]?.type || '') : requestedType;
   const validatedCategoryValue = getQueryString(queryCategory);
   const validatedProductValue = getQueryString(queryProduct);
 
@@ -168,8 +171,8 @@ export function Product({
       (dataType) => !configuredTypes.includes(dataType),
     );
 
-    return [...configuredTypes, ...missingTypes];
-  }, [dataTypes, sortedProductTypes]);
+    return industry ? configuredTypes : [...configuredTypes, ...missingTypes];
+  }, [dataTypes, sortedProductTypes, industry]);
 
   const getProductTypeTitle = (typeValue: string): string => {
     return productTypeMap.get(typeValue)?.title || getTypeTitle(typeValue);
@@ -250,11 +253,11 @@ export function Product({
       return;
     }
 
-    if (validatedProductValue) {
+    if (industry || validatedProductValue) {
       setSelectedProduct(null);
       setIsModalOpen(false);
     }
-  }, [router.isReady, productFromQuery, validatedProductValue]);
+  }, [router.isReady, productFromQuery, validatedProductValue, industry]);
 
   useEffect(() => {
     document.body.style.overflow = isModalOpen ? 'hidden' : '';
@@ -407,7 +410,7 @@ export function Product({
                 return (
                   <Link
                     href={{
-                      pathname: '/product',
+                      pathname: industry ? '/industry' : '/product',
                       query: {
                         type: typeValue,
                       },
@@ -461,14 +464,14 @@ export function Product({
                     <p>{product.desc}</p>
 
                     {childCount > 0 && (
-                      <span css={childBadge}>내부 제품 {childCount}개</span>
+                      <span css={childBadge}>내부 {industry ? "아이템" : "제품"} {childCount}개</span>
                     )}
                   </button>
                 );
               })}
             </div>
           ) : (
-            <Empty message="😭 선택된 제품이 없습니다." />
+            <Empty message={industry ? "등록된 업종 소개가 없습니다." : "😭 선택된 제품이 없습니다."} />
           )}
         </FadeInContent>
       </div>
@@ -488,7 +491,7 @@ export function Product({
                 faqs={selectedProduct.faqs}
               />
 
-              <ProductInquiry product={selectedProduct} />
+              <ProductInquiry product={selectedProduct} industry={industry} />
             </div>
 
             <div css={modalButtons}>

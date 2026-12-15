@@ -1,6 +1,6 @@
 import { css } from '@emotion/react';
-import { desktopHeaderHeight } from '@presentation/assets/styles/variables';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import { desktopHeaderHeight } from '@presentation/assets/styles/variables';
 
 export const container = css`
   position: absolute;
@@ -11,7 +11,9 @@ export const container = css`
   display: flex;
   justify-content: center;
   align-items: center;
-  white-space: nowrap;
+  width: min(74vw, 110rem);
+  max-width: calc(100vw - 33rem);
+  white-space: normal;
 
   @media ${breakPoints.lgDown} {
     display: none;
@@ -26,6 +28,8 @@ export const hoveredContainer = css``;
 
 export const content = css`
   position: relative;
+  flex: 1 1 0;
+  min-width: 0;
   height: 100%;
 
   &:hover > a {
@@ -35,7 +39,8 @@ export const content = css`
 
 export const mainItemLink = css`
   position: relative;
-  padding: 0 3.6rem;
+  padding: 0 clamp(0.6rem, 1vw, 2rem);
+  white-space: nowrap;
   height: 100%;
   display: flex;
   justify-content: center;
@@ -100,7 +105,7 @@ export const subItem = css`
 
 export const subItemLink = css`
   width: 100%;
-  padding: 1.2rem 1.2rem;
+  padding: 0.8rem 0.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -112,5 +117,8 @@ export const subItemLink = css`
 `;
 
 export const subItemTitle = css`
-  font-size: min(max(1.5rem, 0.7vw), 2.1rem);
+  line-height: 160%;
+  font-size: min(max(1.4rem, 0.7vw), 2.1rem);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
 `;

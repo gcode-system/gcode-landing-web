@@ -1,3 +1,4 @@
+import { industryAdminRequest, uploadIndustryImage } from '@/application/industry/adminClient';
 import { ProductRenewType } from '@/infrastructure/dtos/product_renew';
 import { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { css } from '@emotion/react';
@@ -60,6 +61,15 @@ const headerTemplate =
 
 const tableTemplate =
   '2.2rem 2.8rem 6rem 22rem 22rem 28rem minmax(16rem, 1fr) minmax(16rem, 1fr) 13.2rem 13.2rem 13.2rem 4rem';
+
+// Minimum width of all 12 tracks + 11 gaps + Grid horizontal padding
+// + the nested row indent. The heading and list must share this width;
+// otherwise the grid overflows its white row background.
+const tableContentWidth = css`
+  width: 100%;
+  min-width: 189.4rem;
+  flex-shrink: 0;
+`;
 
 const selectInput = css`
   padding: 0.8rem 0;
@@ -340,10 +350,15 @@ const findInvalidParentProduct = (
 export function AdminProduct({
   initialData,
   productTypesData,
+  industry = false,
 }: {
+  industry?: boolean;
   initialData: ProductRenewType[];
   productTypesData: ProductTypeRenewType[];
 }): React.ReactNode {
+  const adminPath = industry ? '/admin/industry' : '/admin/product';
+  const itemLabel = industry ? '아이템' : '제품';
+  const typeLabel = industry ? '업종구분' : '제품구분';
   const [data, setData] = useState<ProductRenewType[]>(
     [...initialData].sort((a, b) => a.order - b.order),
   );
@@ -467,24 +482,16 @@ export function AdminProduct({
 
   const updateDocument = async (id: string, newData: ProductRenewType) => {
     try {
-      const q = query(
-        collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
-        where('id', '==', id),
-      );
-      const querySnapshot = await getDocs(q);
-      const dataRef = querySnapshot.docs[0];
-
-      if (!dataRef) {
-        toast.error('수정할 문서를 찾지 못했습니다.');
-        return;
+      const updatedData = { ...normalizeProductData(newData), updatedAt: dayjs().toISOString() };
+      if (industry) {
+        await industryAdminRequest({ action: 'update', entity: 'card', id, data: updatedData });
+      } else {
+        const q = query(collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW), where('id', '==', id));
+        const snapshot = await getDocs(q);
+        const dataRef = snapshot.docs[0];
+        if (!dataRef) throw new Error('수정할 문서를 찾지 못했습니다.');
+        await updateDoc(dataRef.ref, updatedData);
       }
-
-      const updatedData = {
-        ...normalizeProductData(newData),
-        updatedAt: dayjs().toISOString(),
-      };
-
-      await updateDoc(dataRef.ref, updatedData);
 
       setData((prevData) =>
         prevData
@@ -492,6 +499,7 @@ export function AdminProduct({
           .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
+      if (industry) throw _error;
       toast.error('문서 업데이트에 실패했습니다.');
     }
   };
@@ -582,14 +590,14 @@ export function AdminProduct({
         const updatedItemData = { ...itemData };
 
         if (thumbnailFile) {
-          if (data[index].thumbnailUrl) {
+          if (!industry && data[index].thumbnailUrl) {
             await deleteImage(data[index].thumbnailUrl);
           }
 
           const thumbnailUrl = await imageUpdateAndGetUrl(thumbnailFile);
           updatedItemData.thumbnailUrl = thumbnailUrl;
 
-          setChangedThumbnails((prev) => {
+          if (!industry) setChangedThumbnails((prev) => {
             const newChangedThumbnails = { ...prev };
             delete newChangedThumbnails[id];
             return newChangedThumbnails;
@@ -597,6 +605,11 @@ export function AdminProduct({
         }
 
         await updateDocument(id, updatedItemData);
+        if (industry && thumbnailFile) setChangedThumbnails((prev) => {
+          const next = { ...prev };
+          delete next[id];
+          return next;
+        });
         successCount++;
 
         setChangedData((prevData) => {
@@ -668,11 +681,18 @@ export function AdminProduct({
     setIsDeleting(true);
 
     try {
-      for (const id of checkedItems) {
+      const orderedIds = industry ? [...checkedItems].sort((a, b) => Number(!data.find((item) => item.id === a)?.parentId) - Number(!data.find((item) => item.id === b)?.parentId)) : checkedItems;
+      for (const id of orderedIds) {
+        if (industry) {
+          await industryAdminRequest({ action: 'delete', entity: 'card', id });
+          setData((prev) => prev.filter((item) => item.id !== id));
+          setCheckedItems((prev) => prev.filter((item) => item !== id));
+          continue;
+        }
         const selectedData = data.find((item) => item.id === id);
 
         if (selectedData) {
-          if (selectedData.thumbnailUrl) {
+          if (!industry && selectedData.thumbnailUrl) {
             await deleteImage(selectedData.thumbnailUrl);
           }
         }
@@ -704,13 +724,14 @@ export function AdminProduct({
       setCheckedItems([]);
       toast.success('데이터 삭제 완료.');
     } catch (_error) {
-      toast.error('데이터 삭제 실패.');
+      toast.error(industry && _error instanceof Error ? _error.message : '데이터 삭제 실패.');
     } finally {
       setIsDeleting(false);
     }
   };
 
   const imageUpdateAndGetUrl = async (file: File) => {
+    if (industry) return uploadIndustryImage(file);
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
@@ -754,6 +775,7 @@ export function AdminProduct({
   };
 
   const uploadImageToStorage = async (file: File): Promise<string> => {
+    if (industry) return uploadIndustryImage(file);
     const fileExtension = file.name.split('.').pop();
     const storageRef = ref(
       firebaseStorage,
@@ -781,7 +803,7 @@ export function AdminProduct({
       const normalizedSlug = normalizeSlug(formData.slug);
 
       if (!normalizedType) {
-        toast.error('제품구분을 선택해주세요.');
+        toast.error(`${typeLabel}을 선택해주세요.`);
         return;
       }
 
@@ -845,10 +867,8 @@ export function AdminProduct({
         thumbnailUrl,
       };
 
-      await addDoc(
-        collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW),
-        newData,
-      );
+      if (industry) await industryAdminRequest({ action: 'create', entity: 'card', id: newData.id, data: newData });
+      else await addDoc(collection(firebaseDB, CollectionEnum.PRODUCTS_RENEW), newData);
 
       setData((prevData) =>
         [...prevData, newData].sort((a, b) => a.order - b.order),
@@ -862,7 +882,7 @@ export function AdminProduct({
         setFocus('type');
       }, 0);
     } catch (_error) {
-      toast.error('데이터 추가 실패.');
+      toast.error(industry && _error instanceof Error ? _error.message : '데이터 추가 실패.');
     } finally {
       setIsCreating(false);
     }
@@ -899,7 +919,7 @@ export function AdminProduct({
             />
 
             <select {...register('type', { required: true })} css={selectInput}>
-              <option value="">제품구분 선택</option>
+              <option value="">{typeLabel} 선택</option>
               {sortedProductTypes.map((productType) => (
                 <option key={productType.id} value={productType.type}>
                   {productType.title}
@@ -908,11 +928,11 @@ export function AdminProduct({
             </select>
 
             <select {...register('parentId')} css={selectInput}>
-              <option value="">상위 제품 없음</option>
+              <option value="">상위 {itemLabel} 없음</option>
               {newParentOptions.map((parentProduct) => (
                 <option
                   key={parentProduct.id}
-                  value={getParentOptionValue(parentProduct)}
+                  value={industry ? parentProduct.id : getParentOptionValue(parentProduct)}
                 >
                   {parentProduct.name}
                 </option>
@@ -995,14 +1015,14 @@ export function AdminProduct({
 
       <Hr />
 
-      <div css={table}>
-        <div css={th}>
+      <div css={[table, css`min-width: 0; overflow: auto;`]}>
+        <div css={[th, tableContentWidth]}>
           <Grid template={tableTemplate}>
             <span></span>
             <span></span>
             <span>썸네일</span>
-            <span css={alignLeftLabel}>제품구분</span>
-            <span css={alignLeftLabel}>상위 제품</span>
+            <span css={alignLeftLabel}>{typeLabel}</span>
+            <span css={alignLeftLabel}>상위 {itemLabel}</span>
             <span css={alignLeftLabel}>URL 주소값</span>
             <span css={alignLeftLabel}>이름</span>
             <span css={alignLeftLabel}>설명</span>
@@ -1016,6 +1036,7 @@ export function AdminProduct({
         <ul
           css={css`
             ${items};
+            ${tableContentWidth};
             display: flex;
             flex-direction: column;
             height: auto;
@@ -1091,7 +1112,7 @@ export function AdminProduct({
                           : ''
                       }
                     >
-                      <option value="">제품구분 선택</option>
+                      <option value="">{typeLabel} 선택</option>
                       {sortedProductTypes.map((productType) => (
                         <option key={productType.id} value={productType.type}>
                           {productType.title}
@@ -1111,11 +1132,11 @@ export function AdminProduct({
                           : ''
                       }
                     >
-                      <option value="">상위 제품 없음</option>
+                      <option value="">상위 {itemLabel} 없음</option>
                       {parentOptions.map((parentProduct) => (
                         <option
                           key={parentProduct.id}
-                          value={getParentOptionValue(parentProduct)}
+                          value={industry ? parentProduct.id : getParentOptionValue(parentProduct)}
                         >
                           {parentProduct.name}
                         </option>
@@ -1148,21 +1169,21 @@ export function AdminProduct({
                     />
 
                     <Link
-                      href={`/admin/product/${product.id}`}
+                      href={`${adminPath}/${product.id}`}
                       css={linkButton}
                     >
                       <span>상세 페이지 수정</span>
                     </Link>
 
                     <Link
-                      href={`/admin/product/${product.id}/faq`}
+                      href={`${adminPath}/${product.id}/faq`}
                       css={linkButton}
                     >
                       <span>FAQ 관리</span>
                     </Link>
 
                     <Link
-                      href={`/admin/product/${product.id}/inquiry`}
+                      href={`${adminPath}/${product.id}/inquiry`}
                       css={linkButton}
                     >
                       <span>문의 상품 관리</span>
@@ -1253,7 +1274,7 @@ export function AdminProduct({
                               }
                               css={selectInput}
                             >
-                              <option value="">제품구분 선택</option>
+                              <option value="">{typeLabel} 선택</option>
                               {sortedProductTypes.map((productType) => (
                                 <option
                                   key={productType.id}
@@ -1272,11 +1293,11 @@ export function AdminProduct({
                               }
                               css={selectInput}
                             >
-                              <option value="">상위 제품 없음</option>
+                              <option value="">상위 {itemLabel} 없음</option>
                               {childParentOptions.map((parentProduct) => (
                                 <option
                                   key={parentProduct.id}
-                                  value={getParentOptionValue(parentProduct)}
+                                  value={industry ? parentProduct.id : getParentOptionValue(parentProduct)}
                                 >
                                   {parentProduct.name}
                                 </option>
@@ -1315,21 +1336,21 @@ export function AdminProduct({
                             />
 
                             <Link
-                              href={`/admin/product/${childProduct.id}`}
+                              href={`${adminPath}/${childProduct.id}`}
                               css={linkButton}
                             >
                               <span>상세 페이지 수정</span>
                             </Link>
 
                             <Link
-                              href={`/admin/product/${childProduct.id}/faq`}
+                              href={`${adminPath}/${childProduct.id}/faq`}
                               css={linkButton}
                             >
                               <span>FAQ 관리</span>
                             </Link>
 
                             <Link
-                              href={`/admin/product/${childProduct.id}/inquiry`}
+                              href={`${adminPath}/${childProduct.id}/inquiry`}
                               css={linkButton}
                             >
                               <span>문의 상품 관리</span>

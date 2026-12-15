@@ -1,3 +1,4 @@
+import { industryAdminRequest } from '@/application/industry/adminClient';
 import { ChangeEvent, useEffect, useState } from 'react';
 import isEqual from 'lodash/isEqual';
 import { v4 as uuidv4 } from 'uuid';
@@ -94,7 +95,9 @@ const findDuplicatedType = (
 
 export function AdminProductType({
   initialData,
+  industry = false,
 }: {
+  industry?: boolean;
   initialData: ProductTypeRenewType[];
 }): React.ReactNode {
   const [data, setData] = useState<ProductTypeRenewType[]>(
@@ -180,24 +183,15 @@ export function AdminProductType({
 
   const updateDocument = async (id: string, newData: ProductTypeRenewType) => {
     try {
-      const q = query(
-        collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW),
-        where('id', '==', id),
-      );
-      const querySnapshot = await getDocs(q);
-      const dataRef = querySnapshot.docs[0];
-
-      if (!dataRef) {
-        toast.error('수정할 문서를 찾지 못했습니다.');
-        return;
+      const updatedData = { ...normalizeProductTypeData(newData), updatedAt: dayjs().toISOString() };
+      if (industry) await industryAdminRequest({ action: 'update', entity: 'type', id, data: updatedData });
+      else {
+        const q = query(collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW), where('id', '==', id));
+        const snapshot = await getDocs(q);
+        const dataRef = snapshot.docs[0];
+        if (!dataRef) throw new Error('수정할 문서를 찾지 못했습니다.');
+        await updateDoc(dataRef.ref, updatedData);
       }
-
-      const updatedData = {
-        ...normalizeProductTypeData(newData),
-        updatedAt: dayjs().toISOString(),
-      };
-
-      await updateDoc(dataRef.ref, updatedData);
 
       setData((prevData) =>
         prevData
@@ -205,6 +199,7 @@ export function AdminProductType({
           .sort((a, b) => a.order - b.order),
       );
     } catch (_error) {
+      if (industry) throw _error;
       toast.error('문서 업데이트에 실패했습니다.');
     }
   };
@@ -307,7 +302,7 @@ export function AdminProductType({
     if (isDeleting) return;
 
     const confirmation = window.confirm(
-      '선택하신 제품구분 데이터를 지우시겠습니까?\n이미 제품에서 사용 중인 구분이라면 제품 목록에서 선택할 수 없게 됩니다.',
+      industry ? '선택한 업종구분을 삭제하시겠습니까? 연결된 아이템이 있으면 삭제할 수 없습니다.' : '선택하신 제품구분 데이터를 지우시겠습니까?\n이미 제품에서 사용 중인 구분이라면 제품 목록에서 선택할 수 없게 됩니다.',
     );
     if (!confirmation) return;
 
@@ -315,6 +310,12 @@ export function AdminProductType({
 
     try {
       for (const id of checkedItems) {
+        if (industry) {
+          await industryAdminRequest({ action: 'delete', entity: 'type', id });
+          setData((prev) => prev.filter((item) => item.id !== id));
+          setCheckedItems((prev) => prev.filter((item) => item !== id));
+          continue;
+        }
         const selectedData = data.find((item) => item.id === id);
 
         const q = query(
@@ -341,7 +342,7 @@ export function AdminProductType({
       setCheckedItems([]);
       toast.success('데이터 삭제 완료.');
     } catch (_error) {
-      toast.error('데이터 삭제 실패.');
+      toast.error(industry && _error instanceof Error ? _error.message : '데이터 삭제 실패.');
     } finally {
       setIsDeleting(false);
     }
@@ -388,7 +389,8 @@ export function AdminProductType({
         updatedAt: now,
       };
 
-      await addDoc(collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW), newData);
+      if (industry) await industryAdminRequest({ action: 'create', entity: 'type', id, data: newData });
+      else await addDoc(collection(firebaseDB, CollectionEnum.PRODUCT_TYPES_RENEW), newData);
 
       setData((prevData) =>
         [...prevData, newData].sort((a, b) => a.order - b.order),
@@ -401,7 +403,7 @@ export function AdminProductType({
         setFocus('type');
       }, 0);
     } catch (_error) {
-      toast.error('데이터 추가 실패.');
+      toast.error(industry && _error instanceof Error ? _error.message : '데이터 추가 실패.');
     } finally {
       setIsCreating(false);
     }
@@ -418,12 +420,12 @@ export function AdminProductType({
           <Grid template={headerTemplate} isWithPaddingHorizontal={false}>
             <input
               {...register('type', { required: true })}
-              placeholder="타입 (영문) 예: pos"
+              placeholder={industry ? "타입 (영문) 예: cafe-bakery" : "타입 (영문) 예: pos"}
             />
 
             <input
               {...register('title', { required: true })}
-              placeholder="타입 (한글) 예: 포스"
+              placeholder={industry ? "타입 (한글) 예: 카페/베이커리" : "타입 (한글) 예: 포스"}
             />
 
             <input

@@ -33,7 +33,7 @@ export default function StorePage({
   return (
     <BaseLayout usePaddingVertical={true}>
       <Head>
-        <title>{COMPANY_NAME} | 설치사례</title>
+        <title>{`${COMPANY_NAME} | 설치사례`}</title>
         <meta name="description" content="POS. 카드기. 테이블오더 전문기업" />
       </Head>
 

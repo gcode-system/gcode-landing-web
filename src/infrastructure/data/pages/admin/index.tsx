@@ -73,6 +73,16 @@ export const adminPages: AdminPageTypes[] = [
         title: '🏢 사업소개',
       },
       {
+        id: 'industryTypes',
+        url: '/admin/industry-type',
+        title: '🗂️ 업종구분',
+      },
+      {
+        id: 'industries',
+        url: '/admin/industry',
+        title: '🏪 업종소개',
+      },
+      {
         id: 'productTypes',
         url: '/admin/product-type',
         title: '🗂️ 제품구분',
