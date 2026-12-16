@@ -1,38 +1,37 @@
-import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
-import { IndustrySelector } from './industrySelector';
-import { useEffect } from 'react';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { useSetRecoilState } from 'recoil';
+import type { ProductTypeRenewType } from '@/infrastructure/dtos/product_type_renew';
 import { introMotionState } from '@application/recoil/IntroMotion';
 import {
+  HomeAdvantageType,
+  HomeBannerType,
+  HomeComparisonType,
+  HomeMeritType,
+  HomePartnerType,
+  HomeReviewType,
   HomeServiceType,
   HomeSolutionType,
-  HomeMeritType,
-  HomeComparisonType,
   HomeStoreType,
-  HomeReviewType,
-  HomePartnerType,
-  HomeBannerType,
   HomeVendorType,
-  HomeAdvantageType,
 } from '@infrastructure/dtos/home';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import { useEffect } from 'react';
+import { useSetRecoilState } from 'recoil';
+import { Advantage } from './advantage';
 import { Banner } from './banner';
 import { Hero } from './hero';
-import { Advantage } from './advantage';
 // import { Message } from './message';
-import { Solution } from './solution';
-import { Service } from './service';
-import { Merit } from './merit';
-import { Comparison } from './comparison';
-import { Store } from './store';
-import { Partner } from './partner';
-import { Vendor } from './vendor';
-import { Map } from './map';
 import 'swiper/css';
 import 'swiper/css/grid';
-import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { Comparison } from './comparison';
+import { Map } from './map';
+import { Merit } from './merit';
+import { Partner } from './partner';
+import { Service } from './service';
+import { Solution } from './solution';
+import { Store } from './store';
+import { Vendor } from './vendor';
 
 export function Home({
   industryTypesData,
@@ -75,7 +74,8 @@ export function Home({
   return (
     <>
       <Hero isMobile={isViewportMobile} />
-      <IndustrySelector types={industryTypesData} />
+      {/* 26.12.16 데이터가 확정되지 않아 메인에서는 임시 비노출 처리 */}
+      {/* <IndustrySelector types={industryTypesData} /> */}
 
       {/* 25.05.15 제거
       {homeMessagesHeroData.length > 0 && homeMessagesData.length > 0 && (
