@@ -20,7 +20,7 @@ export default function Document() {
           property="og:description"
           content="POS. 카드기. 테이블오더 전문기업"
         />
-        <meta property="og:image" content="/ogImage.png" />
+        <meta property="og:image" content="https://www.16882283.com/ogImage.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:type" content="website" />

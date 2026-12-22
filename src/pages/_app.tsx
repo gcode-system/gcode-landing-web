@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { AppProps } from 'next/app';
+import Script from 'next/script';
+import { useRouter } from 'next/router';
+import { isTrackingHost, trackPage, trackPhoneClick } from '@/lib/naverTracking';
 import localFont from 'next/font/local';
 import { Global } from '@emotion/react';
 import { useMediaQuery } from '@/hooks/use-media-query';
@@ -121,6 +124,18 @@ export default function App({ Component, pageProps }: AppProps) {
   const [isClient, setIsClient] = useState<boolean>(false);
   const isMobile = useMediaQuery(breakPoints.lgDown);
 
+  const { events } = useRouter();
+
+  useEffect(() => {
+    if (!isTrackingHost()) return;
+    events.on('routeChangeComplete', trackPage);
+    document.addEventListener('click', trackPhoneClick, true);
+    return () => {
+      events.off('routeChangeComplete', trackPage);
+      document.removeEventListener('click', trackPhoneClick, true);
+    };
+  }, [events]);
+
   const updateVh = () => {
     let vh = window.innerHeight * 0.01;
     document.documentElement.style.setProperty('--vh', `${vh}px`);
@@ -137,6 +152,13 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <RecoilRoot>
+      {isClient && isTrackingHost() && (
+        <Script
+          src="https://wcs.naver.net/wcslog.js"
+          strategy="afterInteractive"
+          onReady={trackPage}
+        />
+      )}
       <Global styles={globalStyles} />
 
       <main

@@ -1,3 +1,4 @@
+import { trackInquiry } from '@/lib/naverTracking';
 import { useState } from 'react';
 import { FieldErrors, SubmitHandler, useForm } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
@@ -209,6 +210,7 @@ export function InquiryForm({
       };
 
       await addDoc(collection(firebaseDB, CollectionEnum.CONTACTS), newData);
+      trackInquiry();
 
       console.info('[상담 문의 저장 성공]', newData.id);
 

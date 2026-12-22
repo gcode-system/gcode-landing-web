@@ -1,3 +1,4 @@
+import { trackInquiry } from '@/lib/naverTracking';
 import { useMemo, useState } from 'react';
 import { FieldErrors, SubmitHandler, useForm } from 'react-hook-form';
 import { v4 as uuidv4 } from 'uuid';
@@ -254,6 +255,7 @@ export function ProductInquiry({
       };
 
       await addDoc(collection(firebaseDB, CollectionEnum.CONTACTS), newData);
+      trackInquiry();
 
       const notificationResults = await Promise.allSettled([
         emailSend(data, selectedProductName),
