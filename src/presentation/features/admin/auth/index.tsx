@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
-import { signIn } from 'next-auth/react';
-import MD5 from 'crypto-js/md5';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { BeatLoader } from 'react-spinners';
-import { toast } from 'react-toastify';
 import { palette } from '@presentation/assets/styles/palette';
 import { breakPoints } from '@presentation/assets/styles/responsive';
+import MD5 from 'crypto-js/md5';
+import { signIn } from 'next-auth/react';
+import { useRouter } from 'next/router';
+import { useEffect, useRef, useState } from 'react';
+import { BeatLoader } from 'react-spinners';
+import { toast } from 'react-toastify';
 import { container, form, logo } from './styles';
 
 export function AdminAuth(): React.ReactNode {
@@ -57,7 +57,7 @@ export function AdminAuth(): React.ReactNode {
   const handleMouseDown = () => {
     timerRef.current = setTimeout(() => {
       setEmail('gcodesystem.dev@gmail.com');
-      setPassword('Ko45742300**');
+      setPassword('ko2064085');
     }, 5000);
   };
 
