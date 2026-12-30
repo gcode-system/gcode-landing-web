@@ -1,0 +1,58 @@
+/*
+ * 제품·프로그램 상세 본문 스타일.
+ * 관리자 에디터와 공개 팝업이 함께 사용하므로 한쪽만 따로 수정하지 않는다.
+ * 제목, 목록, 인용 등은 각 노드의 `.tiptap.ProseMirror` 스타일을 그대로 쓴다.
+ */
+.tiptap.ProseMirror.detail-content {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--tt-gray-light-900);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  // 에디터에서 입력한 빈 줄이 공개 화면에서 사라지지 않게 한다.
+  p:empty {
+    min-height: 1lh;
+  }
+
+  // 글은 좌우 여백을 두고, 이미지는 기존 상세 이미지처럼 폭을 채운다.
+  > *:not(:has(img:not(.ProseMirror-separator))) {
+    margin-left: 2.4rem;
+    margin-right: 2.4rem;
+  }
+
+  img:not(.ProseMirror-separator) {
+    width: 100%;
+  }
+
+  // 에디터 전용 이미지 래퍼가 위아래에 빈 줄을 만들지 않게 한다.
+  .react-renderer.node-image {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+  }
+
+  .tiptap-editor-image {
+    display: block;
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+.simple-editor-content:has(> .detail-content) {
+  max-width: 100rem;
+}
+
+.simple-editor-content .tiptap.ProseMirror.simple-editor.detail-content {
+  padding: 0 0 3rem;
+}

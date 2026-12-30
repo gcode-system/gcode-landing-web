@@ -272,7 +272,7 @@ export function AdminProductDetail({
       </div>
 
       {industry && <p>이미지는 PNG, JPEG, WebP, GIF (한 장당 3MB 이하)를 사용해주세요.</p>}
-      <SimpleEditor onUpdate={setHtml} initialContent={html} imageMaxSize={industry ? 3 * 1024 * 1024 : undefined} imageAccept={industry ? "image/png,image/jpeg,image/webp,image/gif" : undefined} />
+      <SimpleEditor contentClassName="detail-content" onUpdate={setHtml} initialContent={html} imageMaxSize={industry ? 3 * 1024 * 1024 : undefined} imageAccept={industry ? "image/png,image/jpeg,image/webp,image/gif" : undefined} />
     </div>
   );
 }

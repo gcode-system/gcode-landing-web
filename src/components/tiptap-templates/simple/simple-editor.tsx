@@ -25,9 +25,11 @@ import {
 import { ImageUploadNode } from '@/components/tiptap-node/image-upload-node/image-upload-node-extension';
 import { HorizontalRule } from '@/components/tiptap-node/horizontal-rule-node/horizontal-rule-node-extension';
 import { EditorImage } from '@/components/tiptap-node/image-node/editor-image-extension';
+import { FontSize } from '@/components/tiptap-extension/font-size-extension';
 
 // --- Tiptap UI ---
 import { HeadingDropdownMenu } from '@/components/tiptap-ui/heading-dropdown-menu';
+import { FontSizeDropdownMenu } from '@/components/tiptap-ui/font-size-dropdown-menu';
 import { ImageUploadButton } from '@/components/tiptap-ui/image-upload-button';
 import { ListDropdownMenu } from '@/components/tiptap-ui/list-dropdown-menu';
 import { BlockquoteButton } from '@/components/tiptap-ui/blockquote-button';
@@ -57,7 +59,7 @@ import { useWindowSize } from '@/hooks/use-window-size';
 import { useCursorVisibility } from '@/hooks/use-cursor-visibility';
 
 // --- Lib ---
-import { handleImageUpload, MAX_FILE_SIZE } from '@/lib/tiptap-utils';
+import { cn, handleImageUpload, MAX_FILE_SIZE } from '@/lib/tiptap-utils';
 import { GripVertical } from 'lucide-react';
 
 const MainToolbarContent = ({
@@ -82,6 +84,7 @@ const MainToolbarContent = ({
 
       <ToolbarGroup>
         <HeadingDropdownMenu levels={[1, 2, 3, 4]} portal={isMobile} />
+        <FontSizeDropdownMenu portal={isMobile} />
         <ListDropdownMenu
           types={['bulletList', 'orderedList', 'taskList']}
           portal={isMobile}
@@ -160,11 +163,13 @@ export function SimpleEditor({
   initialContent,
   imageMaxSize = MAX_FILE_SIZE,
   imageAccept = 'image/*',
+  contentClassName,
 }: {
   onUpdate?: (html: string) => void;
   initialContent?: string;
   imageMaxSize?: number;
   imageAccept?: string;
+  contentClassName?: string;
 }) {
   const isMobile = useIsBreakpoint();
   const { height } = useWindowSize();
@@ -182,7 +187,7 @@ export function SimpleEditor({
         autocorrect: 'off',
         autocapitalize: 'off',
         'aria-label': 'Main content area, start typing to enter text.',
-        class: 'simple-editor',
+        class: cn('simple-editor', contentClassName),
       },
     },
     extensions: [
@@ -198,6 +203,7 @@ export function SimpleEditor({
       TaskList,
       TaskItem.configure({ nested: true }),
       Highlight.configure({ multicolor: true }),
+      FontSize,
       EditorImage.configure({
         inline: true,
       }),

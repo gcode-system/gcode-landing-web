@@ -137,7 +137,7 @@ export function Program({ type, title, data, programTypesData }: {
         <div css={modal} onClick={(event) => { if (event.target === event.currentTarget) closeModal(); }}>
           <div css={modalInner} role="dialog" aria-modal="true" aria-label={programName(selectedProgram)}>
             <div css={modalContent}>
-              <div dangerouslySetInnerHTML={{ __html: programEditorHtml(selectedProgram) }} />
+              <div className="tiptap ProseMirror readonly detail-content" dangerouslySetInnerHTML={{ __html: programEditorHtml(selectedProgram) }} />
               <ProductFaq title={selectedProgram.faqTitle} faqs={selectedProgram.faqs} />
               <ProgramInquiry program={selectedProgram} />
             </div>

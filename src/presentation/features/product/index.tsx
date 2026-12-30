@@ -482,6 +482,7 @@ export function Product({
             <div css={modalContent}>
               {selectedProduct.content && (
                 <div
+                  className="tiptap ProseMirror readonly detail-content"
                   dangerouslySetInnerHTML={{ __html: selectedProduct.content }}
                 />
               )}

@@ -255,7 +255,7 @@ export function AdminProgramDetail({
         </button>
       </div>
 
-      <SimpleEditor onUpdate={setHtml} initialContent={html} />
+      <SimpleEditor contentClassName="detail-content" onUpdate={setHtml} initialContent={html} />
     </div>
   );
 }
